@@ -1,0 +1,13 @@
+{
+  "name": "tide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TIDE - 60 秒呼吸小游戏，带联机排行榜",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
