@@ -79,6 +79,64 @@ h1{font-size:clamp(52px,17vw,86px);font-weight:200;letter-spacing:.26em;text-ind
   background:rgba(255,255,255,.03);color:#8fb3c4;font-size:13px;cursor:pointer;
   font-family:inherit;letter-spacing:0;line-height:1;transition:.25s}
 #btnMute.on{color:#9fe8ff;border-color:rgba(120,225,255,.45);box-shadow:0 0 16px rgba(95,214,255,.25)}
+#btnSettings{position:absolute;top:calc(16px + env(safe-area-inset-top));right:66px;
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);color:#8fb3c4;font-size:13px;cursor:pointer;
+  font-family:inherit;letter-spacing:0;line-height:1;transition:.25s}
+#btnSettings:active{transform:scale(.94)}
+
+/* ---------- 设置面板 ---------- */
+.panel{width:100%;max-width:336px;display:flex;flex-direction:column;gap:15px;
+  padding:18px;border-radius:16px;background:rgba(9,32,44,.55);
+  border:1px solid rgba(120,225,255,.14);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setrow.col{flex-direction:column;align-items:stretch;gap:8px}
+.setrow > label{font-size:12px;letter-spacing:.18em;color:#8fb3c4;flex:none;text-align:left}
+.setrow.col .desc{text-align:left}
+.setrow .val{font-size:12px;color:#9fe8ff;font-variant-numeric:tabular-nums;
+  width:36px;text-align:right;flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:3px;
+  background:rgba(120,200,230,.22);outline:none;touch-action:auto;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#9fe8ff;box-shadow:0 0 12px rgba(120,225,255,.85);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;
+  background:#9fe8ff;box-shadow:0 0 12px rgba(120,225,255,.85)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  background:transparent;color:#7fa6b8;font-size:12px;letter-spacing:.06em;
+  font-family:inherit;cursor:pointer;transition:.2s}
+.seg button.on{color:#9fe8ff;border-color:rgba(120,225,255,.5);background:rgba(95,214,255,.1)}
+.desc{font-size:10px;color:#5f8496;letter-spacing:.04em;line-height:1.7}
+.panel .desc{text-align:left}
+.switch{width:46px;height:26px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);position:relative;cursor:pointer;flex:none;padding:0;transition:.22s}
+.switch i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:#5f8496;transition:.22s}
+.switch.on{border-color:rgba(120,225,255,.5);background:rgba(95,214,255,.15)}
+.switch.on i{left:23px;background:#9fe8ff;box-shadow:0 0 10px rgba(120,225,255,.8)}
+.hidden{display:none}
+.coins{margin-left:8px;color:#ffd98a;font-size:11px;letter-spacing:.06em}
+.skingrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  width:100%;max-width:330px;margin:4px 0}
+#skins{background:radial-gradient(130% 90% at 50% 0%,rgba(5,22,33,.78) 0%,rgba(2,10,16,.93) 58%,rgba(1,7,11,.97) 100%)}
+.skin{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px 6px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(9,32,44,.72);font-family:inherit;cursor:pointer;transition:.22s}
+.skin i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;position:relative}
+.skin i b{display:block;width:0;height:0;border-left:7px solid transparent;
+  border-right:7px solid transparent;border-bottom:15px solid #fff;margin-top:5px}
+.skin span{font-size:12px;color:#b7d3e0;letter-spacing:.12em}
+.skin em{position:absolute;top:7px;right:9px;font-size:10px;font-style:normal;color:#ffd98a}
+.skin.on{border-color:rgba(120,225,255,.6);background:rgba(95,214,255,.12);
+  box-shadow:0 0 20px rgba(95,214,255,.18)}
+.skin.on span{color:#eaf9ff}
+.skin.locked{opacity:.6}
+.skin.egg{border-color:rgba(200,180,255,.45);background:rgba(150,120,255,.08)}
+.skin.egg span{color:#d9cbff}
+#rowCheat .switch.on{border-color:rgba(255,215,140,.6);background:rgba(255,200,110,.16)}
+#rowCheat .switch.on i{background:#ffd98a;box-shadow:0 0 12px rgba(255,200,110,.9)}
+#btnSettings.egg{color:#ffd98a;border-color:rgba(255,200,110,.5);box-shadow:0 0 16px rgba(255,190,90,.35)}
+#hud.cheat .num{color:#ffe9b0;text-shadow:0 0 22px rgba(255,200,110,.7)}
 
 /* ---------- 卡片弹层 ---------- */
 .modal{position:fixed;inset:0;background:rgba(2,10,16,.93);display:flex;align-items:center;justify-content:center;
@@ -152,6 +210,7 @@ h1{font-size:clamp(52px,17vw,86px);font-weight:200;letter-spacing:.26em;text-ind
 </div>
 
 <div class="screen" id="menu">
+  <button id="btnSettings" title="设置">设</button>
   <button id="btnMute" title="声音">音</button>
   <div class="tag">H5 · 一分钟呼吸游戏</div>
   <h1>潮汐</h1>
@@ -160,8 +219,12 @@ h1{font-size:clamp(52px,17vw,86px);font-weight:200;letter-spacing:.26em;text-ind
   <div class="meta">
     <span id="bestLine">最佳 0</span>
     <span id="streakLine">连续 0 天</span>
+    <span id="coinLine">✦ 0</span>
   </div>
-  <button class="btn ghost small hide" id="btnBoard">排行榜</button>
+  <div class="row">
+    <button class="btn ghost small hidden" id="btnBoard">排行榜</button>
+    <button class="btn ghost small" id="btnSkins">皮肤商店</button>
+  </div>
   <div class="achs" id="achRow"></div>
   <p class="hint">呼吸环扩张时按住，潮水涨得更快<br>高处的星屑要涨潮，低处的要退潮 —— 但低处有暗礁</p>
 </div>
@@ -175,16 +238,76 @@ h1{font-size:clamp(52px,17vw,86px);font-weight:200;letter-spacing:.26em;text-ind
     <div><b id="ovCombo">0</b><small>最高连击</small></div>
     <div><b id="ovBest">0</b><small>最佳</small></div>
   </div>
+  <div class="desc" id="coinGain" style="color:#ffd98a;font-size:11px"></div>
   <div class="badge hide" id="ovBestBadge">新纪录</div>
   <div class="submit hide" id="submitBox">
     <input id="nameInput" class="nameinput" maxlength="12" placeholder="名字" autocomplete="off">
     <button class="btn small" id="btnSubmit">上榜</button>
   </div>
+  <div class="desc hidden" id="cheatNote" style="color:#c9a86a">✧ 彩蛋模式 · 本局不计入排行榜</div>
   <button class="btn" id="btnShare">生成分享卡片</button>
   <div class="row">
     <button class="btn ghost" id="btnAgain">再来一次</button>
     <button class="btn ghost" id="btnHome">回到岸边</button>
   </div>
+</div>
+
+<div class="screen hide" id="settings">
+  <div class="tag" id="settingsTitle">设 置</div>
+  <div class="panel">
+    <div class="setrow">
+      <label>音量</label>
+      <input type="range" id="setVolume" min="0" max="100" step="1" value="70">
+      <span class="val" id="volVal">70</span>
+    </div>
+
+    <div class="setrow col">
+      <label>难度</label>
+      <div class="seg" id="segDiff">
+        <button data-v="easy">轻松</button>
+        <button data-v="normal" class="on">标准</button>
+        <button data-v="hard">挑战</button>
+      </div>
+      <div class="desc" id="diffHint">3 颗心 · 标准节奏 · 撞击扣 4 秒</div>
+    </div>
+
+    <div class="setrow col">
+      <label>单局时长</label>
+      <div class="seg" id="segTime">
+        <button data-v="60" class="on">60 秒</button>
+        <button data-v="90">90 秒</button>
+        <button data-v="120">120 秒</button>
+      </div>
+    </div>
+
+    <div class="setrow">
+      <label>省电模式</label>
+      <button class="switch" id="setLite"><i></i></button>
+    </div>
+    <div class="desc">关闭粒子和光晕，老旧手机更流畅</div>
+
+    <div class="hidden" id="rowCheat">
+      <div class="setrow" style="margin-bottom:8px">
+        <label style="color:#ffd98a">✧ 潮汐之心</label>
+        <button class="switch" id="setCheat"><i></i></button>
+      </div>
+      <div class="desc" style="color:#b99a5e">无敌 + 星屑暴雨 · 开启后本局不计入排行榜</div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:4px">
+    <button class="btn" id="btnSetClose">完 成</button>
+    <button class="btn ghost small" id="btnSetReset">恢复默认</button>
+  </div>
+  <div class="desc" style="margin-top:6px">设置会自动保存，下次打开仍然生效</div>
+</div>
+
+<div class="screen hide" id="skins">
+  <div class="tag">船 帆 商 店</div>
+  <div class="meta"><span id="shopCoins" style="color:#ffd98a">✦ 0</span></div>
+  <div class="skingrid" id="skinList"></div>
+  <p class="desc" id="shopHint" style="text-align:center">接住星屑可以获得金币</p>
+  <button class="btn ghost" id="btnSkinsClose">返 回</button>
 </div>
 
 <div class="screen hide" id="board">
@@ -260,6 +383,206 @@ function persist(){
 }
 
 /* ============================================================
+   设置（音量 / 难度 / 时长 / 省电）
+============================================================ */
+var DIFFS = {
+  easy:   { hearts:4, orb:0.82, reef:1.30, penalty:2,
+            desc:'4 颗心 · 星屑更密 · 暗礁更少 · 撞击只扣 2 秒' },
+  normal: { hearts:3, orb:1.00, reef:1.00, penalty:4,
+            desc:'3 颗心 · 标准节奏 · 撞击扣 4 秒' },
+  hard:   { hearts:2, orb:1.15, reef:0.75, penalty:6,
+            desc:'2 颗心 · 星屑更稀 · 暗礁更密 · 撞击扣 6 秒' }
+};
+
+var SKINS = {
+  default: { name:'原色', price:0,   sail:'#dff3ff', hull:'#bfe6f5', glow:'rgba(150,235,255,.85)', halo:'150,242,255' },
+  neon:    { name:'夜光', price:40,  sail:'#a8ffdd', hull:'#7fe8c2', glow:'rgba(110,255,190,.92)', halo:'110,255,190' },
+  gold:    { name:'暗金', price:90,  sail:'#ffeec6', hull:'#e8c47a', glow:'rgba(255,215,140,.92)', halo:'255,205,110' },
+  crimson: { name:'绯红', price:180, sail:'#ffc0c0', hull:'#e08080', glow:'rgba(255,120,120,.92)', halo:'255,120,120' },
+  aurora:  { name:'极光', price:300, sail:'#d3c6ff', hull:'#9d8cf0', glow:'rgba(170,140,255,.92)', halo:'170,140,255' },
+  jade:    { name:'墨玉', price:480, sail:'#c2f5e6', hull:'#79c9b4', glow:'rgba(120,220,190,.92)', halo:'120,220,190' },
+  star:    { name:'星尘', price:-1, egg:true,
+             sail:'#ffffff', hull:'#d6c8ff', glow:'rgba(210,190,255,.96)', halo:'210,190,255' }
+};
+
+function ownSkin(id){
+  if (id === 'default') return true;
+  var list = save.skins || [];
+  return list.indexOf(id) >= 0;
+}
+function unlockSkinId(id){
+  if (!save.skins) save.skins = ['default'];
+  if (save.skins.indexOf(id) < 0) save.skins.push(id);
+  persist();
+}
+
+var CFG = {
+  volume:   (typeof save.volume === 'number') ? save.volume : 0.7,
+  diff:     save.diff || 'normal',
+  duration: save.duration || 60,
+  lite:     !!save.lite,
+  cheat:    !!save.cheat,
+  skin:     save.skin || 'default'
+};
+if (!SKINS[CFG.skin]) CFG.skin = 'default';
+/* 兼容旧存档：已经装上的皮肤直接算已拥有 */
+if (CFG.skin !== 'default' && !ownSkin(CFG.skin)) unlockSkinId(CFG.skin);
+
+/* 彩蛋状态 */
+var EGG = { step: 0, t0: 0, unlocked: !!save.egg };
+if (!DIFFS[CFG.diff]) CFG.diff = 'normal';
+if ([60,90,120].indexOf(CFG.duration) < 0) CFG.duration = 60;
+
+function saveCfg(){
+  save.volume = CFG.volume;
+  save.diff = CFG.diff;
+  save.duration = CFG.duration;
+  save.lite = CFG.lite;
+  save.cheat = CFG.cheat;
+  save.skin = CFG.skin;
+  persist();
+}
+
+/* ---------- 第二彩蛋：连点标题 7 次 ---------- */
+var TAP = { n: 0, t: 0 };
+function eggTapTitle(){
+  var now = Date.now();
+  if (now - TAP.t > 1500) TAP.n = 0;
+  TAP.t = now;
+  TAP.n++;
+  if (TAP.n >= 7){
+    TAP.n = 0;
+    unlockSkin();
+  }
+}
+function unlockSkin(){
+  if (save.eggSkin) return;
+  save.eggSkin = true;
+  unlockSkinId('star');
+  CFG.skin = 'star';
+  saveCfg();
+  syncSettings();
+  toast('彩蛋皮肤 · 星尘');
+  tone(660, 990, 0.22, 'triangle', 0.07);
+  setTimeout(function(){ tone(990, 1320, 0.3, 'triangle', 0.07); }, 160);
+  setTimeout(function(){ tone(1320, 1760, 0.4, 'triangle', 0.06); }, 320);
+  setTimeout(function(){ burst(W/2, H*0.5, '210,190,255', 40, 260); }, 260);
+}
+function skinOf(){
+  if (CFG.cheat) return SKINS.gold;
+  return SKINS[CFG.skin] || SKINS.default;
+}
+
+function renderSkins(){
+  var box = el('skinList');
+  if (!box) return;
+  box.innerHTML = '';
+  var ids = Object.keys(SKINS);
+  for (var i=0;i<ids.length;i++){
+    var id = ids[i], s = SKINS[id];
+    var owned = ownSkin(id);
+
+    /* 彩蛋皮肤：没解锁就完全不出现 */
+    if (s.egg && !owned) continue;
+
+    var b = document.createElement('button');
+    b.className = 'skin' + (CFG.skin === id ? ' on' : '') +
+                  (owned ? '' : ' locked') + (s.egg ? ' egg' : '');
+    b.setAttribute('data-skin', id);
+
+    var dot = document.createElement('i');
+    dot.style.background = 'rgba(' + s.halo + ',.13)';
+    dot.style.boxShadow = '0 0 16px ' + s.glow;
+    var tri = document.createElement('b');
+    tri.style.borderBottomColor = s.sail;
+    dot.appendChild(tri);
+
+    var nm = document.createElement('span');
+    nm.textContent = s.name;
+
+    b.appendChild(dot);
+    b.appendChild(nm);
+
+    if (!owned && s.price > 0){
+      var p = document.createElement('em');
+      p.textContent = '✦' + s.price;
+      b.appendChild(p);
+    }
+    box.appendChild(b);
+  }
+  var sc = el('shopCoins');
+  if (sc) sc.textContent = '✦ ' + (save.coins || 0);
+}
+
+function openSkins(){
+  renderSkins();
+  showScreen(el('skins'));
+}
+
+/* ---------- 彩蛋：音量 0 → 100，再切「挑战」 ---------- */
+function eggCheckVolume(v){
+  if (EGG.unlocked) return;
+  var now = Date.now();
+  if (v <= 0.001){
+    EGG.step = 1;
+    EGG.t0 = now;
+  } else if (v >= 0.999 && EGG.step === 1 && now - EGG.t0 < 8000){
+    EGG.step = 2;
+    EGG.t0 = now;
+  }
+}
+function eggCheckDiff(v){
+  if (EGG.unlocked) return;
+  if (v === 'hard' && EGG.step === 2 && Date.now() - EGG.t0 < 8000){
+    unlockEgg();
+  }
+}
+function unlockEgg(){
+  if (EGG.unlocked) return;
+  EGG.unlocked = true;
+  save.egg = true;
+  persist();
+  syncSettings();
+  toast('彩蛋解锁 · 潮汐之心');
+  tone(523, 784, 0.18, 'triangle', 0.07);
+  setTimeout(function(){ tone(784, 1046, 0.2, 'triangle', 0.07); }, 130);
+  setTimeout(function(){ tone(1046, 1568, 0.4, 'triangle', 0.07); }, 280);
+  setTimeout(function(){ burst(W/2, H*0.5, '255,225,150', 40, 260); }, 320);
+}
+
+function syncSettings(){
+  var v = Math.round(CFG.volume * 100);
+  var range = el('setVolume');
+  if (range) range.value = v;
+  if (el('volVal')) el('volVal').textContent = String(v);
+
+  if (el('diffHint')) el('diffHint').textContent = DIFFS[CFG.diff].desc;
+  toggleSeg(el('segDiff'), CFG.diff);
+  toggleSeg(el('segTime'), CFG.duration);
+
+  var sw = el('setLite');
+  if (sw) sw.classList.toggle('on', !!CFG.lite);
+
+  var row = el('rowCheat');
+  if (row) row.classList.toggle('hidden', !EGG.unlocked);
+  var cs = el('setCheat');
+  if (cs) cs.classList.toggle('on', !!CFG.cheat);
+  var gb = el('btnSettings');
+  if (gb) gb.classList.toggle('egg', !!EGG.unlocked);
+
+  var start = el('btnStart');
+  if (start) start.textContent = '开始 · ' + CFG.duration + ' 秒';
+}
+
+function toggleSeg(box, value){
+  if (!box) return;
+  var btns = box.querySelectorAll('button');
+  for (var i=0;i<btns.length;i++){
+    btns[i].classList.toggle('on', btns[i].getAttribute('data-v') === String(value));
+  }
+}
+
+/* ============================================================
    声音（无素材，纯合成）
 ============================================================ */
 var AC = null;
@@ -273,7 +596,7 @@ function audio(){
   return AC;
 }
 function tone(f1, f2, dur, type, vol){
-  if (save.muted) return;
+  if (save.muted || CFG.volume <= 0.001) return;
   var a = audio(); if (!a) return;
   var osc = a.createOscillator(), g = a.createGain();
   var t0 = a.currentTime;
@@ -281,7 +604,7 @@ function tone(f1, f2, dur, type, vol){
   osc.frequency.setValueAtTime(Math.max(30, f1), t0);
   if (f2) osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t0 + dur);
   g.gain.setValueAtTime(0.0001, t0);
-  g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.014);
+  g.gain.linearRampToValueAtTime(Math.max(0.0002, (vol || 0.06) * CFG.volume), t0 + 0.014);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   osc.connect(g); g.connect(a.destination);
   osc.start(t0); osc.stop(t0 + dur + 0.03);
@@ -380,6 +703,7 @@ var G = {
   spawnReefT: 0,
   hits: 0,
   golden: 0,
+  coinsRun: 0,
   last: null
 };
 
@@ -428,7 +752,8 @@ function buildStars(){
 }
 function buildDust(){
   G.dust = [];
-  for (var i=0;i<34;i++){
+  var dn = CFG.lite ? 14 : 34;
+  for (var i=0;i<dn;i++){
     G.dust.push({
       x: Math.random()*W,
       y: Math.random()*H,
@@ -475,6 +800,7 @@ function spawnReef(){
    粒子 / 飘字
 ============================================================ */
 function burst(x, y, color, n, power){
+  if (CFG.lite) n = Math.max(2, Math.round(n * 0.45));
   for (var i=0;i<n;i++){
     var a = rand(0, TAU), s = rand(power*0.3, power);
     G.parts.push({
@@ -497,12 +823,13 @@ function floatText(x, y, txt, color){
 ============================================================ */
 function reset(){
   G.t = 0;
-  G.time = 60;
+  G.time = CFG.duration;
   G.score = 0;
   G.combo = 0;
   G.bestCombo = 0;
   G.comboT = 0;
-  G.hearts = 3;
+  G.maxHearts = DIFFS[CFG.diff].hearts;
+  G.hearts = G.maxHearts;
   G.tide = 0.45;
   G.tv = 0;
   G.hold = false;
@@ -517,6 +844,7 @@ function reset(){
   G.spawnReefT = 1.8;
   G.hits = 0;
   G.golden = 0;
+  G.coinsRun = 0;
 }
 
 var lastHud = { s:-1, t:-1, h:-1 };
@@ -530,11 +858,12 @@ function updateHud(){
     lastHud.t = tt;
     el('timer').textContent = String(tt);
   }
-  if (lastHud.h !== G.hearts){
+  if (lastHud.h !== G.hearts || lastHud.hm !== G.maxHearts){
     lastHud.h = G.hearts;
+    lastHud.hm = G.maxHearts;
     var box = el('hearts');
     box.innerHTML = '';
-    for (var i=0;i<3;i++){
+    for (var i=0;i<(G.maxHearts||3);i++){
       var s = document.createElement('i');
       if (i < G.hearts) s.className = 'on';
       box.appendChild(s);
@@ -546,6 +875,8 @@ function showScreen(target){
   el('menu').classList.add('hide');
   el('over').classList.add('hide');
   el('board').classList.add('hide');
+  el('settings').classList.add('hide');
+  el('skins').classList.add('hide');
   if (target) target.classList.remove('hide');
 }
 
@@ -556,8 +887,10 @@ function showMenu(){
   el('hud').classList.add('hide');
   el('bestLine').textContent = '最佳 ' + Math.floor(save.best);
   el('streakLine').textContent = '连续 ' + save.streak + ' 天';
+  el('coinLine').textContent = '✦ ' + (save.coins || 0);
   buildAchRow();
   showScreen(el('menu'));
+  syncSettings();
 }
 
 function startGame(){
@@ -565,6 +898,7 @@ function startGame(){
   G.state = 'play';
   lastHud = { s:-1, t:-1, h:-1 };
   el('hud').classList.remove('hide');
+  el('hud').classList.toggle('cheat', !!CFG.cheat);
   showScreen(null);
   updateHud();
   sfx.start();
@@ -609,6 +943,7 @@ function endGame(){
 
   if (isBest) save.best = score;
   save.plays = (save.plays || 0) + 1;
+  save.coins = (save.coins || 0) + G.coinsRun;
   persist();
 
   unlock('first');
@@ -626,6 +961,7 @@ function endGame(){
   el('ovCombo').textContent = String(G.bestCombo);
   el('ovBest').textContent = String(Math.floor(save.best));
   el('ovBestBadge').classList.toggle('hide', !isBest);
+  el('coinGain').textContent = G.coinsRun > 0 ? '+ ' + G.coinsRun + ' ✦ 金币' : '';
 
   el('hud').classList.add('hide');
   showScreen(el('over'));
@@ -636,6 +972,8 @@ function endGame(){
   if (ni) ni.value = NET.myName || '';
   var sb = el('btnSubmit');
   if (sb){ sb.disabled = false; sb.textContent = '上榜'; }
+  var cn = el('cheatNote');
+  if (cn) cn.classList.toggle('hidden', !CFG.cheat);
   syncOnlineUI();
 }
 
@@ -652,6 +990,7 @@ function collect(i){
 
   var gain = (o.golden ? 60 : 10) + Math.min(G.combo, 20) * 2;
   G.score += gain;
+  G.coinsRun += o.golden ? 10 : 2;
 
   if (o.golden){
     G.golden++;
@@ -679,7 +1018,8 @@ function hitReef(i){
   G.invuln = 1.5;
   G.shake = 16;
   G.flash = 1;
-  G.time = Math.max(0, G.time - 4);
+  var pen = (DIFFS[CFG.diff] || DIFFS.normal).penalty;
+  G.time = Math.max(0, G.time - pen);
 
   burst(r.x, boatY(), '255,120,110', 22, 200);
   sfx.hit();
@@ -750,16 +1090,19 @@ function update(dt){
   }
 
   /* 生成 */
+  var dcfg = DIFFS[CFG.diff] || DIFFS.normal;
+
   G.spawnOrbT -= dt;
   if (G.spawnOrbT <= 0){
     spawnOrb();
     var diff = Math.min(1, G.t/45);
-    G.spawnOrbT = lerp(1.0, 0.55, diff) * rand(0.85, 1.15);
+    G.spawnOrbT = lerp(1.0, 0.55, diff) * rand(0.85, 1.15) * dcfg.orb
+                  * (CFG.cheat ? 0.34 : 1);
   }
   G.spawnReefT -= dt;
   if (G.spawnReefT <= 0){
     spawnReef();
-    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * rand(0.85, 1.2);
+    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * rand(0.85, 1.2) * dcfg.reef;
   }
 
   /* 星屑 */
@@ -778,7 +1121,8 @@ function update(dt){
     var rf = G.reefs[r2];
     rf.x -= rf.spd*dt;
     if (rf.x < -140){ G.reefs.splice(r2,1); continue; }
-    if (G.invuln <= 0 && Math.abs(rf.x - bx) < rf.w*0.22 + 10 && by > rf.tipY - 2){
+    if (!CFG.cheat && G.invuln <= 0 &&
+        Math.abs(rf.x - bx) < rf.w*0.22 + 10 && by > rf.tipY - 2){
       hitReef(r2);
       if (G.state !== 'play') return;
     }
@@ -1023,14 +1367,25 @@ function drawOrbs(){
 
 function drawBoat(){
   var x = boatX(), y = boatY();
+  var sk = skinOf();
   var blink = 1;
   if (G.invuln > 0) blink = 0.62 + 0.38*Math.abs(Math.sin(G.t*18));
 
+  /* 彩蛋：金色光环 */
+  if (CFG.cheat){
+    var cg = ctx.createRadialGradient(x, y - 16, 2, x, y - 16, 76);
+    cg.addColorStop(0, 'rgba(255,230,170,.42)');
+    cg.addColorStop(0.45, 'rgba(255,205,110,.14)');
+    cg.addColorStop(1, 'rgba(255,200,90,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(x, y - 16, 76, 0, TAU); ctx.fill();
+  }
+
   /* 水面光晕 */
   var gl = ctx.createRadialGradient(x, y + 6, 2, x, y + 6, 72);
-  gl.addColorStop(0, 'rgba(150,242,255,.44)');
-  gl.addColorStop(0.5, 'rgba(130,230,255,.12)');
-  gl.addColorStop(1, 'rgba(140,240,255,0)');
+  gl.addColorStop(0, 'rgba(' + sk.halo + ',.44)');
+  gl.addColorStop(0.5, 'rgba(' + sk.halo + ',.12)');
+  gl.addColorStop(1, 'rgba(' + sk.halo + ',0)');
   ctx.fillStyle = gl;
   ctx.beginPath(); ctx.ellipse(x, y + 6, 72, 26, 0, 0, TAU); ctx.fill();
 
@@ -1049,8 +1404,8 @@ function drawBoat(){
   ctx.lineTo(x, y - 30);
   ctx.lineTo(x + 14, y - 7);
   ctx.closePath();
-  ctx.fillStyle = '#dff3ff';
-  ctx.shadowColor = 'rgba(150,235,255,.85)';
+  ctx.fillStyle = sk.sail;
+  ctx.shadowColor = sk.glow;
   ctx.shadowBlur = 14;
   ctx.fill();
   ctx.shadowBlur = 0;
@@ -1062,7 +1417,7 @@ function drawBoat(){
   ctx.lineTo(x + 9, y + 8);
   ctx.lineTo(x - 9, y + 8);
   ctx.closePath();
-  ctx.fillStyle = '#bfe6f5';
+  ctx.fillStyle = sk.hull;
   ctx.fill();
 
   ctx.beginPath();
@@ -1468,14 +1823,14 @@ function syncOnlineUI(){
   var b = el('btnBoard');
   if (b){
     if (NET.on){
-      b.classList.remove('hide');
+      b.classList.remove('hidden');
       b.textContent = '排行榜 · 在线 ' + NET.online + ' 人';
     } else {
-      b.classList.add('hide');
+      b.classList.add('hidden');
     }
   }
   var box = el('submitBox');
-  if (box) box.classList.toggle('hide', !NET.on || NET.submitted);
+  if (box) box.classList.toggle('hide', !NET.on || NET.submitted || CFG.cheat);
 }
 
 async function netInit(){
@@ -1628,6 +1983,130 @@ el('nameInput').addEventListener('keydown', function(e){
   if (e.key === 'Enter'){ e.preventDefault(); netSubmit(); }
 });
 
+/* ============================================================
+   设置面板交互
+============================================================ */
+function openSettings(){
+  syncSettings();
+  showScreen(el('settings'));
+}
+function closeSettings(){
+  if (G.state === 'over') showScreen(el('over'));
+  else showScreen(el('menu'));
+  syncSettings();
+}
+function pickSegButton(e){
+  var t = e.target;
+  if (!t) return null;
+  if (t.closest) return t.closest('button');
+  while (t && t.tagName !== 'BUTTON') t = t.parentNode;
+  return t;
+}
+
+el('btnSettings').addEventListener('click', function(e){
+  e.stopPropagation();
+  openSettings();
+});
+el('btnSetClose').addEventListener('click', closeSettings);
+
+el('segDiff').addEventListener('click', function(e){
+  var b = pickSegButton(e);
+  if (!b) return;
+  var v = b.getAttribute('data-v');
+  if (!v || !DIFFS[v]) return;
+  CFG.diff = v;
+  saveCfg();
+  syncSettings();
+  sfx.pick(1);
+  eggCheckDiff(v);
+});
+
+el('segTime').addEventListener('click', function(e){
+  var b = pickSegButton(e);
+  if (!b) return;
+  var v = parseInt(b.getAttribute('data-v'), 10);
+  if (!v) return;
+  CFG.duration = v;
+  saveCfg();
+  syncSettings();
+  sfx.pick(1);
+});
+
+el('settingsTitle').addEventListener('click', eggTapTitle);
+
+el('btnSkins').addEventListener('click', function(){ openSkins(); });
+el('btnSkinsClose').addEventListener('click', function(){ showScreen(el('menu')); });
+
+el('skinList').addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('[data-skin]') : null;
+  if (!b) return;
+  var id = b.getAttribute('data-skin');
+  var s = SKINS[id];
+  if (!s) return;
+
+  if (!ownSkin(id)){
+    /* 彩蛋皮肤不出现在商店里，这里只是兜底 */
+    if (s.price < 0){ toast('这款只能靠运气解锁'); return; }
+    if ((save.coins || 0) < s.price){
+      toast('还差 ' + (s.price - (save.coins || 0)) + ' ✦ 金币');
+      return;
+    }
+    save.coins -= s.price;
+    unlockSkinId(id);
+    toast('已兑换 · ' + s.name);
+    tone(880, 1320, 0.3, 'triangle', 0.07);
+  } else {
+    toast('已换装 · ' + s.name);
+  }
+
+  CFG.skin = id;
+  saveCfg();
+  renderSkins();
+  sfx.pick(1);
+});
+
+el('setVolume').addEventListener('input', function(){
+  CFG.volume = clamp(parseInt(this.value, 10) / 100, 0, 1);
+  if (el('volVal')) el('volVal').textContent = String(Math.round(CFG.volume * 100));
+  saveCfg();
+  eggCheckVolume(CFG.volume);
+});
+el('setVolume').addEventListener('change', function(){
+  if (CFG.volume > 0.05) sfx.pick(3);
+});
+
+el('setCheat').addEventListener('click', function(){
+  if (!EGG.unlocked) return;
+  CFG.cheat = !CFG.cheat;
+  saveCfg();
+  syncSettings();
+  toast(CFG.cheat ? '潮汐之心 · 已开启' : '潮汐之心 · 已关闭');
+  if (CFG.cheat) tone(660, 990, 0.3, 'triangle', 0.06);
+});
+
+el('setLite').addEventListener('click', function(){
+  CFG.lite = !CFG.lite;
+  saveCfg();
+  syncSettings();
+  buildDust();
+  toast(CFG.lite ? '省电模式已开启' : '省电模式已关闭');
+});
+
+el('btnSetReset').addEventListener('click', function(){
+  CFG.volume = 0.7;
+  CFG.diff = 'normal';
+  CFG.duration = 60;
+  CFG.lite = false;
+  CFG.cheat = false;
+  CFG.skin = 'default';
+  save.muted = false;
+  saveCfg();
+  syncMute();
+  syncSettings();
+  buildDust();
+  toast('已恢复默认设置');
+});
+
 /* 声音开关 */
 function syncMute(){
   var b = el('btnMute');
@@ -1674,6 +2153,14 @@ if (String(location.search).indexOf('demo') >= 0){
   ds.textContent = '*{transition:none!important;animation:none!important}';
   document.head.appendChild(ds);
   startGame();
+
+  /* ?coins=N 调试用：直接给定金币，方便测试商店 */
+  var cm = String(location.search).match(/coins=(\d+)/);
+  if (cm){
+    save.coins = parseInt(cm[1], 10);
+    persist();
+    syncSettings();
+  }
 
   /* ?ff=N 预演 N 帧，用于无头截图检查中局画面 */
   var ffm = String(location.search).match(/ff=(\d+)/);
