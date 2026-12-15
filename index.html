@@ -33,9 +33,13 @@ html,body{height:100%;width:100%;overflow:hidden;background:#04121c;
 /* ---------- 屏幕 ---------- */
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:15px;padding:30px 24px;text-align:center;overflow-y:auto;
-  background:radial-gradient(140% 100% at 50% 10%,rgba(5,22,33,.20) 0%,rgba(2,10,16,.70) 56%,rgba(1,7,11,.85) 100%);
+  --s1c:5,22,33; --s1a:.20; --s2c:2,10,16; --s2a:.70; --s3c:1,7,11; --s3a:.85;
+  background:radial-gradient(140% 100% at 50% 10%,rgba(var(--s1c),var(--s1a)) 0%,rgba(var(--s2c),var(--s2a)) 56%,rgba(var(--s3c),var(--s3a)) 100%);
   transition:opacity .4s ease;opacity:1}
 .screen.hide{opacity:0;pointer-events:none}
+body[data-slot="day"]  { --s1c:4,20,30; --s1a:.06; --s2a:.38; --s3a:.55; }
+body[data-slot="dawn"] { --s1a:.14; --s2a:.52; --s3a:.66; }
+body[data-slot="dusk"] { --s1a:.14; --s2a:.55; --s3a:.68; }
 
 .tag{font-size:11px;letter-spacing:.28em;color:#6fd8ff;
   border:1px solid rgba(95,214,255,.28);border-radius:999px;padding:7px 14px 7px 17px;
@@ -74,16 +78,22 @@ h1{font-size:clamp(52px,17vw,86px);font-weight:200;letter-spacing:.26em;text-ind
 .badge{font-size:10px;letter-spacing:.3em;color:#04212e;background:#8fe6ff;border-radius:999px;
   padding:5px 12px 5px 15px;font-weight:600}
 .badge.hide{display:none}
-#btnMute{position:absolute;top:calc(16px + env(safe-area-inset-top));right:20px;
-  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.03);color:#8fb3c4;font-size:13px;cursor:pointer;
-  font-family:inherit;letter-spacing:0;line-height:1;transition:.25s}
+#btnMute,#btnSettings{position:absolute;top:calc(16px + env(safe-area-inset-top));
+  height:38px;min-width:64px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);color:#8fb3c4;font-size:12px;cursor:pointer;white-space:nowrap;
+  font-family:inherit;letter-spacing:.08em;line-height:1;transition:.25s}
+#btnMute{right:20px}
+#btnSettings{right:92px}
 #btnMute.on{color:#9fe8ff;border-color:rgba(120,225,255,.45);box-shadow:0 0 16px rgba(95,214,255,.25)}
-#btnSettings{position:absolute;top:calc(16px + env(safe-area-inset-top));right:66px;
-  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.03);color:#8fb3c4;font-size:13px;cursor:pointer;
-  font-family:inherit;letter-spacing:0;line-height:1;transition:.25s}
 #btnSettings:active{transform:scale(.94)}
+#btnStart{position:relative;overflow:hidden;isolation:isolate;-webkit-touch-callout:none}
+#btnStart span{position:relative;z-index:1}
+#btnStart .pbar{position:absolute;left:0;top:0;bottom:0;width:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,205,110,.06),rgba(255,205,110,.38));
+  transition:width .06s linear}
+#btnStart.charging{border-color:rgba(255,205,110,.55);
+  box-shadow:0 0 30px rgba(255,190,90,.28),inset 0 0 22px rgba(255,200,110,.10)}
+#btnStart.charging span{color:#ffe9b0}
 
 /* ---------- 设置面板 ---------- */
 .panel{width:100%;max-width:336px;display:flex;flex-direction:column;gap:15px;
@@ -133,9 +143,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .skin.locked{opacity:.6}
 .skin.egg{border-color:rgba(200,180,255,.45);background:rgba(150,120,255,.08)}
 .skin.egg span{color:#d9cbff}
-#rowCheat .switch.on{border-color:rgba(255,215,140,.6);background:rgba(255,200,110,.16)}
-#rowCheat .switch.on i{background:#ffd98a;box-shadow:0 0 12px rgba(255,200,110,.9)}
-#btnSettings.egg{color:#ffd98a;border-color:rgba(255,200,110,.5);box-shadow:0 0 16px rgba(255,190,90,.35)}
+.skin.boss{border-color:rgba(255,150,120,.32);background:rgba(255,110,90,.06)}
+.skin.boss span{color:#ffd3c6}
 #hud.cheat .num{color:#ffe9b0;text-shadow:0 0 22px rgba(255,200,110,.7)}
 
 /* ---------- 卡片弹层 ---------- */
@@ -146,6 +155,116 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 #cardImg{max-width:min(80vw,340px);max-height:60vh;border-radius:14px;
   box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(120,225,255,.15)}
 
+/* ---------- 玩法公告 ---------- */
+#intro{z-index:55;background:rgba(2,10,16,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  touch-action:pan-y}
+.notice{position:relative;width:100%;max-width:352px;max-height:calc(100vh - 36px);display:flex;
+  flex-direction:column;border-radius:20px;padding:24px 20px 18px;text-align:left;
+  background:linear-gradient(180deg,rgba(12,42,58,.97) 0%,rgba(5,22,33,.98) 100%);
+  border:1px solid rgba(120,225,255,.22);
+  box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.07)}
+.notice::before{content:'';position:absolute;left:24px;right:24px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(150,235,255,.55),transparent)}
+@keyframes noticeIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+#intro:not(.hide) .notice{animation:noticeIn .45s cubic-bezier(.2,.8,.2,1)}
+.notice .x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#8fb3c4;
+  font-size:16px;line-height:1;cursor:pointer;font-family:inherit;transition:.2s}
+.notice .x:active{transform:scale(.92)}
+.nhead{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+  padding-bottom:14px;margin-bottom:2px;border-bottom:1px dashed rgba(120,225,255,.16)}
+.nhead .ntag{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:#6fd8ff;
+  border:1px solid rgba(95,214,255,.3);border-radius:999px;padding:5px 12px;background:rgba(95,214,255,.06)}
+.nhead .ntitle{font-size:22px;font-weight:300;letter-spacing:.22em;text-indent:.22em;color:#eaf9ff;
+  text-shadow:0 0 26px rgba(95,214,255,.35)}
+.nhead .nsub{font-size:11px;letter-spacing:.12em;color:#7fa6b8}
+.nlist{display:flex;flex-direction:column;gap:13px;overflow-y:auto;padding:16px 2px 14px;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0}
+.nlist::-webkit-scrollbar{width:4px}
+.nlist::-webkit-scrollbar-thumb{background:rgba(120,225,255,.22);border-radius:4px}
+.nitem{display:flex;gap:11px;align-items:flex-start}
+.nicon{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:15px;line-height:1;color:#9fe8ff;border:1px solid rgba(120,225,255,.4);
+  background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.09),rgba(0,0,0,.22));
+  box-shadow:0 0 16px rgba(95,214,255,.12)}
+.nicon.gold{color:#ffd98a;border-color:rgba(255,200,110,.45);box-shadow:0 0 16px rgba(255,190,90,.14)}
+.nicon.warn{color:#ff9d8a;border-color:rgba(255,150,120,.45);box-shadow:0 0 16px rgba(255,120,90,.12)}
+.nicon.secret{color:#d9cbff;border-color:rgba(200,180,255,.45);box-shadow:0 0 16px rgba(170,140,255,.16)}
+.nitem b{display:block;font-size:13px;font-weight:400;color:#dcf4ff;letter-spacing:.08em;margin-bottom:4px}
+.nitem span{display:block;font-size:11px;line-height:1.75;color:#8fb3c4;letter-spacing:.03em}
+.ntip{margin:0 0 14px;padding:10px 13px;border-radius:11px;background:rgba(95,214,255,.06);
+  border:1px solid rgba(120,225,255,.12);font-size:10.5px;line-height:1.75;color:#86b4c6;
+  letter-spacing:.04em;flex:none}
+.nfoot{display:flex;flex-direction:column;align-items:center;gap:9px;flex:none}
+.nfoot .btn{width:100%;max-width:220px;padding:14px 20px;font-size:14px}
+.nfoot .nhow{font-size:10px;color:#5f8496;letter-spacing:.06em}
+#btnPlay{position:absolute;top:calc(16px + env(safe-area-inset-top));left:20px;
+  height:38px;min-width:64px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);color:#8fb3c4;font-size:12px;cursor:pointer;white-space:nowrap;
+  font-family:inherit;letter-spacing:.08em;line-height:1;transition:.25s}
+#btnPlay:active{transform:scale(.94)}
+#topbar{position:fixed;inset:0;z-index:45;pointer-events:none}
+#topbar button{pointer-events:auto}
+#lvHud{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+  white-space:nowrap;pointer-events:none}
+#lvHud b{font-size:12px;font-weight:400;letter-spacing:.18em;text-indent:.18em;color:#bfefff;
+  text-shadow:0 0 14px rgba(95,214,255,.45)}
+#lvHud span{font-size:9px;letter-spacing:.08em;color:#86aebf}
+
+/* ---------- 模式切换 / 关卡模式 ---------- */
+.modebar{display:flex;gap:8px;justify-content:center;align-items:center}
+.modebar button{padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:transparent;color:#7fa6b8;font-size:11px;letter-spacing:.12em;font-family:inherit;
+  cursor:pointer;transition:.2s}
+.modebar button.on{color:#04212e;background:#8fe6ff;border-color:#8fe6ff;font-weight:600;
+  box-shadow:0 0 18px rgba(95,214,255,.4)}
+.modebar button:active{transform:scale(.96)}
+.lvwrap{width:100%;max-width:356px;max-height:56vh;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;gap:13px;padding:2px 2px 6px;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y}
+.lvwrap::-webkit-scrollbar{width:4px}
+.lvwrap::-webkit-scrollbar-thumb{background:rgba(120,225,255,.22);border-radius:4px}
+.lvchap{display:flex;flex-direction:column;gap:8px}
+.lvchaphead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
+.lvchaphead b{font-size:12px;font-weight:400;letter-spacing:.16em;color:#cdefff}
+.lvchaphead span{font-size:10px;letter-spacing:.1em;color:#5f8496}
+.lvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lvcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:11px 4px 9px;border-radius:13px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(9,32,44,.62);font-family:inherit;color:inherit;cursor:pointer;
+  transition:.2s;text-align:center;min-height:92px}
+.lvcard em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#6fd8ff}
+.lvcard strong{font-size:11px;font-weight:400;color:#e6f7ff;letter-spacing:.02em;line-height:1.45}
+.lvcard span{font-size:9px;color:#8fb3c4;letter-spacing:.02em;line-height:1.4}
+.lvcard .lvreward{color:#ffd98a}
+.lvcard .lvstate{color:#5f8496}
+.lvcard.done{border-color:rgba(255,215,140,.38);background:rgba(255,200,110,.06)}
+.lvcard.done em{color:#ffd98a}
+.lvcard.done .lvstate{color:#bfa56c}
+.lvcard.locked{opacity:.42;cursor:default}
+.lvcard:active{transform:scale(.97)}
+.lvcard.locked:active{transform:none}
+.lvcard.boss{grid-column:1/-1;border-color:rgba(255,150,120,.30);
+  background:linear-gradient(180deg,rgba(64,22,34,.45),rgba(16,10,18,.55))}
+.lvcard.boss em{color:#ff9d8a;letter-spacing:.28em;text-indent:.28em}
+.lvcard.boss strong{font-size:12px;color:#ffe7df}
+.lvcard.boss .lvreward{color:#ffd98a}
+.lvverdict{font-size:32px;font-weight:200;letter-spacing:.16em;text-indent:.16em;color:#9fe8ff;
+  text-shadow:0 0 34px rgba(95,214,255,.5)}
+.lvverdict.fail{color:#ff9d8a;text-shadow:0 0 30px rgba(255,120,90,.35)}
+.lvname{font-size:15px;letter-spacing:.22em;color:#cfe9f6}
+.loconds{display:flex;flex-direction:column;gap:7px;width:100%;max-width:330px}
+.locond{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(9,32,44,.5);
+  font-size:11px;letter-spacing:.05em;color:#b7d3e0}
+.locond b{flex:none;width:58px;text-align:left;color:#dcf4ff;font-weight:400}
+.locond span{flex:1;text-align:left;color:#8fb3c4}
+.locond i{font-style:normal;font-size:12px;color:#8fe6ff}
+.locond.bad{border-color:rgba(255,120,100,.22)}
+.locond.bad i{color:#ff9d8a}
+.lvreward{font-size:11px;letter-spacing:.05em;min-height:16px;max-width:330px;text-align:center;line-height:1.6}
+
 /* ---------- 提示 ---------- */
 #toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translate(-50%,-14px);
   background:rgba(10,38,52,.92);border:1px solid rgba(120,225,255,.3);color:#bfefff;
@@ -153,6 +272,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   transition:.35s;pointer-events:none;z-index:60;white-space:nowrap;
   box-shadow:0 0 30px rgba(80,200,255,.2)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 漂流瓶里的句子 */
+#bottleMsg{position:fixed;left:50%;top:56%;transform:translate(-50%,10px);max-width:80vw;
+  padding:13px 20px;border-radius:16px;background:rgba(8,30,42,.86);
+  border:1px solid rgba(255,220,150,.35);color:#ffe9bd;font-size:13px;line-height:1.75;
+  letter-spacing:.06em;text-align:center;opacity:0;transition:.45s;pointer-events:none;
+  z-index:40;box-shadow:0 14px 40px rgba(0,0,0,.4);white-space:pre-wrap}
+#bottleMsg.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- 联机排行榜 ---------- */
 .submit{display:flex;gap:10px;align-items:center;justify-content:center}
 .submit.hide{display:none}
@@ -179,6 +306,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .brow.top1 .n{color:#eaf9ff}
 .brow.me{outline:1px solid rgba(120,225,255,.45);background:rgba(95,214,255,.07)}
 
+/* ---------- 天气 ---------- */
+.wxline{font-size:11px;letter-spacing:.2em;color:#7fa6b8;margin-top:-6px}
+.wxline b{color:#cdefff;font-weight:400}
+
+/* ---------- 成就展厅 ---------- */
+.achbtn{cursor:pointer;font-size:11px;letter-spacing:.14em;color:#8fb3c4;
+  border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:8px 16px;
+  background:rgba(255,255,255,.02);transition:.25s;user-select:none}
+.achbtn:active{transform:scale(.97)}
+.achbtn b{color:#9fe8ff;font-weight:400}
+.achgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:342px;
+  max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px}
+.acard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 5px 10px;
+  border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(9,32,44,.5)}
+.acard.off{opacity:.42}
+.medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  border:2px solid currentColor;color:#4c6472;
+  background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.10),rgba(0,0,0,.28))}
+.acard .an{font-size:11px;color:#cfe9f6;letter-spacing:.05em;text-align:center}
+.acard .at{font-size:9px;color:#5f8496;line-height:1.45;text-align:center}
+
 @media (max-height: 700px){
   .screen{gap:10px;padding:18px 20px}
   h1{font-size:clamp(40px,13vw,62px)}
@@ -197,11 +345,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 <body>
 <canvas id="c"></canvas>
 
+<div id="topbar" class="hidden">
+  <button id="btnSettings" title="设置">设置</button>
+  <button id="btnMute" title="声音">声音</button>
+  <button id="btnPlay" title="玩法介绍">玩法</button>
+</div>
+
 <div id="hud" class="hide">
   <div class="side">
     <div class="num" id="score">0</div>
     <div class="lab">星屑</div>
   </div>
+  <div id="lvHud" class="hidden"></div>
   <div class="side right">
     <div class="num" id="timer">60</div>
     <div class="lab">秒</div>
@@ -210,12 +365,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 </div>
 
 <div class="screen" id="menu">
-  <button id="btnSettings" title="设置">设</button>
-  <button id="btnMute" title="声音">音</button>
   <div class="tag">H5 · 一分钟呼吸游戏</div>
+  <div class="wxline" id="weatherLine">今日天气 · 晴</div>
   <h1>潮汐</h1>
   <p class="sub">你控制不了船，只能控制呼吸。<br>按住屏息，潮水托起小船；松开呼气，潮水退落。</p>
-  <button class="btn" id="btnStart">开始 · 60 秒</button>
+  <div class="modebar">
+    <button id="menuModeNormal" class="on">普通模式</button>
+    <button id="menuModeLevel">关卡模式</button>
+  </div>
+  <button class="btn" id="btnStart"><span id="startLabel">开始 · 60 秒</span><i class="pbar" id="startPbar"></i></button>
   <div class="meta">
     <span id="bestLine">最佳 0</span>
     <span id="streakLine">连续 0 天</span>
@@ -224,6 +382,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <div class="row">
     <button class="btn ghost small hidden" id="btnBoard">排行榜</button>
     <button class="btn ghost small" id="btnSkins">皮肤商店</button>
+    <button class="btn ghost small" id="btnAch">成就</button>
   </div>
   <div class="achs" id="achRow"></div>
   <p class="hint">呼吸环扩张时按住，潮水涨得更快<br>高处的星屑要涨潮，低处的要退潮 —— 但低处有暗礁</p>
@@ -279,20 +438,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
         <button data-v="120">120 秒</button>
       </div>
     </div>
+    <div class="desc">难度与时长只在普通模式生效；关卡模式固定 60 秒，命数按关卡结算</div>
 
     <div class="setrow">
       <label>省电模式</label>
       <button class="switch" id="setLite"><i></i></button>
     </div>
     <div class="desc">关闭粒子和光晕，老旧手机更流畅</div>
-
-    <div class="hidden" id="rowCheat">
-      <div class="setrow" style="margin-bottom:8px">
-        <label style="color:#ffd98a">✧ 潮汐之心</label>
-        <button class="switch" id="setCheat"><i></i></button>
-      </div>
-      <div class="desc" style="color:#b99a5e">无敌 + 星屑暴雨 · 开启后本局不计入排行榜</div>
-    </div>
   </div>
 
   <div class="row" style="margin-top:4px">
@@ -308,6 +460,38 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <div class="skingrid" id="skinList"></div>
   <p class="desc" id="shopHint" style="text-align:center">接住星屑可以获得金币</p>
   <button class="btn ghost" id="btnSkinsClose">返 回</button>
+</div>
+
+<div class="screen hide" id="ach">
+  <div class="tag">成 就 展 厅</div>
+  <div class="achgrid" id="achGrid"></div>
+  <div class="meta"><span id="achCount">0 / 0 已解锁</span><span id="bottleCount" style="color:#ffe6a8"></span></div>
+  <button class="btn ghost" id="btnAchClose">返 回</button>
+</div>
+
+<div class="screen hide" id="levels">
+  <div class="tag">关 卡 挑 战</div>
+  <div class="modebar">
+    <button id="lvModeNormal">普通模式</button>
+    <button id="lvModeLevel" class="on">关卡模式</button>
+  </div>
+  <div class="meta"><span id="lvCoins" style="color:#ffd98a">✦ 0</span><span id="lvProgress">已通关 0 / 10</span></div>
+  <div class="lvwrap" id="lvList"></div>
+  <div class="desc" style="text-align:center;max-width:330px">固定 60 秒 · 命数由关卡决定 · 不计入排行榜<br>每关首通领奖励 · 奖励只发一次 · 不结算星屑金币</div>
+  <button class="btn ghost" id="btnLevelClose">返 回</button>
+</div>
+
+<div class="screen hide" id="levelover">
+  <div class="tag">关 卡 结 算</div>
+  <div class="lvverdict" id="loVerdict">闯关成功</div>
+  <div class="lvname" id="loName">1-1</div>
+  <div class="desc" id="loSub">3 命 · 返航</div>
+  <div class="loconds" id="loConds"></div>
+  <div class="lvreward" id="loReward"></div>
+  <div class="row">
+    <button class="btn" id="loNext">下一关</button>
+    <button class="btn ghost" id="loBack">关卡选择</button>
+  </div>
 </div>
 
 <div class="screen hide" id="board">
@@ -332,7 +516,50 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   </div>
 </div>
 
+<div class="modal hide" id="intro">
+  <div class="notice">
+    <button class="x" id="introX" title="关闭" aria-label="关闭">×</button>
+    <div class="nhead">
+      <div class="ntag">公 告</div>
+      <div class="ntitle">玩 法 介 绍</div>
+      <div class="nsub">潮汐 · 一分钟呼吸游戏</div>
+    </div>
+    <div class="nlist" id="introList">
+      <div class="nitem">
+        <i class="nicon">↑</i>
+        <div><b>按住屏幕 · 潮水上涨</b><span>呼吸环扩张时按住屏幕（或空格键），潮水涨得更快，托起小船；松开手，潮水慢慢落回去。</span></div>
+      </div>
+      <div class="nitem">
+        <i class="nicon gold">✦</i>
+        <div><b>接住星屑</b><span>高处的星屑要涨潮去接，低处的要等退潮。金色的潮汐之星更值钱，连续接住还有连击加成。</span></div>
+      </div>
+      <div class="nitem">
+        <i class="nicon warn">▲</i>
+        <div><b>避开障碍</b><span>暗礁、浮冰，还有掠过海面的海鸥。撞上会掉一颗心并损失时间，心耗尽就会沉没。</span></div>
+      </div>
+      <div class="nitem">
+        <i class="nicon">⚓</i>
+        <div><b>活着靠岸</b><span>倒计时结束且船还在，就能归航。归航成功才会获得金币，沉没则本局没有金币。</span></div>
+      </div>
+      <div class="nitem">
+        <i class="nicon gold">⚑</i>
+        <div><b>关卡模式</b><span>菜单里可切换到关卡模式：三大关各 3 小关，按命数与星屑目标通关领金币；全部通关后解锁魔王关，首通可得限定海盗船。</span></div>
+      </div>
+      <div class="nitem">
+        <i class="nicon secret">✉</i>
+        <div><b>海上的小秘密</b><span>漂流瓶、跃出水面的鲸、划过的流星……还有几处藏在角落里的小彩蛋，等你自己发现。</span></div>
+      </div>
+    </div>
+    <div class="ntip">右上角「设置」可调整音量、难度、单局时长与省电模式；金币可在「皮肤商店」兑换新船；「成就」展厅有 12 枚徽章。</div>
+    <div class="nfoot">
+      <button class="btn" id="introGo">知 道 了</button>
+      <div class="nhow">之后可点菜单左上角的「玩法」再次查看</div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
+<div id="bottleMsg"></div>
 <div id="err"></div>
 
 <script>
@@ -363,14 +590,90 @@ window.addEventListener('error', function(e){
 ============================================================ */
 var SAVE_KEY = 'tide.save.v2';
 var ACHS = [
-  { id:'first',   icon:'✦', name:'初次启航', tip:'完成第一局' },
-  { id:'clean',   icon:'☾', name:'无伤归航', tip:'一局内没有撞上暗礁' },
-  { id:'s300',    icon:'≈', name:'潮生',     tip:'单局收集 300 星屑' },
-  { id:'s800',    icon:'✧', name:'月下渡海', tip:'单局收集 800 星屑' },
-  { id:'combo15', icon:'∞', name:'一气呵成', tip:'连续收取 15 颗星屑' },
-  { id:'golden',  icon:'★', name:'拾星者',   tip:'拾取一颗潮汐之星' },
-  { id:'streak3', icon:'☀', name:'三日之约', tip:'连续游玩 3 天' }
+  { id:'first',   icon:'✦', name:'初次启航', tip:'完成第一局',        color:'#8fe6ff' },
+  { id:'clean',   icon:'☾', name:'无伤归航', tip:'一局内没有撞上任何障碍', color:'#bfe9ff' },
+  { id:'s300',    icon:'≈', name:'潮生',     tip:'单局收集 300 星屑',  color:'#7fe8c2' },
+  { id:'s800',    icon:'✧', name:'月下渡海', tip:'单局收集 800 星屑',  color:'#9d8cf0' },
+  { id:'combo15', icon:'∞', name:'一气呵成', tip:'连续收取 15 颗星屑', color:'#ffd98a' },
+  { id:'golden',  icon:'★', name:'拾星者',   tip:'拾取一颗潮汐之星',   color:'#ffe08a' },
+  { id:'streak3', icon:'☀', name:'三日之约', tip:'连续游玩 3 天',      color:'#ffb36b' },
+  { id:'sink',    icon:'⚓', name:'沉入海底', tip:'第一次沉没',         color:'#87a2b5' },
+  { id:'shop',    icon:'⛵', name:'新船下水', tip:'兑换第一款皮肤',     color:'#7fe8c2' },
+  { id:'egg',     icon:'✵', name:'潮汐之心', tip:'找到隐藏彩蛋',       color:'#ffd98a' },
+  { id:'star',    icon:'✹', name:'星尘',     tip:'解锁隐藏皮肤',       color:'#cbb8ff' },
+  { id:'bottle',  icon:'✉', name:'拾瓶人',   tip:'拾到一个漂流瓶',     color:'#ffe6a8' }
 ];
+
+/* 漂流瓶里的话 */
+var QUOTES = [
+  '潮水退去的时候，沙子记得每一道浪。',
+  '慢一点，星星不会跑。',
+  '今天的风，是昨天的海浪寄来的信。',
+  '你呼出的那一口气，正托着某只鲸鱼。',
+  '海不知道自己在发光，它只是接住了月亮。',
+  '迷路的时候，就跟着潮声走。',
+  '所有的搁浅，都是为了下一次涨潮。',
+  '把没说出口的话，放进瓶子里交给海。',
+  '夜再长，也会有鱼跃出来看星星。',
+  '呼吸是一件小事，但它一直在。'
+];
+
+/* ---------- 每日天气（云 / 雨 / 雪 / 雷，光影由「时段」决定） ---------- */
+var WEATHERS = {
+  clear:   { name:'晴',   cloud:0.10, rain:0, snow:0, dim:0,    stars:1.0  },
+  cloudy:  { name:'多云', cloud:0.65, rain:0, snow:0, dim:0.06, stars:0.55 },
+  rain:    { name:'雨',   cloud:0.80, rain:1, snow:0, dim:0.18, stars:0.25 },
+  snow:    { name:'雪',   cloud:0.75, rain:0, snow:1, dim:0.05, stars:0.35 },
+  thunder: { name:'雷雨', cloud:0.90, rain:1, snow:0, dim:0.24, stars:0.10 }
+};
+function pickWeather(){
+  var d = new Date();
+  var seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  seed = (seed * 9301 + 49297) % 233280;
+  var ids = Object.keys(WEATHERS);
+  return ids[seed % ids.length];
+}
+var WX = pickWeather();
+/* 调试：?wx=rain 可以预览指定天气 */
+try {
+  var wm = String(location.search).match(/wx=([a-z]+)/);
+  if (wm && WEATHERS[wm[1]]) WX = wm[1];
+} catch(e){}
+
+/* ---------- 时段光影：按「现在几点」决定夜晚 / 清晨 / 白天 / 黄昏 ---------- */
+var SLOTS = {
+  dawn:  { name:'清晨',
+           sky:['#16243a','#2e3d57','#6b5a6e','#d08a5c','#2a2f3c'],
+           water:['#2a6e86','#184c60','#0c3442','#051a24'],
+           stars:0.30, moon:0, sun:1, warm:1 },
+  day:   { name:'白天',
+           sky:['#0e3d5a','#1b6580','#2f8aa0','#52a9bb','#123a4c'],
+           water:['#2f9fbc','#1d728e','#0f4a60','#082a38'],
+           stars:0.00, moon:0, sun:1, warm:0 },
+  dusk:  { name:'黄昏',
+           sky:['#221630','#4a2a3c','#8a4348','#d0764a','#2a1c26'],
+           water:['#2a5f78','#1b3f52','#10283a','#071a26'],
+           stars:0.45, moon:0, sun:1, warm:1 },
+  night: { name:'夜晚',
+           sky:['#010810','#03121c','#051b26','#07222c','#03121a'],
+           water:['#1b7490','#0e4a5f','#082f40','#03141e'],
+           stars:1.80, moon:1, sun:0, warm:0 }
+};
+function timeSlot(){
+  var h = new Date().getHours();
+  if (h >= 5 && h < 8)  return 'dawn';
+  if (h >= 8 && h < 17) return 'day';
+  if (h >= 17 && h < 19) return 'dusk';
+  return 'night';
+}
+var SLOT = (function(){
+  try {
+    var tm = String(location.search).match(/time=(dawn|day|dusk|night)/);
+    if (tm) return tm[1];
+  } catch(e){}
+  return timeSlot();
+})();
+function slotName(){ return (SLOTS[SLOT] || SLOTS.night).name; }
 
 var save = { best:0, streak:0, lastDay:'', plays:0, ach:{}, muted:false };
 try {
@@ -386,12 +689,12 @@ function persist(){
    设置（音量 / 难度 / 时长 / 省电）
 ============================================================ */
 var DIFFS = {
-  easy:   { hearts:4, orb:0.82, reef:1.30, penalty:2,
-            desc:'4 颗心 · 星屑更密 · 暗礁更少 · 撞击只扣 2 秒' },
-  normal: { hearts:3, orb:1.00, reef:1.00, penalty:4,
+  easy:   { hearts:4, orb:0.82, reef:1.30, gull:1.45, penalty:2,
+            desc:'4 颗心 · 星屑更密 · 障碍更少 · 撞击只扣 2 秒' },
+  normal: { hearts:3, orb:1.00, reef:1.00, gull:1.00, penalty:4,
             desc:'3 颗心 · 标准节奏 · 撞击扣 4 秒' },
-  hard:   { hearts:2, orb:1.15, reef:0.75, penalty:6,
-            desc:'2 颗心 · 星屑更稀 · 暗礁更密 · 撞击扣 6 秒' }
+  hard:   { hearts:2, orb:1.15, reef:0.75, gull:0.72, penalty:6,
+            desc:'2 颗心 · 星屑更稀 · 障碍更密 · 撞击扣 6 秒' }
 };
 
 var SKINS = {
@@ -401,6 +704,8 @@ var SKINS = {
   crimson: { name:'绯红', price:180, sail:'#ffc0c0', hull:'#e08080', glow:'rgba(255,120,120,.92)', halo:'255,120,120' },
   aurora:  { name:'极光', price:300, sail:'#d3c6ff', hull:'#9d8cf0', glow:'rgba(170,140,255,.92)', halo:'170,140,255' },
   jade:    { name:'墨玉', price:480, sail:'#c2f5e6', hull:'#79c9b4', glow:'rgba(120,220,190,.92)', halo:'120,220,190' },
+  pirate:  { name:'海盗船', price:-1, boss:true, pirate:true,
+             sail:'#4a2230', hull:'#b07a45', glow:'rgba(255,120,90,.95)', halo:'255,130,95' },
   star:    { name:'星尘', price:-1, egg:true,
              sail:'#ffffff', hull:'#d6c8ff', glow:'rgba(210,190,255,.96)', halo:'210,190,255' }
 };
@@ -421,7 +726,7 @@ var CFG = {
   diff:     save.diff || 'normal',
   duration: save.duration || 60,
   lite:     !!save.lite,
-  cheat:    !!save.cheat,
+  cheat:    false,           /* 潮汐之心只对触发它的那一局有效，不存档 */
   skin:     save.skin || 'default'
 };
 if (!SKINS[CFG.skin]) CFG.skin = 'default';
@@ -429,7 +734,8 @@ if (!SKINS[CFG.skin]) CFG.skin = 'default';
 if (CFG.skin !== 'default' && !ownSkin(CFG.skin)) unlockSkinId(CFG.skin);
 
 /* 彩蛋状态 */
-var EGG = { step: 0, t0: 0, unlocked: !!save.egg };
+/* save.egg 记录是否发现过潮汐之心（用于成就与设置里的提示） */
+var EGG = { unlocked: !!save.egg };
 if (!DIFFS[CFG.diff]) CFG.diff = 'normal';
 if ([60,90,120].indexOf(CFG.duration) < 0) CFG.duration = 60;
 
@@ -438,21 +744,33 @@ function saveCfg(){
   save.diff = CFG.diff;
   save.duration = CFG.duration;
   save.lite = CFG.lite;
-  save.cheat = CFG.cheat;
   save.skin = CFG.skin;
   persist();
 }
 
-/* ---------- 第二彩蛋：连点标题 7 次 ---------- */
-var TAP = { n: 0, t: 0 };
-function eggTapTitle(){
+/* ---------- 彩蛋皮肤：在成就展厅按顺序点亮 潮生 → 月下渡海 → 拾星者 → 星尘 ---------- */
+var STAR_SEQ = ['s300', 's800', 'golden', 'star'];
+var STAR_STEP = { i: 0, t: 0 };
+function eggTapAch(id){
+  if (save.eggSkin) return;
   var now = Date.now();
-  if (now - TAP.t > 1500) TAP.n = 0;
-  TAP.t = now;
-  TAP.n++;
-  if (TAP.n >= 7){
-    TAP.n = 0;
+  if (now - STAR_STEP.t > 1600) STAR_STEP.i = 0;
+  STAR_STEP.t = now;
+  if (id === STAR_SEQ[STAR_STEP.i]){
+    STAR_STEP.i++;
+  } else if (id === STAR_SEQ[0]){
+    STAR_STEP.i = 1;             /* 点错后，从第一步重新开始 */
+  } else {
+    STAR_STEP.i = 0;
+    return;
+  }
+  tone(700 + STAR_STEP.i*60, 860 + STAR_STEP.i*60, 0.09, 'sine', 0.035);
+  if (STAR_STEP.i >= STAR_SEQ.length){
+    STAR_STEP.i = 0;
     unlockSkin();
+    renderAch();
+    /* 稍微等一下，再带你去商店看看新船 */
+    setTimeout(function(){ if (G.state === 'menu') openSkins(); }, 900);
   }
 }
 function unlockSkin(){
@@ -462,6 +780,7 @@ function unlockSkin(){
   CFG.skin = 'star';
   saveCfg();
   syncSettings();
+  unlock('star');
   toast('彩蛋皮肤 · 星尘');
   tone(660, 990, 0.22, 'triangle', 0.07);
   setTimeout(function(){ tone(990, 1320, 0.3, 'triangle', 0.07); }, 160);
@@ -487,7 +806,7 @@ function renderSkins(){
 
     var b = document.createElement('button');
     b.className = 'skin' + (CFG.skin === id ? ' on' : '') +
-                  (owned ? '' : ' locked') + (s.egg ? ' egg' : '');
+                  (owned ? '' : ' locked') + (s.egg ? ' egg' : '') + (s.boss ? ' boss' : '');
     b.setAttribute('data-skin', id);
 
     var dot = document.createElement('i');
@@ -507,6 +826,11 @@ function renderSkins(){
       var p = document.createElement('em');
       p.textContent = '✦' + s.price;
       b.appendChild(p);
+    } else if (s.boss){
+      var lim = document.createElement('em');
+      lim.textContent = owned ? '限定' : '魔王关';
+      if (!owned) lim.style.color = '#ff9d8a';
+      b.appendChild(lim);
     }
     box.appendChild(b);
   }
@@ -519,23 +843,104 @@ function openSkins(){
   showScreen(el('skins'));
 }
 
-/* ---------- 彩蛋：音量 0 → 100，再切「挑战」 ---------- */
-function eggCheckVolume(v){
-  if (EGG.unlocked) return;
-  var now = Date.now();
-  if (v <= 0.001){
-    EGG.step = 1;
-    EGG.t0 = now;
-  } else if (v >= 0.999 && EGG.step === 1 && now - EGG.t0 < 8000){
-    EGG.step = 2;
-    EGG.t0 = now;
-  }
+/* ============================================================
+   关卡模式：三大关 + 魔王关
+============================================================ */
+var LEVELS = [
+  { id:1,  ch:1, short:'1-1',    hearts:3, stars:0,    bottles:0, coins:10  },
+  { id:2,  ch:1, short:'1-2',    hearts:3, stars:100,  bottles:0, coins:20  },
+  { id:3,  ch:1, short:'1-3',    hearts:3, stars:300,  bottles:0, coins:30  },
+  { id:4,  ch:2, short:'2-1',    hearts:2, stars:400,  bottles:0, coins:40  },
+  { id:5,  ch:2, short:'2-2',    hearts:2, stars:500,  bottles:0, coins:50  },
+  { id:6,  ch:2, short:'2-3',    hearts:2, stars:600,  bottles:0, coins:60  },
+  { id:7,  ch:3, short:'3-1',    hearts:1, stars:700,  bottles:0, coins:70  },
+  { id:8,  ch:3, short:'3-2',    hearts:1, stars:800,  bottles:0, coins:80  },
+  { id:9,  ch:3, short:'3-3',    hearts:1, stars:900,  bottles:0, coins:90  },
+  { id:10, ch:4, short:'魔王关', boss:true, hearts:1, stars:1500, bottles:2, coins:100,
+    skin:'pirate', bottlePlan:[8, 24, 40] }
+];
+var CHAPTERS = [
+  { id:1, name:'第一关', levels:[1,2,3] },
+  { id:2, name:'第二关', levels:[4,5,6] },
+  { id:3, name:'第三关', levels:[7,8,9] },
+  { id:4, name:'魔王关',  levels:[10] }
+];
+function levelById(id){
+  for (var i=0;i<LEVELS.length;i++) if (LEVELS[i].id === id) return LEVELS[i];
+  return null;
 }
-function eggCheckDiff(v){
-  if (EGG.unlocked) return;
-  if (v === 'hard' && EGG.step === 2 && Date.now() - EGG.t0 < 8000){
-    unlockEgg();
+function levelIndex(id){
+  for (var i=0;i<LEVELS.length;i++) if (LEVELS[i].id === id) return i;
+  return -1;
+}
+function levelCleared(id){
+  return !!(save.levels && save.levels[id]);
+}
+function levelUnlocked(id){
+  var i = levelIndex(id);
+  if (i < 0) return false;
+  return i === 0 || levelCleared(LEVELS[i-1].id);
+}
+function nextLevelId(id){
+  var i = levelIndex(id);
+  return (i >= 0 && i < LEVELS.length - 1) ? LEVELS[i+1].id : 0;
+}
+function levelCondition(lv){
+  var s = lv.hearts + ' 命 · ' + (lv.stars > 0 ? lv.stars + ' 星' : '返航');
+  if (lv.bottles > 0) s += ' · ' + lv.bottles + ' 漂流瓶';
+  return s;
+}
+function levelReward(lv){
+  return '+' + lv.coins + ' ✦' + (lv.skin ? ' + 海盗船' : '');
+}
+function chapterOf(ch){
+  for (var i=0;i<CHAPTERS.length;i++) if (CHAPTERS[i].id === ch) return CHAPTERS[i];
+  return null;
+}
+
+/* ---------- 潮汐之心：静音 + 挑战难度，长按「开始」2 秒（仅本局无敌） ---------- */
+var CHARGE_MS = 2000;
+var CHARGE = { t0: 0, raf: 0 };
+function heartReady(){
+  return CFG.diff === 'hard' && (save.muted || CFG.volume <= 0.001);
+}
+function chargeTick(){
+  if (!CHARGE.t0) return;
+  if (G.state !== 'menu'){ cancelCharge(); return; }
+  var p = (performance.now() - CHARGE.t0) / CHARGE_MS;
+  if (p >= 1){
+    cancelCharge();
+    fireHeart();
+    return;
   }
+  if (el('startPbar')) el('startPbar').style.width = (p * 100).toFixed(1) + '%';
+  CHARGE.raf = requestAnimationFrame(chargeTick);
+}
+function beginCharge(e){
+  if (G.state !== 'menu' || CHARGE.t0) return;
+  if (!heartReady()) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  CHARGE.t0 = performance.now();
+  var b = el('btnStart');
+  if (b) b.classList.add('charging');
+  if (el('startPbar')) el('startPbar').style.width = '0%';
+  CHARGE.raf = requestAnimationFrame(chargeTick);
+}
+function cancelCharge(){
+  CHARGE.t0 = 0;
+  if (CHARGE.raf){ cancelAnimationFrame(CHARGE.raf); CHARGE.raf = 0; }
+  var b = el('btnStart'), p = el('startPbar');
+  if (b) b.classList.remove('charging');
+  if (p) p.style.width = '0%';
+}
+function fireHeart(){
+  cancelCharge();
+  if (!EGG.unlocked) unlockEgg();
+  CFG.cheat = true;              /* 只给这一局 */
+  startGame(true);
+  G.hold = true;                 /* 手指还按着，直接开始涨潮 */
+  toast('潮汐之心 · 本局无敌');
+  sfx.gold();
 }
 function unlockEgg(){
   if (EGG.unlocked) return;
@@ -543,7 +948,7 @@ function unlockEgg(){
   save.egg = true;
   persist();
   syncSettings();
-  toast('彩蛋解锁 · 潮汐之心');
+  unlock('egg');
   tone(523, 784, 0.18, 'triangle', 0.07);
   setTimeout(function(){ tone(784, 1046, 0.2, 'triangle', 0.07); }, 130);
   setTimeout(function(){ tone(1046, 1568, 0.4, 'triangle', 0.07); }, 280);
@@ -563,15 +968,8 @@ function syncSettings(){
   var sw = el('setLite');
   if (sw) sw.classList.toggle('on', !!CFG.lite);
 
-  var row = el('rowCheat');
-  if (row) row.classList.toggle('hidden', !EGG.unlocked);
-  var cs = el('setCheat');
-  if (cs) cs.classList.toggle('on', !!CFG.cheat);
-  var gb = el('btnSettings');
-  if (gb) gb.classList.toggle('egg', !!EGG.unlocked);
-
-  var start = el('btnStart');
-  if (start) start.textContent = '开始 · ' + CFG.duration + ' 秒';
+  var sl = el('startLabel');
+  if (sl) sl.textContent = '开始 · ' + CFG.duration + ' 秒';
 }
 
 function toggleSeg(box, value){
@@ -618,7 +1016,25 @@ var sfx = {
   hit:   function(){ tone(150, 50, 0.34, 'sawtooth', 0.09); },
   start: function(){ tone(300, 620, 0.45, 'sine', 0.05); },
   end:   function(){ tone(560, 210, 0.75, 'sine', 0.05); },
-  ach:   function(){ tone(660, 1010, 0.42, 'triangle', 0.055); }
+  sink:  function(){ tone(200, 40, 1.0, 'sine', 0.08); },
+  dock:  function(){
+    tone(440, 660, 0.4, 'sine', 0.05);
+    setTimeout(function(){ tone(660, 880, 0.35, 'sine', 0.05); }, 180);
+    setTimeout(function(){ tone(880, 1175, 0.45, 'triangle', 0.05); }, 380);
+  },
+  thunder: function(){
+    tone(70, 32, 1.2, 'sawtooth', 0.07);
+    setTimeout(function(){ tone(48, 26, 1.5, 'sawtooth', 0.05); }, 200);
+  },
+  ach:   function(){ tone(660, 1010, 0.42, 'triangle', 0.055); },
+  bottle: function(){
+    tone(520, 700, 0.22, 'sine', 0.05);
+    setTimeout(function(){ tone(700, 940, 0.3, 'sine', 0.045); }, 130);
+  },
+  whale: function(){
+    tone(130, 70, 1.3, 'sine', 0.06);
+    setTimeout(function(){ tone(90, 140, 1.1, 'sine', 0.04); }, 600);
+  }
 };
 
 /* ============================================================
@@ -634,16 +1050,131 @@ function toast(msg){
 }
 function buildAchRow(){
   var row = el('achRow');
+  if (!row) return;
+  var n = 0;
+  for (var i=0;i<ACHS.length;i++) if (save.ach[ACHS[i].id]) n++;
   row.innerHTML = '';
-  for (var i=0; i<ACHS.length; i++){
-    var a = ACHS[i];
-    var d = document.createElement('div');
-    d.className = 'ach' + (save.ach[a.id] ? ' on' : '');
-    d.textContent = a.icon;
-    d.title = a.name + ' · ' + a.tip;
-    row.appendChild(d);
-  }
+  var b = document.createElement('div');
+  b.className = 'achbtn';
+  b.innerHTML = '成就展厅 · <b>' + n + '</b> / ' + ACHS.length;
+  row.appendChild(b);
 }
+
+function renderAch(){
+  var grid = el('achGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var n = 0;
+  for (var i=0;i<ACHS.length;i++){
+    var a = ACHS[i];
+    var on = !!save.ach[a.id];
+    if (on) n++;
+    var c = document.createElement('div');
+    c.className = 'acard ' + (on ? 'on' : 'off');
+    c.setAttribute('data-ach', a.id);
+    var m = document.createElement('div');
+    m.className = 'medal';
+    if (on){
+      m.style.color = a.color || '#8fe6ff';
+      m.textContent = a.icon;
+    } else {
+      m.textContent = '?';
+    }
+    var nm = document.createElement('div');
+    nm.className = 'an';
+    nm.textContent = on ? a.name : '未解锁';
+    var tp = document.createElement('div');
+    tp.className = 'at';
+    tp.textContent = a.tip;
+    c.appendChild(m); c.appendChild(nm); c.appendChild(tp);
+    grid.appendChild(c);
+  }
+  var cnt = el('achCount');
+  if (cnt) cnt.textContent = n + ' / ' + ACHS.length + ' 已解锁';
+  var bc = el('bottleCount');
+  if (bc) bc.textContent = '✉ ' + (save.bottles || 0) + ' 个漂流瓶';
+}
+
+function openAch(){
+  renderAch();
+  showScreen(el('ach'));
+}
+
+/* ---------- 关卡选择 ---------- */
+function renderLevels(){
+  var box = el('lvList');
+  if (!box) return;
+  box.innerHTML = '';
+  var total = 0;
+  for (var i=0;i<LEVELS.length;i++) if (levelCleared(LEVELS[i].id)) total++;
+
+  for (var c=0;c<CHAPTERS.length;c++){
+    var ch = CHAPTERS[c];
+    var done = 0;
+    for (var j=0;j<ch.levels.length;j++) if (levelCleared(ch.levels[j])) done++;
+
+    var sec = document.createElement('div');
+    sec.className = 'lvchap';
+    var head = document.createElement('div');
+    head.className = 'lvchaphead';
+    var nm = document.createElement('b');
+    nm.textContent = ch.name;
+    var ct = document.createElement('span');
+    ct.textContent = done + ' / ' + ch.levels.length;
+    head.appendChild(nm); head.appendChild(ct);
+    sec.appendChild(head);
+
+    var grid = document.createElement('div');
+    grid.className = 'lvgrid';
+    for (var k=0;k<ch.levels.length;k++){
+      var lv = levelById(ch.levels[k]);
+      if (!lv) continue;
+      var cleared = levelCleared(lv.id);
+      var unlocked = levelUnlocked(lv.id);
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'lvcard' + (cleared ? ' done' : '') + (unlocked ? '' : ' locked') +
+                     (lv.boss ? ' boss' : '');
+      card.setAttribute('data-lv', String(lv.id));
+      if (!unlocked) card.disabled = true;
+      var em = document.createElement('em');
+      em.textContent = lv.boss ? 'BOSS' : lv.short;
+      var cond = document.createElement('strong');
+      cond.textContent = levelCondition(lv);
+      var rw = document.createElement('span');
+      rw.className = 'lvreward';
+      rw.textContent = levelReward(lv);
+      var st = document.createElement('span');
+      st.className = 'lvstate';
+      st.textContent = !unlocked ? '未解锁' : (cleared ? '已通关' : '可挑战');
+      card.appendChild(em); card.appendChild(cond); card.appendChild(rw); card.appendChild(st);
+      grid.appendChild(card);
+    }
+    sec.appendChild(grid);
+    box.appendChild(sec);
+  }
+
+  var lc = el('lvCoins');
+  if (lc) lc.textContent = '✦ ' + (save.coins || 0);
+  var lp = el('lvProgress');
+  if (lp) lp.textContent = '已通关 ' + total + ' / ' + LEVELS.length;
+}
+
+function openLevels(){
+  CFG.cheat = false;
+  G.levelId = null;
+  G.lv = null;
+  G.levelRes = null;
+  cancelCharge();
+  G.state = 'menu';
+  G.tide = 0.06;
+  G.tv = 0;
+  el('hud').classList.add('hide');
+  applySlot();
+  renderLevels();
+  showScreen(el('levels'));
+}
+
 function unlock(id){
   if (save.ach[id]) return;
   var a = null;
@@ -694,17 +1225,41 @@ var G = {
   flash: 0,
   orbs: [],
   reefs: [],
+  gulls: [],
   parts: [],
   texts: [],
   stars: [],
   dust: [],
+  clouds: [],
+  rain: [],
+  snow: [],
   moon: { x:0, y:0, r:0 },
   spawnOrbT: 0,
   spawnReefT: 0,
+  spawnGullT: 2.6,
   hits: 0,
   golden: 0,
   coinsRun: 0,
-  last: null
+  endKind: '',
+  endT: 0,
+  endDone: false,
+  bubT: 0,
+  light: 0,
+  lightT: 0,
+  spawnBottleT: 12,
+  bottlesRun: 0,
+  whale: null,
+  whaleT: 9,
+  meteor: null,
+  meteorT: 5,
+  wakeT: 0,
+  last: null,
+  levelId: null,
+  lv: null,
+  dcfg: null,
+  levelRes: null,
+  bottlePlan: null,
+  bottleIdx: 0
 };
 
 /* ============================================================
@@ -720,12 +1275,7 @@ function resize(){
   cv.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-  skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-  skyGrad.addColorStop(0,    '#03101a');
-  skyGrad.addColorStop(0.28, '#06202e');
-  skyGrad.addColorStop(0.52, '#0a3547');
-  skyGrad.addColorStop(0.66, '#0d4a5c');
-  skyGrad.addColorStop(1,    '#061d28');
+  buildSky();
 
   vign = ctx.createRadialGradient(W*0.5, H*0.44, Math.min(W,H)*0.30,
                                   W*0.5, H*0.50, Math.max(W,H)*0.80);
@@ -736,10 +1286,39 @@ function resize(){
 
   buildStars();
   buildDust();
+  buildWeather();
+}
+function buildSky(){
+  var sl = SLOTS[SLOT] || SLOTS.night;
+  skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+  var stops = [0, 0.28, 0.52, 0.66, 1];
+  for (var si = 0; si < stops.length; si++){
+    skyGrad.addColorStop(stops[si], sl.sky[si]);
+  }
+}
+/* 游戏进行中跨过整点/时段时，重新套用光影 */
+function applySlot(){
+  document.body.setAttribute('data-slot', SLOT);
+  try {
+    if (/[?&]time=(dawn|day|dusk|night)/.test(String(location.search))) return;
+  } catch(e){}
+  var ns = timeSlot();
+  if (ns === SLOT) return;
+  SLOT = ns;
+  document.body.setAttribute('data-slot', SLOT);
+  buildSky();
+  buildStars();
+  var wl = el('weatherLine');
+  if (wl) wl.textContent = weatherLineText();
+}
+function weatherLineText(){
+  return '现在 · ' + slotName() + ' · ' + (WEATHERS[WX] || WEATHERS.clear).name;
 }
 function buildStars(){
   G.stars = [];
-  var n = clamp(Math.round(W*H/11000), 40, 150);
+  var wxs = (WEATHERS[WX] || WEATHERS.clear).stars;
+  var sls = (SLOTS[SLOT] || SLOTS.night).stars;
+  var n = Math.round(clamp(Math.round(W*H/11000), 40, 150) * wxs * sls);
   for (var i=0;i<n;i++){
     G.stars.push({
       x: Math.random()*W,
@@ -764,6 +1343,48 @@ function buildDust(){
     });
   }
 }
+function buildWeather(){
+  var wx = WEATHERS[WX] || WEATHERS.clear;
+  G.clouds = [];
+  if (wx.cloud > 0){
+    var n = Math.round(4 + wx.cloud * 5);
+    for (var i=0;i<n;i++){
+      G.clouds.push({
+        x: Math.random()*W,
+        y: rand(H*0.04, H*0.40),
+        w: rand(70, 150),
+        h: rand(16, 34),
+        spd: rand(2, 7),
+        a: rand(0.03, 0.08) * (0.35 + wx.cloud)
+      });
+    }
+  }
+  G.rain = [];
+  if (wx.rain){
+    var rn = CFG.lite ? 40 : 90;
+    for (var j=0;j<rn;j++){
+      G.rain.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        len: rand(8, 18),
+        spd: rand(420, 720)
+      });
+    }
+  }
+  G.snow = [];
+  if (wx.snow){
+    var sn = CFG.lite ? 30 : 70;
+    for (var k=0;k<sn;k++){
+      G.snow.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        r: rand(0.8, 2.3),
+        spd: rand(28, 68),
+        ph: rand(0, TAU)
+      });
+    }
+  }
+}
 window.addEventListener('resize', resize);
 
 /* ============================================================
@@ -786,13 +1407,40 @@ function spawnOrb(){
 }
 function spawnReef(){
   if (G.reefs.length >= 3) return;
+  var ice = Math.random() < 0.42;
   var tip = rand(baseY() - 128, baseY() - 26);
   G.reefs.push({
     x: W + 110,
     tipY: tip,
     w: rand(62, 112),
     spd: rand(W*0.13, W*0.20),
-    seed: rand(0, 9)
+    seed: rand(0, 9),
+    type: ice ? 'ice' : 'rock'
+  });
+}
+function spawnGull(){
+  if (G.gulls.length >= 3) return;
+  var top = surfaceY(1) + 60;
+  var bot = baseY() - 70;
+  G.gulls.push({
+    x: W + 46,
+    y: rand(top, bot),
+    spd: rand(W*0.13, W*0.20) * (1 + Math.min(G.t, 50)/90),
+    ph: rand(0, TAU),
+    ay: rand(4, 9)
+  });
+}
+function spawnBottle(){
+  var topY = surfaceY(1) + 50;
+  var botY = baseY() - 40;
+  G.orbs.push({
+    x: W + 50,
+    y: rand(Math.min(topY, botY-30), botY),
+    r: 12,
+    spd: rand(W*0.12, W*0.17),
+    ph: rand(0, TAU),
+    golden: false,
+    bottle: true
   });
 }
 
@@ -817,19 +1465,36 @@ function burst(x, y, color, n, power){
 function floatText(x, y, txt, color){
   G.texts.push({ x:x, y:y, txt:txt, color:color||'#9fe8ff', life:1 });
 }
+function bubble(x, y){
+  G.parts.push({
+    x: x + rand(-14, 14),
+    y: y,
+    vx: rand(-8, 8),
+    vy: rand(-42, -18),
+    r: rand(1, 2.6),
+    life: rand(0.6, 1.2),
+    max: 1,
+    color: '210,240,255',
+    rise: true
+  });
+}
 
 /* ============================================================
    游戏流程
 ============================================================ */
 function reset(){
+  var lv = G.levelId ? levelById(G.levelId) : null;
+  G.lv = lv;
+  G.dcfg = lv ? DIFFS.normal : (DIFFS[CFG.diff] || DIFFS.normal);
   G.t = 0;
-  G.time = CFG.duration;
+  G.time = lv ? 60 : CFG.duration;
   G.score = 0;
   G.combo = 0;
   G.bestCombo = 0;
   G.comboT = 0;
-  G.maxHearts = DIFFS[CFG.diff].hearts;
+  G.maxHearts = lv ? lv.hearts : G.dcfg.hearts;
   G.hearts = G.maxHearts;
+  G.levelRes = null;
   G.tide = 0.45;
   G.tv = 0;
   G.hold = false;
@@ -838,16 +1503,43 @@ function reset(){
   G.flash = 0;
   G.orbs = [];
   G.reefs = [];
+  G.gulls = [];
   G.parts = [];
   G.texts = [];
   G.spawnOrbT = 0.5;
   G.spawnReefT = 1.8;
+  G.spawnGullT = 2.6;
   G.hits = 0;
   G.golden = 0;
   G.coinsRun = 0;
+  G.endKind = '';
+  G.endT = 0;
+  G.endDone = false;
+  G.bubT = 0;
+  G.spawnBottleT = (lv && lv.bottlePlan) ? 9999 : rand(9, 16);
+  G.bottlePlan = (lv && lv.bottlePlan) ? lv.bottlePlan.slice() : null;
+  G.bottleIdx = 0;
+  G.bottlesRun = 0;
+  G.whale = null;
+  G.whaleT = rand(8, 16);
+  G.meteor = null;
+  G.meteorT = rand(4, 9);
+  G.wakeT = 0;
 }
 
-var lastHud = { s:-1, t:-1, h:-1 };
+/* 漂流瓶里的话 */
+function showBottleQuote(){
+  var box = el('bottleMsg');
+  if (!box) return;
+  box.textContent = '✉ ' + QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  box.classList.add('show');
+  clearTimeout(showBottleQuote.tm);
+  showBottleQuote.tm = setTimeout(function(){
+    box.classList.remove('show');
+  }, 3600);
+}
+
+var lastHud = { s:-1, t:-1, h:-1, lv:'' };
 function updateHud(){
   if (lastHud.s !== G.score){
     lastHud.s = G.score;
@@ -869,6 +1561,30 @@ function updateHud(){
       box.appendChild(s);
     }
   }
+
+  /* 关卡模式：顶部显示目标与漂流瓶进度 */
+  var lvNow = G.levelId ? levelById(G.levelId) : null;
+  var sub = '';
+  if (lvNow){
+    sub = '目标 ' + (lvNow.stars > 0 ? lvNow.stars + ' 星' : '返航');
+    if (lvNow.bottles > 0){
+      sub += ' · 瓶 ' + Math.min(G.bottlesRun, lvNow.bottles) + '/' + lvNow.bottles;
+    }
+  }
+  var lvk = lvNow ? (lvNow.id + '|' + sub) : '0';
+  if (lastHud.lv !== lvk){
+    lastHud.lv = lvk;
+    var lh = el('lvHud');
+    if (lh){
+      if (lvNow){
+        lh.innerHTML = '<b>' + (lvNow.boss ? '魔王关' : lvNow.short) + '</b><span>' + sub + '</span>';
+        lh.classList.remove('hidden');
+      } else {
+        lh.innerHTML = '';
+        lh.classList.add('hidden');
+      }
+    }
+  }
 }
 
 function showScreen(target){
@@ -877,10 +1593,20 @@ function showScreen(target){
   el('board').classList.add('hide');
   el('settings').classList.add('hide');
   el('skins').classList.add('hide');
+  el('ach').classList.add('hide');
+  el('levels').classList.add('hide');
+  el('levelover').classList.add('hide');
   if (target) target.classList.remove('hide');
+  var top = el('topbar');
+  if (top) top.classList.toggle('hidden', !(target === el('menu') || target === el('levels')));
 }
 
 function showMenu(){
+  CFG.cheat = false;
+  G.levelId = null;
+  G.lv = null;
+  G.levelRes = null;
+  cancelCharge();
   G.state = 'menu';
   G.tide = 0.06;
   G.tv = 0;
@@ -888,21 +1614,35 @@ function showMenu(){
   el('bestLine').textContent = '最佳 ' + Math.floor(save.best);
   el('streakLine').textContent = '连续 ' + save.streak + ' 天';
   el('coinLine').textContent = '✦ ' + (save.coins || 0);
+  applySlot();
+  var wl = el('weatherLine');
+  if (wl) wl.textContent = weatherLineText();
   buildAchRow();
   showScreen(el('menu'));
   syncSettings();
 }
 
-function startGame(){
+function startGame(cheat, levelId){
+  CFG.cheat = !!cheat;           /* 每次开局都重新判定，普通开局自动关闭无敌 */
+  G.levelId = levelId || null;
+  applySlot();
   reset();
   G.state = 'play';
-  lastHud = { s:-1, t:-1, h:-1 };
+  lastHud = { s:-1, t:-1, h:-1, lv:'' };
   el('hud').classList.remove('hide');
   el('hud').classList.toggle('cheat', !!CFG.cheat);
   showScreen(null);
   updateHud();
   sfx.start();
   audio();
+}
+
+/* 开始某一关（force 仅调试用） */
+function startLevel(id, force){
+  var lv = levelById(id);
+  if (!lv) return;
+  if (!force && !levelUnlocked(id)){ toast('先通关上一关'); return; }
+  startGame(false, id);
 }
 
 function rankOf(s){
@@ -930,12 +1670,19 @@ function bumpStreak(){
   if (save.streak >= 3) unlock('streak3');
 }
 
-function endGame(){
+var END_DUR = 2.1;
+
+function endGame(kind){
   if (G.state !== 'play') return;
-  G.state = 'over';
+
+  G.endKind = (kind === 'sink') ? 'sink' : 'dock';
+  G.endT = 0;
+  G.endDone = false;
+  G.state = 'ending';
   G.hold = false;
   sfx.end();
 
+  var lv = G.lv;
   var score = Math.round(G.score);
   var peace = clamp(Math.round(score/12 + G.hearts*7), 0, 100);
   var rank = rankOf(score);
@@ -943,7 +1690,41 @@ function endGame(){
 
   if (isBest) save.best = score;
   save.plays = (save.plays || 0) + 1;
-  save.coins = (save.coins || 0) + G.coinsRun;
+
+  var wonCoins = 0;
+  if (lv){
+    /* 关卡模式：只结算关卡奖励，首通发放一次 */
+    var success = (G.endKind === 'dock') && score >= lv.stars && G.bottlesRun >= lv.bottles;
+    var first = success && !levelCleared(lv.id);
+    if (success){
+      if (!save.levels) save.levels = {};
+      save.levels[lv.id] = 1;
+    }
+    if (first){
+      wonCoins = lv.coins;
+      save.coins = (save.coins || 0) + wonCoins;
+      if (lv.skin){
+        unlockSkinId(lv.skin);
+        CFG.skin = lv.skin;
+        saveCfg();
+      }
+    }
+    G.levelRes = {
+      success: success,
+      first: first,
+      dock: G.endKind === 'dock',
+      score: score,
+      bottles: G.bottlesRun,
+      coins: wonCoins,
+      nextId: success ? nextLevelId(lv.id) : 0
+    };
+  } else {
+    /* 普通模式：沉没不结算金币 */
+    wonCoins = (G.endKind === 'dock') ? G.coinsRun : 0;
+    if (G.endKind === 'sink') G.coinsRun = 0;
+    save.coins = (save.coins || 0) + wonCoins;
+  }
+  save.bottles = (save.bottles || 0) + G.bottlesRun;
   persist();
 
   unlock('first');
@@ -951,20 +1732,96 @@ function endGame(){
   if (score >= 300) unlock('s300');
   if (score >= 800) unlock('s800');
   if (G.bestCombo >= 15) unlock('combo15');
+  if (G.endKind === 'sink') unlock('sink');
   bumpStreak();
 
   G.last = { score:score, peace:peace, rank:rank, combo:G.bestCombo, best:Math.floor(save.best) };
 
-  el('ovRank').textContent = rank;
-  el('ovScore').textContent = String(score);
-  el('ovPeace').textContent = peace + '%';
-  el('ovCombo').textContent = String(G.bestCombo);
-  el('ovBest').textContent = String(Math.floor(save.best));
-  el('ovBestBadge').classList.toggle('hide', !isBest);
-  el('coinGain').textContent = G.coinsRun > 0 ? '+ ' + G.coinsRun + ' ✦ 金币' : '';
+  if (lv){
+    fillLevelOver(lv, G.levelRes);
+  } else {
+    el('ovRank').textContent = rank;
+    el('ovScore').textContent = String(score);
+    el('ovPeace').textContent = peace + '%';
+    el('ovCombo').textContent = String(G.bestCombo);
+    el('ovBest').textContent = String(Math.floor(save.best));
+    el('ovBestBadge').classList.toggle('hide', !isBest);
+
+    if (G.endKind === 'sink'){
+      el('coinGain').textContent = '沉没 · 本局未获得金币';
+      el('coinGain').style.color = '#d99a92';
+    } else {
+      el('coinGain').textContent = wonCoins > 0 ? '+ ' + wonCoins + ' ✦ 金币' : '';
+      el('coinGain').style.color = '#ffd98a';
+    }
+  }
+
+  if (G.endKind === 'sink'){
+    burst(boatX(), boatY(), '200,240,255', 18, 150);
+    sfx.sink();
+  } else {
+    sfx.dock();
+  }
+}
+
+/* 关卡结算画面 */
+function fillLevelOver(lv, r){
+  var nm = el('loName');
+  if (nm) nm.textContent = lv.boss ? '魔王关' : lv.short;
+  var sb = el('loSub');
+  if (sb) sb.textContent = levelCondition(lv);
+  var vd = el('loVerdict');
+  if (vd){
+    vd.textContent = r.success ? '闯关成功' : '闯关失败';
+    vd.classList.toggle('fail', !r.success);
+  }
+  var box = el('loConds');
+  if (box){
+    var html = '';
+    html += '<div class="locond ' + (r.dock ? 'ok' : 'bad') + '"><b>返航</b><span>' +
+            (r.dock ? '已靠岸' : '沉没了') + '</span><i>' + (r.dock ? '✓' : '✗') + '</i></div>';
+    if (lv.stars > 0){
+      var okS = r.score >= lv.stars;
+      html += '<div class="locond ' + (okS ? 'ok' : 'bad') + '"><b>星屑</b><span>' +
+              r.score + ' / ' + lv.stars + '</span><i>' + (okS ? '✓' : '✗') + '</i></div>';
+    } else {
+      html += '<div class="locond ok"><b>本局星屑</b><span>' + r.score + ' 星</span><i>✦</i></div>';
+    }
+    if (lv.bottles > 0){
+      var okB = r.bottles >= lv.bottles;
+      html += '<div class="locond ' + (okB ? 'ok' : 'bad') + '"><b>漂流瓶</b><span>' +
+              r.bottles + ' / ' + lv.bottles + '</span><i>' + (okB ? '✓' : '✗') + '</i></div>';
+    }
+    box.innerHTML = html;
+  }
+  var rw = el('loReward');
+  if (rw){
+    if (r.success){
+      if (r.first){
+        rw.textContent = '首通奖励 +' + lv.coins + ' ✦' + (lv.skin ? ' · 海盗船皮肤已换上' : '');
+        rw.style.color = '#ffd98a';
+      } else {
+        rw.textContent = '已通关 · 奖励已领取（可重玩）';
+        rw.style.color = '#bfa56c';
+      }
+    } else {
+      rw.textContent = '未达成全部条件 · 本次没有奖励';
+      rw.style.color = '#d99a92';
+    }
+  }
+  var nx = el('loNext');
+  if (nx){
+    nx.textContent = r.success ? (r.nextId ? '下一关' : '完 成') : '重 试';
+  }
+}
+
+function finishEnding(){
+  if (G.endDone) return;
+  G.endDone = true;
+  G.state = 'over';
 
   el('hud').classList.add('hide');
-  showScreen(el('over'));
+  showScreen(G.levelId ? el('levelover') : el('over'));
 
   /* 联机：重置上榜状态 */
   NET.submitted = false;
@@ -983,6 +1840,18 @@ function endGame(){
 function collect(i){
   var o = G.orbs[i];
   G.orbs.splice(i, 1);
+
+  if (o.bottle){
+    G.bottlesRun++;
+    G.score += 30;
+    G.coinsRun += 10;
+    unlock('bottle');
+    sfx.bottle();
+    burst(o.x, o.y, '255,230,160', 22, 180);
+    showBottleQuote();
+    updateHud();
+    return;
+  }
 
   G.combo++;
   G.comboT = 2.4;
@@ -1007,10 +1876,7 @@ function collect(i){
   updateHud();
 }
 
-function hitReef(i){
-  var r = G.reefs[i];
-  G.reefs.splice(i, 1);
-
+function damage(x, y){
   G.hearts--;
   G.hits++;
   G.combo = 0;
@@ -1018,14 +1884,20 @@ function hitReef(i){
   G.invuln = 1.5;
   G.shake = 16;
   G.flash = 1;
-  var pen = (DIFFS[CFG.diff] || DIFFS.normal).penalty;
+  var pen = (G.dcfg || DIFFS.normal).penalty;
   G.time = Math.max(0, G.time - pen);
 
-  burst(r.x, boatY(), '255,120,110', 22, 200);
+  burst(x, y, '255,120,110', 22, 200);
   sfx.hit();
   updateHud();
 
-  if (G.hearts <= 0) endGame();
+  if (G.hearts <= 0) endGame('sink');
+}
+
+function hitReef(i){
+  var r = G.reefs[i];
+  G.reefs.splice(i, 1);
+  damage(r.x, boatY());
 }
 
 function update(dt){
@@ -1048,7 +1920,7 @@ function update(dt){
     var pt = G.parts[p];
     pt.x += pt.vx*dt;
     pt.y += pt.vy*dt;
-    pt.vy += 70*dt;
+    pt.vy += (pt.rise ? -12 : 70) * dt;
     pt.vx *= 0.985;
     pt.life -= dt;
     if (pt.life <= 0) G.parts.splice(p,1);
@@ -1059,6 +1931,96 @@ function update(dt){
     tx.y -= 36*dt;
     tx.life -= dt*1.15;
     if (tx.life <= 0) G.texts.splice(k,1);
+  }
+
+  /* 天气 */
+  var wx = WEATHERS[WX] || WEATHERS.clear;
+  for (var ci=0; ci<G.clouds.length; ci++){
+    var cl = G.clouds[ci];
+    cl.x += cl.spd*dt;
+    if (cl.x - cl.w > W + 20) cl.x = -cl.w;
+  }
+  if (wx.rain){
+    for (var ri=0; ri<G.rain.length; ri++){
+      var rd = G.rain[ri];
+      rd.y += rd.spd*dt;
+      rd.x -= rd.spd*0.16*dt;
+      if (rd.y > H + 10){ rd.y = -20; rd.x = Math.random()*(W+80); }
+    }
+  }
+  if (wx.snow){
+    for (var ski=0; ski<G.snow.length; ski++){
+      var sfl = G.snow[ski];
+      sfl.y += sfl.spd*dt;
+      sfl.x += Math.sin(G.t*1.3 + sfl.ph)*20*dt;
+      if (sfl.y > H + 6){ sfl.y = -10; sfl.x = Math.random()*W; }
+    }
+  }
+  if (wx === WEATHERS.thunder){
+    G.lightT -= dt;
+    if (G.lightT <= 0){
+      G.lightT = rand(3.2, 7.5);
+      G.light = 1;
+      if (G.state === 'play') setTimeout(function(){ sfx.thunder(); }, rand(250, 650));
+    }
+  }
+  if (G.light > 0) G.light = Math.max(0, G.light - dt*2.6);
+
+  /* 流星 */
+  G.meteorT -= dt;
+  if (G.meteorT <= 0){
+    G.meteorT = rand(5, 13);
+    if (SLOT !== 'day'){
+      G.meteor = {
+        x: rand(W*0.25, W*0.95), y: rand(H*0.04, H*0.30),
+        vx: -rand(320, 520), vy: rand(130, 210),
+        life: 1
+      };
+    }
+  }
+  if (G.meteor){
+    G.meteor.x += G.meteor.vx*dt;
+    G.meteor.y += G.meteor.vy*dt;
+    G.meteor.life -= dt*1.15;
+    if (G.meteor.life <= 0) G.meteor = null;
+  }
+
+  /* 鲸鱼 */
+  G.whaleT -= dt;
+  if (G.whaleT <= 0 && !G.whale){
+    G.whaleT = rand(20, 38);
+    G.whale = {
+      t: 0, dur: 2.8,
+      x: rand(W*0.18, W*0.82),
+      dir: Math.random() < 0.5 ? 1 : -1
+    };
+    if (G.state === 'play') setTimeout(function(){ sfx.whale(); }, 500);
+  }
+  if (G.whale){
+    G.whale.t += dt;
+    if (G.whale.t >= G.whale.dur) G.whale = null;
+  }
+
+  /* 结束动画（靠岸 / 沉没） */
+  if (G.state === 'ending'){
+    G.endT += dt;
+    G.bubT -= dt;
+    if (G.bubT <= 0){
+      G.bubT = 0.1;
+      var bbx = boatX(), bby = boatY();
+      if (G.endKind === 'sink'){
+        bubble(bbx, bby);
+      } else {
+        G.parts.push({
+          x: bbx + rand(-20, 20), y: bby + rand(-34, -6),
+          vx: rand(-6, 6), vy: rand(-34, -12),
+          r: rand(0.8, 2), life: rand(0.5, 1), max: 1,
+          color: '255,225,150', rise: true
+        });
+      }
+    }
+    if (G.endT >= END_DUR && !G.endDone) finishEnding();
+    return;
   }
 
   if (G.state !== 'play') return;
@@ -1090,7 +2052,7 @@ function update(dt){
   }
 
   /* 生成 */
-  var dcfg = DIFFS[CFG.diff] || DIFFS.normal;
+  var dcfg = G.dcfg || DIFFS.normal;
 
   G.spawnOrbT -= dt;
   if (G.spawnOrbT <= 0){
@@ -1104,6 +2066,24 @@ function update(dt){
     spawnReef();
     G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * rand(0.85, 1.2) * dcfg.reef;
   }
+  G.spawnGullT -= dt;
+  if (G.spawnGullT <= 0){
+    spawnGull();
+    G.spawnGullT = lerp(4.8, 2.9, Math.min(1, G.t/50)) * rand(0.85, 1.25) * dcfg.gull;
+  }
+  if (G.bottlePlan){
+    /* 魔王关固定出瓶时间 */
+    if (G.bottleIdx < G.bottlePlan.length && G.t >= G.bottlePlan[G.bottleIdx]){
+      spawnBottle();
+      G.bottleIdx++;
+    }
+  } else {
+    G.spawnBottleT -= dt;
+    if (G.spawnBottleT <= 0){
+      spawnBottle();
+      G.spawnBottleT = rand(18, 32);
+    }
+  }
 
   /* 星屑 */
   for (var o=G.orbs.length-1; o>=0; o--){
@@ -1116,7 +2096,7 @@ function update(dt){
     if (dx*dx + dy*dy < rr*rr) collect(o);
   }
 
-  /* 暗礁 */
+  /* 暗礁 / 浮冰 */
   for (var r2=G.reefs.length-1; r2>=0; r2--){
     var rf = G.reefs[r2];
     rf.x -= rf.spd*dt;
@@ -1126,6 +2106,33 @@ function update(dt){
       hitReef(r2);
       if (G.state !== 'play') return;
     }
+  }
+
+  /* 海鸥 */
+  for (var g2=G.gulls.length-1; g2>=0; g2--){
+    var gu = G.gulls[g2];
+    gu.x -= gu.spd*dt;
+    gu.ph += dt*2.2;
+    gu.cy = gu.y + Math.sin(gu.ph)*gu.ay;
+    if (gu.x < -70){ G.gulls.splice(g2,1); continue; }
+    if (!CFG.cheat && G.invuln <= 0 &&
+        Math.abs(gu.x - bx) < 24 && Math.abs(gu.cy - by) < 24){
+      G.gulls.splice(g2,1);
+      damage(gu.x, gu.cy);
+      if (G.state !== 'play') return;
+    }
+  }
+
+  /* 尾迹 */
+  G.wakeT -= dt;
+  if (G.wakeT <= 0){
+    G.wakeT = 0.08;
+    G.parts.push({
+      x: bx - 15 + rand(-5, 5), y: by + 5,
+      vx: rand(-12, -3), vy: rand(2, 8),
+      r: rand(0.7, 1.7), life: rand(0.35, 0.7), max: 1,
+      color: '170,230,246'
+    });
   }
 
   updateHud();
@@ -1158,23 +2165,144 @@ function drawStars(){
 }
 
 function drawMoon(){
+  var sl = SLOTS[SLOT] || SLOTS.night;
+  if (sl.moon <= 0.01){ drawSun(sl); return; }
   var m = G.moon;
+  var ma = sl.moon;
   var g = ctx.createRadialGradient(m.x, m.y, m.r*0.35, m.x, m.y, m.r*4.6);
-  g.addColorStop(0, 'rgba(190,235,255,.22)');
-  g.addColorStop(0.45, 'rgba(150,215,250,.07)');
+  g.addColorStop(0, 'rgba(190,235,255,' + (0.22*ma).toFixed(3) + ')');
+  g.addColorStop(0.45, 'rgba(150,215,250,' + (0.07*ma).toFixed(3) + ')');
   g.addColorStop(1, 'rgba(150,215,250,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(m.x, m.y, m.r*4.6, 0, TAU); ctx.fill();
 
-  ctx.fillStyle = '#eafaff';
+  ctx.fillStyle = 'rgba(234,250,255,' + Math.max(0.06, ma).toFixed(3) + ')';
   ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, TAU); ctx.fill();
 
-  ctx.globalAlpha = 0.16;
+  ctx.globalAlpha = 0.16 * Math.max(0.2, ma);
   ctx.fillStyle = '#7fa9bd';
   ctx.beginPath(); ctx.arc(m.x - m.r*0.3, m.y - m.r*0.22, m.r*0.19, 0, TAU); ctx.fill();
   ctx.beginPath(); ctx.arc(m.x + m.r*0.26, m.y + m.r*0.3, m.r*0.12, 0, TAU); ctx.fill();
   ctx.beginPath(); ctx.arc(m.x + m.r*0.1, m.y - m.r*0.42, m.r*0.085, 0, TAU); ctx.fill();
   ctx.globalAlpha = 1;
+}
+
+function drawSun(sl){
+  var wx = WEATHERS[WX] || WEATHERS.clear;
+  if (wx.rain || wx.cloud > 0.8) return;
+  var m = G.moon;
+  var warm = (SLOT === 'dusk' || SLOT === 'dawn');
+  var c0 = warm ? '255,170,110' : '255,225,150';
+  var g = ctx.createRadialGradient(m.x, m.y, m.r*0.4, m.x, m.y, m.r*6);
+  g.addColorStop(0, 'rgba(' + c0 + ',.42)');
+  g.addColorStop(0.35, 'rgba(' + c0 + ',.14)');
+  g.addColorStop(1, 'rgba(' + c0 + ',0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(m.x, m.y, m.r*6, 0, TAU); ctx.fill();
+  ctx.fillStyle = warm ? '#ffd6a8' : '#ffe9b8';
+  ctx.beginPath(); ctx.arc(m.x, m.y, m.r*0.82, 0, TAU); ctx.fill();
+}
+
+function drawClouds(){
+  for (var i=0;i<G.clouds.length;i++){
+    var c = G.clouds[i];
+    ctx.globalAlpha = c.a;
+    ctx.fillStyle = '#cfe6f0';
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, c.w, c.h, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(c.x - c.w*0.42, c.y + c.h*0.3, c.w*0.5, c.h*0.7, 0, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawPrecip(){
+  if (G.rain.length){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(165,215,240,.32)';
+    ctx.lineWidth = 1;
+    for (var i=0;i<G.rain.length;i++){
+      var r = G.rain[i];
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.lineTo(r.x - 2.2, r.y + r.len);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (G.snow.length){
+    ctx.save();
+    ctx.fillStyle = 'rgba(232,246,255,.78)';
+    for (var j=0;j<G.snow.length;j++){
+      var s = G.snow[j];
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function drawGulls(){
+  for (var i=0;i<G.gulls.length;i++){
+    var g = G.gulls[i];
+    var cy = (g.cy != null) ? g.cy : g.y;
+    var flap = Math.sin(G.t*9 + g.ph);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(226,243,252,.92)';
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(g.x - 11, cy + flap*2);
+    ctx.quadraticCurveTo(g.x - 5, cy - 6 - flap*4, g.x, cy + 1);
+    ctx.quadraticCurveTo(g.x + 5, cy - 6 - flap*4, g.x + 11, cy + flap*2);
+    ctx.stroke();
+    ctx.fillStyle = '#f2fbff';
+    ctx.beginPath(); ctx.arc(g.x, cy + 1.5, 2.1, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawShore(){
+  if (G.state !== 'ending' || G.endKind !== 'dock') return;
+  var sy = surfaceY(G.tide);
+  ctx.save();
+  ctx.fillStyle = 'rgba(9,30,40,.92)';
+  ctx.fillRect(W - 100, sy - 7, 100, 9);
+  ctx.fillRect(W - 86, sy - 7, 5, 34);
+  ctx.fillRect(W - 34, sy - 7, 5, 34);
+  var lg = ctx.createRadialGradient(W - 22, sy - 26, 0, W - 22, sy - 26, 64);
+  lg.addColorStop(0, 'rgba(255,225,150,.75)');
+  lg.addColorStop(1, 'rgba(255,200,90,0)');
+  ctx.fillStyle = lg;
+  ctx.beginPath(); ctx.arc(W - 22, sy - 26, 64, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffd98a';
+  ctx.beginPath(); ctx.arc(W - 22, sy - 24, 3.6, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function drawEnding(){
+  if (G.state !== 'ending') return;
+  var p = clamp(G.endT / END_DUR, 0, 1);
+  var a = Math.min(1, p * 4) * (1 - Math.max(0, (p - 0.72) / 0.28));
+  var sink = G.endKind === 'sink';
+
+  if (sink){
+    ctx.save();
+    ctx.globalAlpha = p * 0.35;
+    ctx.fillStyle = '#020a10';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = sink ? '#ffb3a8' : '#cdefff';
+  ctx.shadowColor = sink ? 'rgba(255,90,80,.75)' : 'rgba(120,225,255,.75)';
+  ctx.shadowBlur = 26;
+  ctx.font = '300 34px system-ui,-apple-system,"PingFang SC",sans-serif';
+  ctx.fillText(sink ? '沉  没' : '靠  岸', W / 2, H * 0.30);
+  ctx.restore();
 }
 
 function waterPath(sy, t, pad){
@@ -1191,11 +2319,13 @@ function waterPath(sy, t, pad){
 
 function drawWater(){
   var sy = surfaceY(G.tide);
+  var sl = SLOTS[SLOT] || SLOTS.night;
+  var wc = sl.water || ['#1b7490','#0e4a5f','#082f40','#03141e'];
   var g = ctx.createLinearGradient(0, sy, 0, H);
-  g.addColorStop(0,   '#1b7490');
-  g.addColorStop(0.14,'#0e4a5f');
-  g.addColorStop(0.5, '#082f40');
-  g.addColorStop(1,   '#03141e');
+  g.addColorStop(0,   wc[0]);
+  g.addColorStop(0.14,wc[1]);
+  g.addColorStop(0.5, wc[2]);
+  g.addColorStop(1,   wc[3]);
   waterPath(sy, G.t, 2);
   ctx.fillStyle = g;
   ctx.fill();
@@ -1312,15 +2442,22 @@ function drawReefs(){
     ctx.rect(-20, -20, W + 40, sy + 20);
     ctx.clip();
 
+    var ice = r.type === 'ice';
     var rg = ctx.createLinearGradient(0, r.tipY, 0, sy);
-    rg.addColorStop(0,   '#123240');
-    rg.addColorStop(0.35,'#07202b');
-    rg.addColorStop(1,   '#020e15');
+    if (ice){
+      rg.addColorStop(0,   '#eafcff');
+      rg.addColorStop(0.4, '#a4dcea');
+      rg.addColorStop(1,   '#4f97ad');
+    } else {
+      rg.addColorStop(0,   '#123240');
+      rg.addColorStop(0.35,'#07202b');
+      rg.addColorStop(1,   '#020e15');
+    }
     reefPath(r);
     ctx.fillStyle = rg;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(125,215,240,.42)';
-    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = ice ? 'rgba(255,255,255,.78)' : 'rgba(125,215,240,.42)';
+    ctx.lineWidth = ice ? 1.6 : 1.3;
     ctx.stroke();
     ctx.restore();
 
@@ -1338,9 +2475,142 @@ function drawReefs(){
   }
 }
 
+function drawBottle(o){
+  var pulse = 0.75 + 0.25*Math.sin(o.ph);
+  var x = o.x, y = o.y;
+  var gr = 30 + 6*pulse;
+  var g = ctx.createRadialGradient(x, y, 0, x, y, gr);
+  g.addColorStop(0, 'rgba(255,238,190,.85)');
+  g.addColorStop(0.35, 'rgba(255,214,140,.30)');
+  g.addColorStop(1, 'rgba(255,200,120,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, gr, 0, TAU); ctx.fill();
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.sin(o.ph*0.6) * 0.25 - 0.3);
+
+  ctx.fillStyle = 'rgba(255,248,220,.96)';
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-5, -2, 10, 16, 3); else ctx.rect(-5, -2, 10, 16);
+  ctx.fill();
+  ctx.fillRect(-2, -9, 4, 8);
+
+  ctx.fillStyle = '#c9a15a';
+  ctx.fillRect(-2.6, -12, 5.2, 4);
+
+  ctx.fillStyle = 'rgba(150,110,70,.7)';
+  ctx.fillRect(-3.2, 4, 6.4, 7);
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(255,245,210,.9)';
+  ctx.beginPath();
+  ctx.arc(x + Math.cos(o.ph)*14, y + Math.sin(o.ph)*10, 1.4, 0, TAU);
+  ctx.fill();
+}
+
+function drawMeteor(){
+  var m = G.meteor;
+  if (!m) return;
+  var a = clamp(m.life, 0, 1);
+  var tx = m.x - m.vx * 0.16;
+  var ty = m.y - m.vy * 0.16;
+  ctx.save();
+  ctx.globalAlpha = a;
+  var g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+  g.addColorStop(0, 'rgba(255,255,255,.95)');
+  g.addColorStop(0.4, 'rgba(190,235,255,.5)');
+  g.addColorStop(1, 'rgba(160,220,255,0)');
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(m.x, m.y);
+  ctx.lineTo(tx, ty);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.beginPath();
+  ctx.arc(m.x, m.y, 1.8, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawWhale(){
+  var w = G.whale;
+  if (!w) return;
+  var p = w.t / w.dur;
+  var sy = surfaceY(G.tide);
+  var arc = Math.sin(Math.min(1, Math.max(0, p)) * Math.PI);
+  if (arc <= 0.01) return;
+  var y = sy - arc * 58;
+  var sc = 0.55 + arc * 0.45;
+
+  /* 水线泡沫 */
+  ctx.save();
+  ctx.globalAlpha = 0.5 * arc;
+  var sg = ctx.createRadialGradient(w.x, sy, 1, w.x, sy, 90 * sc);
+  sg.addColorStop(0, 'rgba(190,240,255,.45)');
+  sg.addColorStop(1, 'rgba(190,240,255,0)');
+  ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.ellipse(w.x, sy, 90*sc, 12*sc, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, sy + 2);
+  ctx.clip();
+  ctx.translate(w.x, y);
+  ctx.scale(w.dir * sc, sc);
+
+  /* 身体 */
+  ctx.beginPath();
+  ctx.moveTo(-66, 30);
+  ctx.quadraticCurveTo(-58, -14, -10, -22);
+  ctx.quadraticCurveTo(40, -28, 66, 2);
+  ctx.quadraticCurveTo(80, 18, 58, 32);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(10,34,48,.94)';
+  ctx.fill();
+
+  /* 尾鳍 */
+  ctx.beginPath();
+  ctx.moveTo(-64, 6);
+  ctx.lineTo(-94, -12);
+  ctx.lineTo(-80, 10);
+  ctx.lineTo(-96, 30);
+  ctx.closePath();
+  ctx.fill();
+
+  /* 腹部亮线 */
+  ctx.beginPath();
+  ctx.moveTo(-46, 26);
+  ctx.quadraticCurveTo(-2, 36, 50, 24);
+  ctx.strokeStyle = 'rgba(140,205,225,.32)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  /* 眼睛 */
+  ctx.fillStyle = 'rgba(220,245,255,.75)';
+  ctx.beginPath(); ctx.arc(52, 6, 2.4, 0, TAU); ctx.fill();
+
+  /* 喷水 */
+  if (arc > 0.55){
+    ctx.strokeStyle = 'rgba(200,240,255,' + ((arc-0.55)*1.4).toFixed(2) + ')';
+    ctx.lineWidth = 2;
+    for (var k=-1;k<=1;k++){
+      ctx.beginPath();
+      ctx.moveTo(6, -24);
+      ctx.quadraticCurveTo(6 + k*18, -60, 6 + k*26, -72);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 function drawOrbs(){
   for (var i=0;i<G.orbs.length;i++){
     var o = G.orbs[i];
+    if (o.bottle){ drawBottle(o); continue; }
     var pulse = 0.75 + 0.25*Math.sin(o.ph);
     var rad = o.r * (1.6 + 0.5*pulse);
     var gr = rad * (o.golden ? 3.0 : 2.6);
@@ -1366,8 +2636,23 @@ function drawOrbs(){
 }
 
 function drawBoat(){
-  var x = boatX(), y = boatY();
+  var bx = boatX(), by = boatY();
   var sk = skinOf();
+  var x = bx, y = by, rot = 0, alpha = 1;
+
+  if (G.state === 'ending'){
+    var p = clamp(G.endT / END_DUR, 0, 1);
+    if (G.endKind === 'sink'){
+      rot = p * 0.95;
+      y = by + p*p*150;
+      alpha = Math.max(0, 1 - p*0.85);
+    } else {
+      var e = 1 - Math.pow(1 - p, 2);
+      x = lerp(bx, W - 62, e);
+      y = lerp(by, surfaceY(G.tide) + waveY(x, G.t) - 1, e) - Math.sin(p*Math.PI)*10;
+    }
+  }
+
   var blink = 1;
   if (G.invuln > 0) blink = 0.62 + 0.38*Math.abs(Math.sin(G.t*18));
 
@@ -1390,19 +2675,22 @@ function drawBoat(){
   ctx.beginPath(); ctx.ellipse(x, y + 6, 72, 26, 0, 0, TAU); ctx.fill();
 
   ctx.save();
-  ctx.globalAlpha = blink;
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = blink * alpha;
 
   /* 船影 */
-  ctx.globalAlpha = blink * 0.22;
+  ctx.save();
+  ctx.globalAlpha = blink * alpha * 0.22;
   ctx.fillStyle = '#000';
-  ctx.beginPath(); ctx.ellipse(x, y + 9, 18, 5, 0, 0, TAU); ctx.fill();
-  ctx.globalAlpha = blink;
+  ctx.beginPath(); ctx.ellipse(0, 9, 18, 5, 0, 0, TAU); ctx.fill();
+  ctx.restore();
 
   /* 帆 */
   ctx.beginPath();
-  ctx.moveTo(x, y - 4);
-  ctx.lineTo(x, y - 30);
-  ctx.lineTo(x + 14, y - 7);
+  ctx.moveTo(0, -4);
+  ctx.lineTo(0, -30);
+  ctx.lineTo(14, -7);
   ctx.closePath();
   ctx.fillStyle = sk.sail;
   ctx.shadowColor = sk.glow;
@@ -1410,29 +2698,44 @@ function drawBoat(){
   ctx.fill();
   ctx.shadowBlur = 0;
 
+  /* 海盗船：白骷髅标记 */
+  if (sk.pirate){
+    ctx.fillStyle = '#f4f1e8';
+    ctx.beginPath(); ctx.arc(3.8, -20, 2.2, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#2a1c22';
+    ctx.beginPath(); ctx.arc(2.9, -20.7, 0.6, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(4.7, -20.7, 0.6, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#f4f1e8';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(1.7, -15.2); ctx.lineTo(3.8, -13.4);
+    ctx.moveTo(3.8, -15.2); ctx.lineTo(1.7, -13.4);
+    ctx.stroke();
+  }
+
   /* 船体 */
   ctx.beginPath();
-  ctx.moveTo(x - 17, y - 3);
-  ctx.lineTo(x + 17, y - 3);
-  ctx.lineTo(x + 9, y + 8);
-  ctx.lineTo(x - 9, y + 8);
+  ctx.moveTo(-17, -3);
+  ctx.lineTo(17, -3);
+  ctx.lineTo(9, 8);
+  ctx.lineTo(-9, 8);
   ctx.closePath();
   ctx.fillStyle = sk.hull;
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(x - 17, y - 3);
-  ctx.lineTo(x + 17, y - 3);
+  ctx.moveTo(-17, -3);
+  ctx.lineTo(17, -3);
   ctx.strokeStyle = 'rgba(255,255,255,.85)';
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
   /* 桅灯 */
-  var lg = ctx.createRadialGradient(x, y - 12, 0, x, y - 12, 18);
+  var lg = ctx.createRadialGradient(0, -12, 0, 0, -12, 18);
   lg.addColorStop(0, 'rgba(255,240,190,.95)');
   lg.addColorStop(1, 'rgba(255,215,120,0)');
   ctx.fillStyle = lg;
-  ctx.beginPath(); ctx.arc(x, y - 12, 18, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -12, 18, 0, TAU); ctx.fill();
 
   ctx.restore();
 }
@@ -1524,20 +2827,39 @@ function draw(){
 
   drawSky();
   drawStars();
+  drawClouds();
   drawMoon();
+  drawMeteor();
   drawDust();
   drawWater();
   drawReefs();
   drawOrbs();
+  drawWhale();
+  drawShore();
+  drawGulls();
   drawBoat();
   drawParticles();
   drawTexts();
   drawCombo();
   drawBreath();
+  drawPrecip();
+
+  var wxd = WEATHERS[WX] || WEATHERS.clear;
+  if (wxd.dim > 0){
+    ctx.fillStyle = 'rgba(3,10,16,' + wxd.dim + ')';
+    ctx.fillRect(-30, -30, W + 60, H + 60);
+  }
+
+  drawEnding();
 
   if (vign){
     ctx.fillStyle = vign;
     ctx.fillRect(-40, -40, W + 80, H + 80);
+  }
+
+  if (G.light > 0){
+    ctx.fillStyle = 'rgba(210,230,255,' + (G.light*0.30).toFixed(3) + ')';
+    ctx.fillRect(-30, -30, W + 60, H + 60);
   }
 
   if (G.flash > 0){
@@ -1757,6 +3079,8 @@ window.addEventListener('pointercancel', release);
 window.addEventListener('blur', release);
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 document.addEventListener('touchmove', function(e){
+  var t = e.target;
+  if (t && t.closest && t.closest('.nlist, .lvwrap')) return; /* 公告 / 关卡列表可滚动 */
   if (e.cancelable) e.preventDefault();
 }, { passive:false });
 
@@ -1768,10 +3092,12 @@ function isTyping(e){
 }
 window.addEventListener('keydown', function(e){
   if (isTyping(e)) return;
+  if (e.code === 'Escape' && INTRO.open){ e.preventDefault(); introClose(); return; }
   if (e.code === 'Space' || e.code === ' '){
     e.preventDefault();
+    if (INTRO.open){ introClose(); return; }
     if (G.state === 'play'){ press(); }
-    else if (G.state === 'menu'){ startGame(); }
+    else if (G.state === 'menu' && el('levels').classList.contains('hide')){ startGame(); }
   }
 });
 window.addEventListener('keyup', function(e){
@@ -1779,8 +3105,68 @@ window.addEventListener('keyup', function(e){
   if (e.code === 'Space' || e.code === ' ') release();
 });
 
-el('btnStart').addEventListener('click', function(){ startGame(); });
+/* ---------- 玩法公告（首次进入自动弹出，可关闭；之后点左上角「玩法」再看） ---------- */
+var INTRO = { open: false };
+function introOpen(){
+  if (G.state !== 'menu') return;
+  el('intro').classList.remove('hide');
+  INTRO.open = true;
+}
+function introClose(){
+  el('intro').classList.add('hide');
+  INTRO.open = false;
+  if (!save.intro){ save.intro = true; persist(); }
+}
+el('btnPlay').addEventListener('click', introOpen);
+el('introGo').addEventListener('click', introClose);
+el('introX').addEventListener('click', introClose);
+el('intro').addEventListener('click', function(e){
+  if (e.target === el('intro')) introClose();
+});
+
+el('btnStart').addEventListener('click', function(){
+  if (G.state === 'menu') startGame();   /* 长按已经触发时，忽略松手后的 click */
+});
 el('btnAgain').addEventListener('click', function(){ startGame(); });
+
+/* 模式切换 / 关卡选择 */
+el('menuModeLevel').addEventListener('click', openLevels);
+el('lvModeNormal').addEventListener('click', showMenu);
+el('btnLevelClose').addEventListener('click', showMenu);
+el('lvList').addEventListener('click', function(e){
+  var c = e.target && e.target.closest ? e.target.closest('[data-lv]') : null;
+  if (!c || c.disabled) return;
+  var id = parseInt(c.getAttribute('data-lv'), 10);
+  if (!id) return;
+  if (!levelUnlocked(id)){ toast('先通关上一关'); return; }
+  sfx.pick(1);
+  startLevel(id);
+});
+el('loBack').addEventListener('click', openLevels);
+el('loNext').addEventListener('click', function(){
+  var r = G.levelRes;
+  if (!r){ openLevels(); return; }
+  sfx.pick(1);
+  if (r.success){
+    if (r.nextId) startLevel(r.nextId);
+    else openLevels();
+  } else if (G.levelId){
+    startLevel(G.levelId);
+  }
+});
+
+/* 静音 + 挑战难度时，长按「开始」2 秒触发潮汐之心（本局有效） */
+(function(){
+  var b = el('btnStart');
+  b.addEventListener('pointerdown', beginCharge);
+  b.addEventListener('pointerup', cancelCharge);
+  b.addEventListener('pointercancel', cancelCharge);
+  b.addEventListener('pointerleave', cancelCharge);
+  b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  window.addEventListener('pointerup', cancelCharge);
+  window.addEventListener('pointercancel', cancelCharge);
+  window.addEventListener('blur', cancelCharge);
+})();
 el('btnHome').addEventListener('click', function(){ showMenu(); });
 el('btnShare').addEventListener('click', showCard);
 el('cardClose').addEventListener('click', function(){
@@ -1986,13 +3372,15 @@ el('nameInput').addEventListener('keydown', function(e){
 /* ============================================================
    设置面板交互
 ============================================================ */
+var SETTINGS_FROM = 'menu';
 function openSettings(){
+  SETTINGS_FROM = (!el('levels').classList.contains('hide')) ? 'levels' : 'menu';
   syncSettings();
   showScreen(el('settings'));
 }
 function closeSettings(){
-  if (G.state === 'over') showScreen(el('over'));
-  else showScreen(el('menu'));
+  if (SETTINGS_FROM === 'levels') openLevels();
+  else showMenu();
   syncSettings();
 }
 function pickSegButton(e){
@@ -2018,7 +3406,6 @@ el('segDiff').addEventListener('click', function(e){
   saveCfg();
   syncSettings();
   sfx.pick(1);
-  eggCheckDiff(v);
 });
 
 el('segTime').addEventListener('click', function(e){
@@ -2032,10 +3419,17 @@ el('segTime').addEventListener('click', function(e){
   sfx.pick(1);
 });
 
-el('settingsTitle').addEventListener('click', eggTapTitle);
-
 el('btnSkins').addEventListener('click', function(){ openSkins(); });
-el('btnSkinsClose').addEventListener('click', function(){ showScreen(el('menu')); });
+el('btnSkinsClose').addEventListener('click', function(){ showMenu(); });
+
+el('btnAch').addEventListener('click', openAch);
+el('btnAchClose').addEventListener('click', function(){ showMenu(); });
+el('achRow').addEventListener('click', function(){ openAch(); });
+/* 在成就展厅按顺序点亮徽章 → 解锁隐藏皮肤 */
+el('achGrid').addEventListener('click', function(e){
+  var c = e.target && e.target.closest ? e.target.closest('[data-ach]') : null;
+  if (c) eggTapAch(c.getAttribute('data-ach'));
+});
 
 el('skinList').addEventListener('click', function(e){
   var b = e.target && e.target.closest ? e.target.closest('[data-skin]') : null;
@@ -2045,6 +3439,7 @@ el('skinList').addEventListener('click', function(e){
   if (!s) return;
 
   if (!ownSkin(id)){
+    if (s.boss){ toast('通关魔王关后解锁'); return; }
     /* 彩蛋皮肤不出现在商店里，这里只是兜底 */
     if (s.price < 0){ toast('这款只能靠运气解锁'); return; }
     if ((save.coins || 0) < s.price){
@@ -2054,6 +3449,7 @@ el('skinList').addEventListener('click', function(e){
     save.coins -= s.price;
     unlockSkinId(id);
     toast('已兑换 · ' + s.name);
+    unlock('shop');
     tone(880, 1320, 0.3, 'triangle', 0.07);
   } else {
     toast('已换装 · ' + s.name);
@@ -2069,19 +3465,9 @@ el('setVolume').addEventListener('input', function(){
   CFG.volume = clamp(parseInt(this.value, 10) / 100, 0, 1);
   if (el('volVal')) el('volVal').textContent = String(Math.round(CFG.volume * 100));
   saveCfg();
-  eggCheckVolume(CFG.volume);
 });
 el('setVolume').addEventListener('change', function(){
   if (CFG.volume > 0.05) sfx.pick(3);
-});
-
-el('setCheat').addEventListener('click', function(){
-  if (!EGG.unlocked) return;
-  CFG.cheat = !CFG.cheat;
-  saveCfg();
-  syncSettings();
-  toast(CFG.cheat ? '潮汐之心 · 已开启' : '潮汐之心 · 已关闭');
-  if (CFG.cheat) tone(660, 990, 0.3, 'triangle', 0.06);
 });
 
 el('setLite').addEventListener('click', function(){
@@ -2097,7 +3483,6 @@ el('btnSetReset').addEventListener('click', function(){
   CFG.diff = 'normal';
   CFG.duration = 60;
   CFG.lite = false;
-  CFG.cheat = false;
   CFG.skin = 'default';
   save.muted = false;
   saveCfg();
@@ -2110,7 +3495,7 @@ el('btnSetReset').addEventListener('click', function(){
 /* 声音开关 */
 function syncMute(){
   var b = el('btnMute');
-  b.textContent = save.muted ? '静' : '音';
+  b.textContent = save.muted ? '静音' : '声音';
   b.classList.toggle('on', !save.muted);
 }
 el('btnMute').addEventListener('click', function(e){
@@ -2147,12 +3532,28 @@ G.tide = 0.45;
 showMenu();
 netInit();
 
+/* 首次进入自动弹出玩法公告；?intro=1 可强制观看 */
+if (String(location.search).indexOf('demo') < 0){
+  var forceIntro = /[?&]intro=1/.test(location.search);
+  if (!save.intro || forceIntro) setTimeout(introOpen, 420);
+}
+
 /* 调试参数：?demo=1 自动开局并模拟呼吸，方便截图与录屏 */
 if (String(location.search).indexOf('demo') >= 0){
   var ds = document.createElement('style');
   ds.textContent = '*{transition:none!important;animation:none!important}';
   document.head.appendChild(ds);
-  startGame();
+
+  /* ?lv=N 调试用：直接开始第 N 关（跳过解锁） */
+  var lvm = String(location.search).match(/[?&]lv=(\d+)/);
+  if (lvm) startLevel(parseInt(lvm[1], 10), true);
+  else startGame();
+
+  /* ?cheat=1 调试用：本局直接开启潮汐之心 */
+  if (/[?&]cheat=1/.test(location.search)){
+    CFG.cheat = true;
+    el('hud').classList.add('cheat');
+  }
 
   /* ?coins=N 调试用：直接给定金币，方便测试商店 */
   var cm = String(location.search).match(/coins=(\d+)/);
@@ -2170,8 +3571,26 @@ if (String(location.search).indexOf('demo') >= 0){
     update(1/30);
   }
 
+  /* ?score=N / ?bottles=N 调试用：直接设置本局成绩（测试关卡结算） */
+  var scm = String(location.search).match(/[?&]score=(\d+)/);
+  if (scm && G.state === 'play') G.score = parseInt(scm[1], 10);
+  var btm = String(location.search).match(/[?&]bottles=(\d+)/);
+  if (btm && G.state === 'play') G.bottlesRun = parseInt(btm[1], 10);
+
   if (String(location.search).indexOf('card') >= 0){
     setTimeout(function(){ if (G.last) showCard(); }, 60);
+  }
+
+  /* ?end=sink|dock 调试用：直接触发结局动画 */
+  var em = String(location.search).match(/end=(sink|dock)/);
+  if (em && G.state === 'play') endGame(em[1]);
+
+  /* 调试：?whale=1 / ?meteor=1 立刻触发环境事件 */
+  if (/[?&]whale=1/.test(location.search)){
+    G.whale = { t: 1.2, dur: 2.8, x: W*0.5, dir: 1 };
+  }
+  if (/[?&]meteor=1/.test(location.search)){
+    G.meteor = { x: W*0.7, y: H*0.18, vx: -420, vy: 170, life: 1 };
   }
 
   setInterval(function(){ G.hold = !G.hold; }, 1100);
