@@ -29,6 +29,13 @@ html,body{height:100%;width:100%;overflow:hidden;background:#04121c;
 .hearts i{display:block;width:6px;height:6px;border-radius:50%;
   border:1px solid rgba(150,215,240,.45);background:transparent;transition:.25s}
 .hearts i.on{background:#8fe6ff;border-color:#8fe6ff;box-shadow:0 0 10px rgba(120,225,255,.85)}
+#btnQuit{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;
+  height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(4,20,30,.5);color:#9dbdcb;font-family:inherit;font-size:11px;letter-spacing:.14em;
+  cursor:pointer;pointer-events:auto;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  transition:.2s}
+#btnQuit:active{transform:scale(.94)}
+#hud.hide #btnQuit{display:none}
 
 /* ---------- 屏幕 ---------- */
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -151,6 +158,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .modal{position:fixed;inset:0;background:rgba(2,10,16,.93);display:flex;align-items:center;justify-content:center;
   padding:18px;z-index:50;transition:opacity .3s;overflow:auto}
 .modal.hide{opacity:0;pointer-events:none}
+#quitModal{background:rgba(2,10,16,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.quitbox{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:26px 22px 22px;border-radius:20px;text-align:center;
+  background:linear-gradient(180deg,rgba(12,42,58,.97) 0%,rgba(5,22,33,.98) 100%);
+  border:1px solid rgba(120,225,255,.22);
+  box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.07)}
+.quitbox .qtag{font-size:10px;letter-spacing:.3em;text-indent:.3em;color:#6fd8ff;
+  border:1px solid rgba(95,214,255,.3);border-radius:999px;padding:5px 12px;background:rgba(95,214,255,.06)}
+.quitbox .qtitle{font-size:20px;font-weight:300;letter-spacing:.16em;text-indent:.16em;color:#eaf9ff}
+.quitbox .qsub{font-size:11px;line-height:1.8;color:#8fb3c4;letter-spacing:.04em;max-width:270px}
+.quitbox .row{margin-top:2px}
+#quitModal .btn{padding:12px 26px;font-size:13px}
 .cardbox{display:flex;flex-direction:column;align-items:center;gap:14px}
 #cardImg{max-width:min(80vw,340px);max-height:60vh;border-radius:14px;
   box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(120,225,255,.15)}
@@ -362,6 +381,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <div class="lab">秒</div>
     <div class="hearts" id="hearts"></div>
   </div>
+  <button id="btnQuit" class="hidden" title="退出本局">退出</button>
 </div>
 
 <div class="screen" id="menu">
@@ -438,7 +458,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
         <button data-v="120">120 秒</button>
       </div>
     </div>
-    <div class="desc">难度与时长只在普通模式生效；关卡模式固定 60 秒，命数按关卡结算</div>
+    <div class="desc">难度与时长只在普通模式生效；关卡模式普通关 60 秒、魔王关 85 秒，命数按关卡结算</div>
 
     <div class="setrow">
       <label>省电模式</label>
@@ -477,7 +497,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   </div>
   <div class="meta"><span id="lvCoins" style="color:#ffd98a">✦ 0</span><span id="lvProgress">已通关 0 / 10</span></div>
   <div class="lvwrap" id="lvList"></div>
-  <div class="desc" style="text-align:center;max-width:330px">固定 60 秒 · 命数由关卡决定 · 不计入排行榜<br>每关首通领奖励 · 奖励只发一次 · 不结算星屑金币</div>
+  <div class="desc" style="text-align:center;max-width:330px">命数由关卡决定 · 不计入排行榜 · 奖励仅首通一次<br>普通关 60 秒 · 魔王关 85 秒 · 不结算星屑金币</div>
   <button class="btn ghost" id="btnLevelClose">返 回</button>
 </div>
 
@@ -554,6 +574,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <div class="nfoot">
       <button class="btn" id="introGo">知 道 了</button>
       <div class="nhow">之后可点菜单左上角的「玩法」再次查看</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hide" id="quitModal">
+  <div class="quitbox">
+    <div class="qtag">暂 停</div>
+    <div class="qtitle">退出本局？</div>
+    <div class="qsub" id="quitSub">退出后本局不结算金币，也不会登上排行榜。</div>
+    <div class="row">
+      <button class="btn ghost" id="quitNo">继续游戏</button>
+      <button class="btn" id="quitYes">退 出</button>
     </div>
   </div>
 </div>
@@ -856,7 +888,7 @@ var LEVELS = [
   { id:7,  ch:3, short:'3-1',    hearts:1, stars:700,  bottles:0, coins:70  },
   { id:8,  ch:3, short:'3-2',    hearts:1, stars:800,  bottles:0, coins:80  },
   { id:9,  ch:3, short:'3-3',    hearts:1, stars:900,  bottles:0, coins:90  },
-  { id:10, ch:4, short:'魔王关', boss:true, hearts:1, stars:1500, bottles:2, coins:100,
+  { id:10, ch:4, short:'魔王关', boss:true, hearts:1, stars:1500, bottles:2, coins:100, time:85,
     skin:'pirate', bottlePlan:[8, 24, 40] }
 ];
 var CHAPTERS = [
@@ -892,6 +924,9 @@ function levelCondition(lv){
 }
 function levelReward(lv){
   return '+' + lv.coins + ' ✦' + (lv.skin ? ' + 海盗船' : '');
+}
+function levelTime(lv){
+  return (lv && lv.time) ? lv.time : 60;
 }
 function chapterOf(ch){
   for (var i=0;i<CHAPTERS.length;i++) if (CHAPTERS[i].id === ch) return CHAPTERS[i];
@@ -1146,7 +1181,8 @@ function renderLevels(){
       rw.textContent = levelReward(lv);
       var st = document.createElement('span');
       st.className = 'lvstate';
-      st.textContent = !unlocked ? '未解锁' : (cleared ? '已通关' : '可挑战');
+      st.textContent = (lv.boss ? levelTime(lv) + ' 秒 · ' : '') +
+                       (!unlocked ? '未解锁' : (cleared ? '已通关' : '可挑战'));
       card.appendChild(em); card.appendChild(cond); card.appendChild(rw); card.appendChild(st);
       grid.appendChild(card);
     }
@@ -1165,6 +1201,9 @@ function openLevels(){
   G.levelId = null;
   G.lv = null;
   G.levelRes = null;
+  G.paused = false;
+  el('quitModal').classList.add('hide');
+  el('btnQuit').classList.add('hidden');
   cancelCharge();
   G.state = 'menu';
   G.tide = 0.06;
@@ -1210,6 +1249,7 @@ function breathInfo(){
 ============================================================ */
 var G = {
   state: 'menu',
+  paused: false,
   t: 0,
   time: 60,
   score: 0,
@@ -1487,7 +1527,7 @@ function reset(){
   G.lv = lv;
   G.dcfg = lv ? DIFFS.normal : (DIFFS[CFG.diff] || DIFFS.normal);
   G.t = 0;
-  G.time = lv ? 60 : CFG.duration;
+  G.time = lv ? levelTime(lv) : CFG.duration;
   G.score = 0;
   G.combo = 0;
   G.bestCombo = 0;
@@ -1606,6 +1646,9 @@ function showMenu(){
   G.levelId = null;
   G.lv = null;
   G.levelRes = null;
+  G.paused = false;
+  el('quitModal').classList.add('hide');
+  el('btnQuit').classList.add('hidden');
   cancelCharge();
   G.state = 'menu';
   G.tide = 0.06;
@@ -1625,11 +1668,14 @@ function showMenu(){
 function startGame(cheat, levelId){
   CFG.cheat = !!cheat;           /* 每次开局都重新判定，普通开局自动关闭无敌 */
   G.levelId = levelId || null;
+  G.paused = false;
+  el('quitModal').classList.add('hide');
   applySlot();
   reset();
   G.state = 'play';
   lastHud = { s:-1, t:-1, h:-1, lv:'' };
   el('hud').classList.remove('hide');
+  el('btnQuit').classList.remove('hidden');
   el('hud').classList.toggle('cheat', !!CFG.cheat);
   showScreen(null);
   updateHud();
@@ -1680,6 +1726,7 @@ function endGame(kind){
   G.endDone = false;
   G.state = 'ending';
   G.hold = false;
+  el('btnQuit').classList.add('hidden');
   sfx.end();
 
   var lv = G.lv;
@@ -1769,7 +1816,7 @@ function fillLevelOver(lv, r){
   var nm = el('loName');
   if (nm) nm.textContent = lv.boss ? '魔王关' : lv.short;
   var sb = el('loSub');
-  if (sb) sb.textContent = levelCondition(lv);
+  if (sb) sb.textContent = levelCondition(lv) + ' · ' + levelTime(lv) + ' 秒';
   var vd = el('loVerdict');
   if (vd){
     vd.textContent = r.success ? '闯关成功' : '闯关失败';
@@ -3064,7 +3111,7 @@ function showCard(){
    交互
 ============================================================ */
 function press(e){
-  if (G.state !== 'play') return;
+  if (G.state !== 'play' || G.paused) return;
   if (e && e.cancelable) e.preventDefault();
   G.hold = true;
   audio();
@@ -3092,6 +3139,11 @@ function isTyping(e){
 }
 window.addEventListener('keydown', function(e){
   if (isTyping(e)) return;
+  if (G.paused){
+    if (e.code === 'Escape'){ e.preventDefault(); pauseClose(); }
+    return;
+  }
+  if (e.code === 'Escape' && G.state === 'play'){ e.preventDefault(); pauseOpen(); return; }
   if (e.code === 'Escape' && INTRO.open){ e.preventDefault(); introClose(); return; }
   if (e.code === 'Space' || e.code === ' '){
     e.preventDefault();
@@ -3123,6 +3175,37 @@ el('introX').addEventListener('click', introClose);
 el('intro').addEventListener('click', function(e){
   if (e.target === el('intro')) introClose();
 });
+
+/* ---------- 局内退出（暂停确认） ---------- */
+function pauseOpen(){
+  if (G.state !== 'play' || G.paused) return;
+  G.hold = false;
+  G.paused = true;
+  var sub = el('quitSub');
+  if (sub){
+    sub.textContent = G.levelId
+      ? '退出后本次挑战不保留，也不会获得奖励。'
+      : '退出后本局不结算金币，也不会登上排行榜。';
+  }
+  el('quitModal').classList.remove('hide');
+}
+function pauseClose(){
+  G.paused = false;
+  el('quitModal').classList.add('hide');
+}
+function quitLeave(){
+  pauseClose();
+  if (G.levelId) openLevels();
+  else showMenu();
+}
+el('btnQuit').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+el('btnQuit').addEventListener('click', pauseOpen);
+el('quitModal').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+el('quitModal').addEventListener('click', function(e){
+  if (e.target === el('quitModal')) pauseClose();
+});
+el('quitNo').addEventListener('click', pauseClose);
+el('quitYes').addEventListener('click', quitLeave);
 
 el('btnStart').addEventListener('click', function(){
   if (G.state === 'menu') startGame();   /* 长按已经触发时，忽略松手后的 click */
@@ -3519,7 +3602,7 @@ function frame(now){
   if (dt > 0.05) dt = 0.05;
   if (dt < 0) dt = 0;
 
-  update(dt);
+  if (!G.paused) update(dt);
   draw();
   requestAnimationFrame(frame);
 }
