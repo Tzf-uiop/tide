@@ -139,9 +139,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .skin{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;
   padding:16px 6px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.10);
   background:rgba(9,32,44,.72);font-family:inherit;cursor:pointer;transition:.22s}
-.skin i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;position:relative}
+.skin i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;position:relative;
+  border:1px solid rgba(255,255,255,.14)}
 .skin i b{display:block;width:0;height:0;border-left:7px solid transparent;
-  border-right:7px solid transparent;border-bottom:15px solid #fff;margin-top:5px}
+  border-right:7px solid transparent;border-bottom:15px solid #fff;margin-top:2px}
+.skin i::after{content:'';position:absolute;left:50%;bottom:6px;width:20px;height:5px;
+  transform:translateX(-50%);border-radius:1px 1px 6px 6px;background:var(--hull,#7fa9bd);
+  box-shadow:0 0 9px var(--glow,rgba(150,235,255,.5));opacity:.95}
 .skin span{font-size:12px;color:#b7d3e0;letter-spacing:.12em}
 .skin em{position:absolute;top:7px;right:9px;font-size:10px;font-style:normal;color:#ffd98a}
 .skin.on{border-color:rgba(120,225,255,.6);background:rgba(95,214,255,.12);
@@ -232,7 +236,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 #lvHud span{font-size:9px;letter-spacing:.08em;color:#86aebf}
 
 /* ---------- 模式切换 / 关卡模式 ---------- */
-.modebar{display:flex;gap:8px;justify-content:center;align-items:center}
+.modebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .modebar button{padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
   background:transparent;color:#7fa6b8;font-size:11px;letter-spacing:.12em;font-family:inherit;
   cursor:pointer;transition:.2s}
@@ -346,6 +350,44 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .acard .an{font-size:11px;color:#cfe9f6;letter-spacing:.05em;text-align:center}
 .acard .at{font-size:9px;color:#5f8496;line-height:1.45;text-align:center}
 
+/* ---------- 瓶中信 ---------- */
+.lettergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:342px;
+  max-height:56vh;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.lettergrid::-webkit-scrollbar{width:4px}
+.lettergrid::-webkit-scrollbar-thumb{background:rgba(255,220,150,.25);border-radius:4px}
+.lcard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;
+  padding:12px 12px 11px;border-radius:12px;border:1px solid rgba(255,220,150,.14);
+  background:rgba(9,32,44,.62);font-family:inherit;color:inherit;cursor:pointer;transition:.2s}
+.lcard:active{transform:scale(.97)}
+.lcard.locked{opacity:.42;cursor:default;border-color:rgba(255,255,255,.08)}
+.lcard.locked:active{transform:none}
+.lcard .lno{font-size:9px;letter-spacing:.16em;color:#c9a86a}
+.lcard .lt{font-size:12px;color:#ffe9bd;letter-spacing:.1em}
+.lcard .lp{font-size:10px;line-height:1.7;color:#8fb3c4;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.lcard.locked .lt{color:#7fa6b8}
+.lcard.locked .lp{font-size:10px;letter-spacing:.08em;color:#5f8496}
+.letterbox{position:relative;width:100%;max-width:336px;padding:34px 26px 24px;border-radius:14px;
+  text-align:center;color:#3a2b1d;
+  background:linear-gradient(160deg,#f6e9cd 0%,#e4cc9e 55%,#d4b680 100%);
+  border:1px solid rgba(90,60,30,.35);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 40px rgba(120,80,30,.12)}
+.letterbox::before{content:'';position:absolute;left:18px;right:18px;top:14px;bottom:14px;
+  border:1px solid rgba(120,80,30,.2);border-radius:8px;pointer-events:none}
+.letterbox .x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(80,50,20,.25);background:rgba(255,255,255,.2);color:#5a3a1c;font-size:16px;
+  line-height:1;cursor:pointer;font-family:inherit;z-index:1}
+.letterbox .lno{font-size:10px;letter-spacing:.28em;text-indent:.28em;color:#8a5a2b}
+.letterbox .ltitle{font-size:24px;font-weight:400;letter-spacing:.2em;text-indent:.2em;color:#3a2a1c;
+  margin:6px 0 12px}
+.letterbox .lbody{font-size:13px;line-height:2.1;letter-spacing:.05em;text-align:center;color:#4a3726;
+  white-space:pre-wrap}
+.letterbox .lseal{width:24px;height:24px;border-radius:50%;margin:14px auto 0;
+  background:radial-gradient(circle at 35% 30%,#d86a55,#8d2d22);
+  box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.letterbox .btn{color:#5a3a1c;border-color:rgba(80,50,20,.38);background:rgba(255,255,255,.25);
+  box-shadow:none;margin-top:16px;font-size:12px;padding:10px 22px}
+
 @media (max-height: 700px){
   .screen{gap:10px;padding:18px 20px}
   h1{font-size:clamp(40px,13vw,62px)}
@@ -378,7 +420,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <div id="lvHud" class="hidden"></div>
   <div class="side right">
     <div class="num" id="timer">60</div>
-    <div class="lab">秒</div>
+    <div class="lab" id="timerLabel">秒</div>
     <div class="hearts" id="hearts"></div>
   </div>
   <button id="btnQuit" class="hidden" title="退出本局">退出</button>
@@ -390,8 +432,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <h1>潮汐</h1>
   <p class="sub">你控制不了船，只能控制呼吸。<br>按住屏息，潮水托起小船；松开呼气，潮水退落。</p>
   <div class="modebar">
-    <button id="menuModeNormal" class="on">普通模式</button>
-    <button id="menuModeLevel">关卡模式</button>
+    <button data-mode="normal" class="on">普通模式</button>
+    <button data-mode="levels">关卡模式</button>
+    <button data-mode="daily">每日挑战</button>
+    <button data-mode="endless">无尽潮汐</button>
   </div>
   <button class="btn" id="btnStart"><span id="startLabel">开始 · 60 秒</span><i class="pbar" id="startPbar"></i></button>
   <div class="meta">
@@ -409,13 +453,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 </div>
 
 <div class="screen hide" id="over">
-  <div class="tag">本局归航</div>
+  <div class="tag" id="ovTag">本局归航</div>
   <div class="rank" id="ovRank">微澜</div>
   <div class="bigscore"><span id="ovScore">0</span><small>星屑</small></div>
   <div class="statrow">
-    <div><b id="ovPeace">0%</b><small>平静度</small></div>
-    <div><b id="ovCombo">0</b><small>最高连击</small></div>
-    <div><b id="ovBest">0</b><small>最佳</small></div>
+    <div><b id="ovPeace">0%</b><small id="ovPeaceLabel">平静度</small></div>
+    <div><b id="ovCombo">0</b><small id="ovComboLabel">最高连击</small></div>
+    <div><b id="ovBest">0</b><small id="ovBestLabel">最佳</small></div>
   </div>
   <div class="desc" id="coinGain" style="color:#ffd98a;font-size:11px"></div>
   <div class="badge hide" id="ovBestBadge">新纪录</div>
@@ -458,7 +502,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
         <button data-v="120">120 秒</button>
       </div>
     </div>
-    <div class="desc">难度与时长只在普通模式生效；关卡模式普通关 60 秒、魔王关 85 秒，命数按关卡结算</div>
+    <div class="desc">难度与时长只在普通模式生效。关卡模式普通关 60 秒、魔王关 85 秒，命数按关卡结算；每日挑战固定 60 秒 / 3 命；无尽潮汐不限时、越久越难。</div>
 
     <div class="setrow">
       <label>省电模式</label>
@@ -489,11 +533,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   <button class="btn ghost" id="btnAchClose">返 回</button>
 </div>
 
+<div class="screen hide" id="letters">
+  <div class="tag">瓶 中 信</div>
+  <div class="meta"><span id="letterProgress">已收集 0 / 12</span></div>
+  <div class="lettergrid" id="letterList"></div>
+  <div class="desc" id="letterHint" style="text-align:center;max-width:330px">每捡到一只漂流瓶，就会读到下一封信；集齐 12 封解锁隐藏船「海图」</div>
+  <button class="btn ghost" id="btnLettersClose">返 回</button>
+</div>
+
 <div class="screen hide" id="levels">
   <div class="tag">关 卡 挑 战</div>
   <div class="modebar">
-    <button id="lvModeNormal">普通模式</button>
-    <button id="lvModeLevel" class="on">关卡模式</button>
+    <button data-mode="normal">普通模式</button>
+    <button data-mode="levels" class="on">关卡模式</button>
+    <button data-mode="daily">每日挑战</button>
+    <button data-mode="endless">无尽潮汐</button>
   </div>
   <div class="meta"><span id="lvCoins" style="color:#ffd98a">✦ 0</span><span id="lvProgress">已通关 0 / 10</span></div>
   <div class="lvwrap" id="lvList"></div>
@@ -514,11 +568,62 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   </div>
 </div>
 
+<div class="screen hide" id="daily">
+  <div class="tag">每 日 挑 战</div>
+  <div class="modebar">
+    <button data-mode="normal">普通模式</button>
+    <button data-mode="levels">关卡模式</button>
+    <button data-mode="daily" class="on">每日挑战</button>
+    <button data-mode="endless">无尽潮汐</button>
+  </div>
+  <div class="meta"><span id="dailyDate">12 月 16 日</span><span id="dailyWeather" style="color:#9fe8ff">今日天气 · 晴</span></div>
+  <div class="panel" style="max-width:330px;gap:10px;text-align:left">
+    <div class="desc" style="font-size:11px;line-height:2">
+      <b style="color:#dcf4ff;font-weight:400">固定 60 秒 · 3 命 · 标准节奏</b><br>
+      每天同一套随机种子，星屑和障碍按今天的种子生成。<br>
+      独立榜单，只记今日挑战成绩。<br>
+      活着靠岸按普通模式规则结算金币；沉没不发金币。
+    </div>
+    <div class="meta" style="justify-content:center;gap:14px">
+      <span id="dailyBest" style="color:#ffd98a">今日最佳 0</span>
+      <span id="dailyPlays">已挑战 0 次</span>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="btnDailyStart">开始今日挑战</button>
+    <button class="btn ghost small hidden" id="btnDailyBoard">今日挑战榜</button>
+  </div>
+  <button class="btn ghost" id="btnDailyClose">返 回</button>
+</div>
+
+<div class="screen hide" id="endless">
+  <div class="tag">无 尽 潮 汐</div>
+  <div class="modebar">
+    <button data-mode="normal">普通模式</button>
+    <button data-mode="levels">关卡模式</button>
+    <button data-mode="daily">每日挑战</button>
+    <button data-mode="endless" class="on">无尽潮汐</button>
+  </div>
+  <div class="meta"><span id="endlessBestLine">最佳 0 星 · 存活 0 秒</span></div>
+  <div class="panel" style="max-width:330px;gap:10px;text-align:left">
+    <div class="desc" style="font-size:11px;line-height:2">
+      <b style="color:#dcf4ff;font-weight:400">没有时间限制 · 3 命 · 越久越难</b><br>
+      星屑与障碍会随时间继续加速、加密。<br>
+      心掉光时结束，只记录本地最佳成绩，不结算金币。
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="btnEndlessStart">开始无尽潮汐</button>
+  </div>
+  <button class="btn ghost" id="btnEndlessClose">返 回</button>
+</div>
+
 <div class="screen hide" id="board">
   <div class="tag">潮 汐 榜</div>
   <div class="tabs">
     <button class="tab on" id="tabAll">总榜</button>
     <button class="tab" id="tabToday">今日</button>
+    <button class="tab" id="tabDaily">每日挑战</button>
   </div>
   <div class="boardlist" id="boardList"></div>
   <div class="meta"><span id="boardFoot">在线 0 人</span></div>
@@ -566,11 +671,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
         <div><b>关卡模式</b><span>菜单里可切换到关卡模式：三大关各 3 小关，按命数与星屑目标通关领金币；全部通关后解锁魔王关，首通可得限定海盗船。</span></div>
       </div>
       <div class="nitem">
+        <i class="nicon gold">∞</i>
+        <div><b>每日挑战 · 无尽潮汐</b><span>每日挑战每天同一套随机种子，固定 60 秒、3 命，有独立榜单；无尽潮汐没有时间限制，星屑和障碍会越久越密、越快，只记录本地最佳。</span></div>
+      </div>
+      <div class="nitem">
         <i class="nicon secret">✉</i>
-        <div><b>海上的小秘密</b><span>漂流瓶、跃出水面的鲸、划过的流星……还有几处藏在角落里的小彩蛋，等你自己发现。</span></div>
+        <div><b>海上的小秘密</b><span>漂流瓶里藏着 12 封瓶中信，集齐可解锁隐藏船「海图」。四个模式还各藏一处彩蛋，会给小船添海灵饰；鲸跃、流星和角落机关也在等你。</span></div>
       </div>
     </div>
-    <div class="ntip">右上角「设置」可调整音量、难度、单局时长与省电模式；金币可在「皮肤商店」兑换新船；「成就」展厅有 12 枚徽章。</div>
+    <div class="ntip">右上角「设置」可调整音量、难度、单局时长与省电模式；金币可在「皮肤商店」兑换新船；「成就」展厅有 16 枚徽章。</div>
     <div class="nfoot">
       <button class="btn" id="introGo">知 道 了</button>
       <div class="nhow">之后可点菜单左上角的「玩法」再次查看</div>
@@ -587,6 +696,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
       <button class="btn ghost" id="quitNo">继续游戏</button>
       <button class="btn" id="quitYes">退 出</button>
     </div>
+  </div>
+</div>
+
+<div class="modal hide" id="letterModal">
+  <div class="letterbox">
+    <button class="x" id="letterModalX" aria-label="关闭">×</button>
+    <div class="lno" id="letterNo">第一封</div>
+    <div class="ltitle" id="letterTitle">启航</div>
+    <div class="lbody" id="letterBody"></div>
+    <div class="lseal"></div>
+    <button class="btn ghost small" id="letterModalClose">合 上</button>
   </div>
 </div>
 
@@ -608,6 +728,25 @@ var W = 0, H = 0, DPR = 1, skyGrad = null, vign = null;
 
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function rand(a,b){ return a + Math.random()*(b-a); }
+/* 玩法随机数：每日挑战会换成固定种子，视觉特效仍然用 Math.random */
+var G_RNG = Math.random;
+function grand(a,b){ return a + G_RNG()*(b-a); }
+function seedRng(seed){
+  var s = (seed >>> 0) || 1;
+  G_RNG = function(){
+    s = (s + 0x6D2B79F5) >>> 0;
+    var t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function dailySeed(){
+  var str = todayStr();
+  var h = 2166136261;
+  for (var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
 function lerp(a,b,t){ return a + (b-a)*t; }
 function el(id){ return document.getElementById(id); }
 
@@ -633,22 +772,40 @@ var ACHS = [
   { id:'shop',    icon:'⛵', name:'新船下水', tip:'兑换第一款皮肤',     color:'#7fe8c2' },
   { id:'egg',     icon:'✵', name:'潮汐之心', tip:'找到隐藏彩蛋',       color:'#ffd98a' },
   { id:'star',    icon:'✹', name:'星尘',     tip:'解锁隐藏皮肤',       color:'#cbb8ff' },
-  { id:'bottle',  icon:'✉', name:'拾瓶人',   tip:'拾到一个漂流瓶',     color:'#ffe6a8' }
+  { id:'bottle',  icon:'✉', name:'拾瓶人',   tip:'拾到一个漂流瓶',     color:'#ffe6a8' },
+  { id:'eggMoon',    icon:'☽', name:'月潮', tip:'夜里的月亮，会记住轻点',   color:'#cfe7ff' },
+  { id:'eggLevel',   icon:'♆', name:'逆流', tip:'魔王关的第三只瓶子，也接住它', color:'#ffd98a' },
+  { id:'eggDaily',   icon:'✺', name:'破晓', tip:'日期不会说话，但会回三声',   color:'#ffcf8a' },
+  { id:'eggEndless', icon:'◉', name:'深潮', tip:'八十八秒之后，海会回答',     color:'#9fe8ff' }
 ];
+var EGGS = {
+  eggMoon:    { charm:'月牙', color:'190,235,255', base:720 },
+  eggLevel:   { charm:'金锚', color:'255,220,150', base:430 },
+  eggDaily:   { charm:'晨日', color:'255,225,160', base:640 },
+  eggEndless: { charm:'鲸尾', color:'150,240,255', base:300 }
+};
 
-/* 漂流瓶里的话 */
-var QUOTES = [
-  '潮水退去的时候，沙子记得每一道浪。',
-  '慢一点，星星不会跑。',
-  '今天的风，是昨天的海浪寄来的信。',
-  '你呼出的那一口气，正托着某只鲸鱼。',
-  '海不知道自己在发光，它只是接住了月亮。',
-  '迷路的时候，就跟着潮声走。',
-  '所有的搁浅，都是为了下一次涨潮。',
-  '把没说出口的话，放进瓶子里交给海。',
-  '夜再长，也会有鱼跃出来看星星。',
-  '呼吸是一件小事，但它一直在。'
+/* ---------- 瓶中信：12 封信（集齐解锁隐藏船「海图」） ---------- */
+var LETTERS = [
+  { id:1,  no:'第一封',   title:'启航',   text:'潮水不会等你准备好，它只是每天都来。' },
+  { id:2,  no:'第二封',   title:'灯塔',   text:'夜里最亮的那一点，是有人替你留了一盏灯。' },
+  { id:3,  no:'第三封',   title:'鲸歌',   text:'鲸鱼把歌藏在水里，只有安静的船才听得见。' },
+  { id:4,  no:'第四封',   title:'风向',   text:'风没有方向，是帆给了它方向。' },
+  { id:5,  no:'第五封',   title:'漂流',   text:'漂得久的东西，最后都成了自己的岸。' },
+  { id:6,  no:'第六封',   title:'月相',   text:'月亮从来不解释自己为什么圆缺。' },
+  { id:7,  no:'第七封',   title:'深海',   text:'越往下越安静，所以星星都住在上面。' },
+  { id:8,  no:'第八封',   title:'旧锚',   text:'有些东西停在原地，是为了证明海来过。' },
+  { id:9,  no:'第九封',   title:'潮汐',   text:'进退都不是失去，是同一片海在呼吸。' },
+  { id:10, no:'第十封',   title:'归航',   text:'靠岸不是结束，是把浪声带回家。' },
+  { id:11, no:'第十一封', title:'信使',   text:'你捡到的每一只瓶子，都曾是别人的一句话。' },
+  { id:12, no:'第十二封', title:'下一页', text:'海图的边角是空白的，留给下一个出发的人。' }
 ];
+function letterCount(){
+  if (!save || !save.letters) return 0;
+  var n = 0;
+  for (var i=0;i<LETTERS.length;i++) if (save.letters[LETTERS[i].id]) n++;
+  return n;
+}
 
 /* ---------- 每日天气（云 / 雨 / 雪 / 雷，光影由「时段」决定） ---------- */
 var WEATHERS = {
@@ -730,16 +887,42 @@ var DIFFS = {
 };
 
 var SKINS = {
-  default: { name:'原色', price:0,   sail:'#dff3ff', hull:'#bfe6f5', glow:'rgba(150,235,255,.85)', halo:'150,242,255' },
-  neon:    { name:'夜光', price:40,  sail:'#a8ffdd', hull:'#7fe8c2', glow:'rgba(110,255,190,.92)', halo:'110,255,190' },
-  gold:    { name:'暗金', price:90,  sail:'#ffeec6', hull:'#e8c47a', glow:'rgba(255,215,140,.92)', halo:'255,205,110' },
-  crimson: { name:'绯红', price:180, sail:'#ffc0c0', hull:'#e08080', glow:'rgba(255,120,120,.92)', halo:'255,120,120' },
-  aurora:  { name:'极光', price:300, sail:'#d3c6ff', hull:'#9d8cf0', glow:'rgba(170,140,255,.92)', halo:'170,140,255' },
-  jade:    { name:'墨玉', price:480, sail:'#c2f5e6', hull:'#79c9b4', glow:'rgba(120,220,190,.92)', halo:'120,220,190' },
+  default: { name:'原色', price:0,
+             sail:'#dff3ff', sail2:'#9fd6ef', hull:'#bfe6f5', hull2:'#7fb6cc',
+             trim:'#eafaff', accent:'#6fd8ff', emblem:'dot',
+             glow:'rgba(150,235,255,.85)', halo:'150,242,255' },
+  neon:    { name:'夜光', price:40,
+             sail:'#a8ffdd', sail2:'#43d7ac', hull:'#7fe8c2', hull2:'#3aa98c',
+             trim:'#eafff5', accent:'#7dffcf', emblem:'wave',
+             glow:'rgba(110,255,190,.92)', halo:'110,255,190' },
+  gold:    { name:'暗金', price:90,
+             sail:'#ffeec6', sail2:'#e6c47e', hull:'#e8c47a', hull2:'#a87c3a',
+             trim:'#fff4d6', accent:'#ffcf66', emblem:'diamond',
+             glow:'rgba(255,215,140,.92)', halo:'255,205,110' },
+  crimson: { name:'绯红', price:180,
+             sail:'#ffc0c0', sail2:'#d76a6a', hull:'#e08080', hull2:'#9c4343',
+             trim:'#ffe4e4', accent:'#ff8a7a', emblem:'stripe',
+             glow:'rgba(255,120,120,.92)', halo:'255,120,120' },
+  aurora:  { name:'极光', price:300,
+             sail:'#d3c6ff', sail2:'#7fe7ff', hull:'#9d8cf0', hull2:'#5d4bb8',
+             trim:'#f0eaff', accent:'#9dffea', emblem:'star', sparkle:true,
+             glow:'rgba(170,140,255,.92)', halo:'170,140,255' },
+  jade:    { name:'墨玉', price:480,
+             sail:'#c2f5e6', sail2:'#4f9f8c', hull:'#79c9b4', hull2:'#3f7f6f',
+             trim:'#e6fff8', accent:'#7fffd8', emblem:'ring',
+             glow:'rgba(120,220,190,.92)', halo:'120,220,190' },
   pirate:  { name:'海盗船', price:-1, boss:true, pirate:true,
-             sail:'#4a2230', hull:'#b07a45', glow:'rgba(255,120,90,.95)', halo:'255,130,95' },
+             sail:'#4a2230', sail2:'#22131b', hull:'#b07a45', hull2:'#6e4426',
+             trim:'#e8c47a', accent:'#ff9d8a', emblem:'skull',
+             glow:'rgba(255,120,90,.95)', halo:'255,130,95' },
+  chart:   { name:'海图', price:-1, letter:true,
+             sail:'#f3e6c4', sail2:'#cdae7c', hull:'#9b6a3c', hull2:'#5e3e22',
+             trim:'#f0e0b8', accent:'#2f7fa3', emblem:'compass',
+             glow:'rgba(240,210,150,.9)', halo:'240,210,150' },
   star:    { name:'星尘', price:-1, egg:true,
-             sail:'#ffffff', hull:'#d6c8ff', glow:'rgba(210,190,255,.96)', halo:'210,190,255' }
+             sail:'#ffffff', sail2:'#cfc2ff', hull:'#d6c8ff', hull2:'#8f7cc9',
+             trim:'#fff9e8', accent:'#ffd98a', emblem:'sparkle', sparkle:true,
+             glow:'rgba(210,190,255,.96)', halo:'210,190,255' }
 };
 
 function ownSkin(id){
@@ -844,6 +1027,9 @@ function renderSkins(){
     var dot = document.createElement('i');
     dot.style.background = 'rgba(' + s.halo + ',.13)';
     dot.style.boxShadow = '0 0 16px ' + s.glow;
+    dot.style.borderColor = s.trim || 'rgba(255,255,255,.14)';
+    dot.style.setProperty('--hull', s.hull || '#7fa9bd');
+    dot.style.setProperty('--glow', s.glow);
     var tri = document.createElement('b');
     tri.style.borderBottomColor = s.sail;
     dot.appendChild(tri);
@@ -863,6 +1049,11 @@ function renderSkins(){
       lim.textContent = owned ? '限定' : '魔王关';
       if (!owned) lim.style.color = '#ff9d8a';
       b.appendChild(lim);
+    } else if (s.letter){
+      var llim = document.createElement('em');
+      llim.textContent = owned ? '限定' : '图鉴';
+      if (!owned) llim.style.color = '#9fe8ff';
+      b.appendChild(llim);
     }
     box.appendChild(b);
   }
@@ -1091,8 +1282,14 @@ function buildAchRow(){
   row.innerHTML = '';
   var b = document.createElement('div');
   b.className = 'achbtn';
+  b.id = 'achPill';
   b.innerHTML = '成就展厅 · <b>' + n + '</b> / ' + ACHS.length;
   row.appendChild(b);
+  var lb = document.createElement('div');
+  lb.className = 'achbtn';
+  lb.id = 'letterPill';
+  lb.innerHTML = '✉ 瓶中信 · <b>' + letterCount() + '</b> / ' + LETTERS.length;
+  row.appendChild(lb);
 }
 
 function renderAch(){
@@ -1133,6 +1330,56 @@ function renderAch(){
 function openAch(){
   renderAch();
   showScreen(el('ach'));
+}
+
+/* ---------- 瓶中信收集册 ---------- */
+function openLetters(){
+  renderLetters();
+  showScreen(el('letters'));
+}
+function renderLetters(){
+  var grid = el('letterList');
+  if (!grid) return;
+  if (!save.letters) save.letters = {};
+  grid.innerHTML = '';
+  var n = 0;
+  for (var i=0;i<LETTERS.length;i++){
+    var L = LETTERS[i];
+    var has = !!save.letters[L.id];
+    if (has) n++;
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'lcard' + (has ? '' : ' locked');
+    c.setAttribute('data-letter', String(L.id));
+    var no = document.createElement('div'); no.className = 'lno'; no.textContent = L.no;
+    var tt = document.createElement('div'); tt.className = 'lt'; tt.textContent = has ? L.title : '未拾到';
+    var pp = document.createElement('div'); pp.className = 'lp';
+    pp.textContent = has ? L.text : '一只还没被浪送来的瓶子';
+    c.appendChild(no); c.appendChild(tt); c.appendChild(pp);
+    grid.appendChild(c);
+  }
+  var prog = el('letterProgress');
+  if (prog) prog.textContent = '已收集 ' + n + ' / ' + LETTERS.length;
+  var hint = el('letterHint');
+  if (hint){
+    hint.textContent = (n >= LETTERS.length)
+      ? '十二封信已集齐 · 隐藏船「海图」已解锁'
+      : '每捡到一只漂流瓶，就会读到下一封信；集齐 12 封解锁隐藏船「海图」';
+  }
+  if (n >= LETTERS.length && !save.letterReward) unlockLetterReward();
+}
+function openLetter(id){
+  var L = null;
+  for (var i=0;i<LETTERS.length;i++) if (LETTERS[i].id === id) L = LETTERS[i];
+  if (!L) return;
+  if (!save.letters || !save.letters[id]){ toast('这封信还没拾到'); return; }
+  el('letterNo').textContent = L.no;
+  el('letterTitle').textContent = L.title;
+  el('letterBody').textContent = L.text;
+  el('letterModal').classList.remove('hide');
+}
+function closeLetter(){
+  el('letterModal').classList.add('hide');
 }
 
 /* ---------- 关卡选择 ---------- */
@@ -1196,12 +1443,13 @@ function renderLevels(){
   if (lp) lp.textContent = '已通关 ' + total + ' / ' + LEVELS.length;
 }
 
-function openLevels(){
+function enterHome(){
   CFG.cheat = false;
   G.levelId = null;
   G.lv = null;
   G.levelRes = null;
   G.paused = false;
+  G.mode = 'normal';
   el('quitModal').classList.add('hide');
   el('btnQuit').classList.add('hidden');
   cancelCharge();
@@ -1210,8 +1458,48 @@ function openLevels(){
   G.tv = 0;
   el('hud').classList.add('hide');
   applySlot();
+}
+
+function openLevels(){
+  enterHome();
   renderLevels();
   showScreen(el('levels'));
+}
+
+function syncDaily(){
+  var day = todayStr();
+  if (!save.daily || save.daily.day !== day){
+    save.daily = { day: day, best: 0, plays: 0 };
+    persist();
+  }
+  return save.daily;
+}
+function renderDaily(){
+  var dd = syncDaily();
+  var d = new Date();
+  var de = el('dailyDate');
+  if (de) de.textContent = (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日 · 今日';
+  var we = el('dailyWeather');
+  if (we) we.textContent = '今日天气 · ' + (WEATHERS[WX] || WEATHERS.clear).name;
+  var be = el('dailyBest');
+  if (be) be.textContent = '今日最佳 ' + dd.best;
+  var pe = el('dailyPlays');
+  if (pe) pe.textContent = '已挑战 ' + dd.plays + ' 次';
+}
+function openDaily(){
+  enterHome();
+  renderDaily();
+  showScreen(el('daily'));
+  syncOnlineUI();
+}
+function renderEndless(){
+  var b = el('endlessBestLine');
+  if (b) b.textContent = '最佳 ' + Math.floor(save.endlessBest || 0) + ' 星 · 存活 ' + Math.floor(save.endlessTime || 0) + ' 秒';
+}
+function openEndless(){
+  enterHome();
+  renderEndless();
+  showScreen(el('endless'));
 }
 
 function unlock(id){
@@ -1226,6 +1514,30 @@ function unlock(id){
   sfx.ach();
 }
 
+/* 模式彩蛋：解锁一枚隐藏徽章，并给小船添一件永久的海灵船饰 */
+function findEgg(id){
+  var egg = EGGS[id];
+  if (!egg || !save.ach || save.ach[id]) return false;
+  var a = null;
+  for (var i=0; i<ACHS.length; i++){ if (ACHS[i].id === id) a = ACHS[i]; }
+  if (!a) return false;
+  save.ach[id] = 1;
+  persist();
+  buildAchRow();
+  toast('✦ 彩蛋 · ' + a.name + ' · 船饰「' + egg.charm + '」已系上');
+  var base = egg.base;
+  tone(base, base*1.5, 0.22, 'triangle', 0.055);
+  setTimeout(function(){ tone(base*1.25, base*2, 0.3, 'triangle', 0.05); }, 170);
+  setTimeout(function(){ tone(base*1.6, base*2.4, 0.45, 'triangle', 0.04); }, 360);
+  if (G.state === 'play' || G.state === 'menu' || G.state === 'ending' || G.state === 'over'){
+    burst(boatX(), boatY(), egg.color, 32, 230);
+  }
+  if (id === 'eggEndless' && G.state === 'play' && !G.whale){
+    G.whale = { t: 1.2, dur: 2.8, x: W*0.5, dir: 1 };
+  }
+  return true;
+}
+
 /* ============================================================
    几何
 ============================================================ */
@@ -1235,6 +1547,7 @@ function surfaceY(tide){ return baseY() - tide * ampY(); }
 function waveY(x, t){
   return Math.sin(x*0.018 + t*1.5)*4 + Math.sin(x*0.031 - t*2.0)*2.6;
 }
+var BOAT_SCALE = 1.4;
 function boatX(){ return W*0.38 + Math.sin(G.t*1.1)*5; }
 function boatY(){ return surfaceY(G.tide) + waveY(boatX(), G.t) - 1; }
 function breathInfo(){
@@ -1250,6 +1563,7 @@ function breathInfo(){
 var G = {
   state: 'menu',
   paused: false,
+  mode: 'normal',
   t: 0,
   time: 60,
   score: 0,
@@ -1260,6 +1574,9 @@ var G = {
   tide: 0.45,
   tv: 0,
   hold: false,
+  tap: null,
+  moonTaps: 0,
+  moonTapAt: 0,
   invuln: 0,
   shake: 0,
   flash: 0,
@@ -1431,54 +1748,71 @@ window.addEventListener('resize', resize);
    生成物
 ============================================================ */
 function spawnOrb(){
-  var golden = (Math.random() < 0.075) && (G.golden < 2);
+  var golden = (G_RNG() < 0.075) && (G.golden < 2);
   var topY = surfaceY(1) + 44;
   var botY = baseY() - 30;
-  var y = rand(Math.min(topY, botY-40), botY);
-  var spd = rand(W*0.15, W*0.26) * (1 + Math.min(G.t, 50)/75);
+  var y = grand(Math.min(topY, botY-40), botY);
+  var speedUp = 1 + Math.min(G.t, 50)/75;
+  if (G.mode === 'endless' && G.t > 50) speedUp += (G.t - 50)/240;
+  var spd = grand(W*0.15, W*0.26) * speedUp;
+  var ph = grand(0, TAU);
   G.orbs.push({
     x: W + 42,
     y: y,
     r: golden ? 9.5 : 6,
     spd: spd,
-    ph: rand(0, TAU),
+    ph: ph,
     golden: golden
   });
 }
 function spawnReef(){
+  /* 先消耗随机数，再判断数量上限：让每日挑战的随机序列不受玩法状态影响 */
+  var ice = G_RNG() < 0.42;
+  var tip = grand(baseY() - 128, baseY() - 26);
+  var rw = grand(62, 112);
+  var speedUp = 1 + (G.mode === 'endless' ? Math.max(0, G.t - 50)/300 : 0);
+  var rspd = grand(W*0.13, W*0.20) * speedUp;
+  var rseed = grand(0, 9);
   if (G.reefs.length >= 3) return;
-  var ice = Math.random() < 0.42;
-  var tip = rand(baseY() - 128, baseY() - 26);
   G.reefs.push({
     x: W + 110,
     tipY: tip,
-    w: rand(62, 112),
-    spd: rand(W*0.13, W*0.20),
-    seed: rand(0, 9),
+    w: rw,
+    spd: rspd,
+    seed: rseed,
     type: ice ? 'ice' : 'rock'
   });
 }
 function spawnGull(){
-  if (G.gulls.length >= 3) return;
   var top = surfaceY(1) + 60;
   var bot = baseY() - 70;
+  var gy = grand(top, bot);
+  var speedUp = 1 + Math.min(G.t, 50)/90;
+  if (G.mode === 'endless' && G.t > 50) speedUp += (G.t - 50)/280;
+  var gspd = grand(W*0.13, W*0.20) * speedUp;
+  var gph = grand(0, TAU);
+  var gay = grand(4, 9);
+  if (G.gulls.length >= 3) return;
   G.gulls.push({
     x: W + 46,
-    y: rand(top, bot),
-    spd: rand(W*0.13, W*0.20) * (1 + Math.min(G.t, 50)/90),
-    ph: rand(0, TAU),
-    ay: rand(4, 9)
+    y: gy,
+    spd: gspd,
+    ph: gph,
+    ay: gay
   });
 }
 function spawnBottle(){
   var topY = surfaceY(1) + 50;
   var botY = baseY() - 40;
+  var by = grand(Math.min(topY, botY-30), botY);
+  var bspd = grand(W*0.12, W*0.17);
+  var bph = grand(0, TAU);
   G.orbs.push({
     x: W + 50,
-    y: rand(Math.min(topY, botY-30), botY),
+    y: by,
     r: 12,
-    spd: rand(W*0.12, W*0.17),
-    ph: rand(0, TAU),
+    spd: bspd,
+    ph: bph,
     golden: false,
     bottle: true
   });
@@ -1523,21 +1857,28 @@ function bubble(x, y){
    游戏流程
 ============================================================ */
 function reset(){
-  var lv = G.levelId ? levelById(G.levelId) : null;
+  var mode = G.mode || 'normal';
+  var lv = (mode === 'level' && G.levelId) ? levelById(G.levelId) : null;
   G.lv = lv;
-  G.dcfg = lv ? DIFFS.normal : (DIFFS[CFG.diff] || DIFFS.normal);
+  G.dcfg = (mode === 'normal') ? (DIFFS[CFG.diff] || DIFFS.normal) : DIFFS.normal;
   G.t = 0;
-  G.time = lv ? levelTime(lv) : CFG.duration;
+  G.time = (mode === 'normal') ? CFG.duration
+          : (mode === 'level') ? levelTime(lv)
+          : (mode === 'daily') ? 60 : 0;
   G.score = 0;
   G.combo = 0;
   G.bestCombo = 0;
   G.comboT = 0;
-  G.maxHearts = lv ? lv.hearts : G.dcfg.hearts;
+  G.maxHearts = (mode === 'normal') ? G.dcfg.hearts
+              : (mode === 'level') ? (lv ? lv.hearts : 3) : 3;
   G.hearts = G.maxHearts;
   G.levelRes = null;
   G.tide = 0.45;
   G.tv = 0;
   G.hold = false;
+  G.tap = null;
+  G.moonTaps = 0;
+  G.moonTapAt = 0;
   G.invuln = 0;
   G.shake = 0;
   G.flash = 0;
@@ -1556,7 +1897,7 @@ function reset(){
   G.endT = 0;
   G.endDone = false;
   G.bubT = 0;
-  G.spawnBottleT = (lv && lv.bottlePlan) ? 9999 : rand(9, 16);
+  G.spawnBottleT = (lv && lv.bottlePlan) ? 9999 : grand(9, 16);
   G.bottlePlan = (lv && lv.bottlePlan) ? lv.bottlePlan.slice() : null;
   G.bottleIdx = 0;
   G.bottlesRun = 0;
@@ -1567,28 +1908,65 @@ function reset(){
   G.wakeT = 0;
 }
 
-/* 漂流瓶里的话 */
-function showBottleQuote(){
+/* 捡到漂流瓶：按顺序收集瓶中信；集齐 12 封解锁隐藏船「海图」 */
+function showBottleQuote(letter, isNew){
   var box = el('bottleMsg');
   if (!box) return;
-  box.textContent = '✉ ' + QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  var head = '✉ 瓶中信 · ' + letter.no + ' · ' + letter.title;
+  if (isNew) head += '  · 新 ' + letterCount() + '/' + LETTERS.length;
+  box.textContent = head + '\n' + letter.text;
   box.classList.add('show');
   clearTimeout(showBottleQuote.tm);
   showBottleQuote.tm = setTimeout(function(){
     box.classList.remove('show');
-  }, 3600);
+  }, 4200);
+}
+function collectBottleLetter(){
+  if (!save.letters) save.letters = {};
+  var pick = null, isNew = false;
+  for (var i=0;i<LETTERS.length;i++){
+    if (!save.letters[LETTERS[i].id]){
+      pick = LETTERS[i];
+      save.letters[pick.id] = 1;
+      isNew = true;
+      break;
+    }
+  }
+  if (!pick) pick = LETTERS[Math.floor(Math.random()*LETTERS.length)];
+  persist();
+  showBottleQuote(pick, isNew);
+  if (isNew && letterCount() >= LETTERS.length) unlockLetterReward();
+  buildAchRow();
+  return pick;
+}
+function unlockLetterReward(){
+  if (save.letterReward) return;
+  save.letterReward = true;
+  unlockSkinId('chart');
+  CFG.skin = 'chart';
+  saveCfg();
+  toast('集齐瓶中信 · 隐藏船「海图」已解锁');
+  tone(660, 990, 0.22, 'triangle', 0.07);
+  setTimeout(function(){ tone(990, 1320, 0.3, 'triangle', 0.07); }, 160);
+  setTimeout(function(){ tone(1320, 1760, 0.4, 'triangle', 0.06); }, 320);
+  setTimeout(function(){ burst(boatX(), boatY(), '240,210,150', 30, 240); }, 200);
 }
 
-var lastHud = { s:-1, t:-1, h:-1, lv:'' };
+var lastHud = { s:-1, t:-1, h:-1, lv:'', tl:'' };
 function updateHud(){
   if (lastHud.s !== G.score){
     lastHud.s = G.score;
     el('score').textContent = String(G.score);
   }
-  var tt = Math.ceil(G.time);
-  if (lastHud.t !== tt){
+  var endlessNow = (G.mode === 'endless');
+  var tt = endlessNow ? Math.floor(G.t) : Math.ceil(G.time);
+  var tlabel = endlessNow ? '存活' : '秒';
+  if (lastHud.t !== tt || lastHud.tl !== tlabel){
     lastHud.t = tt;
+    lastHud.tl = tlabel;
     el('timer').textContent = String(tt);
+    var tlab = el('timerLabel');
+    if (tlab) tlab.textContent = tlabel;
   }
   if (lastHud.h !== G.hearts || lastHud.hm !== G.maxHearts){
     lastHud.h = G.hearts;
@@ -1602,22 +1980,35 @@ function updateHud(){
     }
   }
 
-  /* 关卡模式：顶部显示目标与漂流瓶进度 */
+  /* 顶部模式信息：关卡目标 / 每日挑战 / 无尽潮汐 */
   var lvNow = G.levelId ? levelById(G.levelId) : null;
   var sub = '';
+  var lvk = '0';
   if (lvNow){
     sub = '目标 ' + (lvNow.stars > 0 ? lvNow.stars + ' 星' : '返航');
     if (lvNow.bottles > 0){
       sub += ' · 瓶 ' + Math.min(G.bottlesRun, lvNow.bottles) + '/' + lvNow.bottles;
     }
+    lvk = 'lv|' + lvNow.id + '|' + sub;
+  } else if (G.mode === 'daily'){
+    sub = '3 命 · 60 秒';
+    lvk = 'daily|' + sub;
+  } else if (G.mode === 'endless'){
+    sub = '越久越难';
+    lvk = 'endless|' + sub;
   }
-  var lvk = lvNow ? (lvNow.id + '|' + sub) : '0';
   if (lastHud.lv !== lvk){
     lastHud.lv = lvk;
     var lh = el('lvHud');
     if (lh){
       if (lvNow){
         lh.innerHTML = '<b>' + (lvNow.boss ? '魔王关' : lvNow.short) + '</b><span>' + sub + '</span>';
+        lh.classList.remove('hidden');
+      } else if (G.mode === 'daily'){
+        lh.innerHTML = '<b>每日挑战</b><span>' + sub + '</span>';
+        lh.classList.remove('hidden');
+      } else if (G.mode === 'endless'){
+        lh.innerHTML = '<b>无尽潮汐</b><span>' + sub + '</span>';
         lh.classList.remove('hidden');
       } else {
         lh.innerHTML = '';
@@ -1634,26 +2025,20 @@ function showScreen(target){
   el('settings').classList.add('hide');
   el('skins').classList.add('hide');
   el('ach').classList.add('hide');
+  el('letters').classList.add('hide');
+  el('daily').classList.add('hide');
+  el('endless').classList.add('hide');
   el('levels').classList.add('hide');
   el('levelover').classList.add('hide');
+  el('letterModal').classList.add('hide');
   if (target) target.classList.remove('hide');
   var top = el('topbar');
-  if (top) top.classList.toggle('hidden', !(target === el('menu') || target === el('levels')));
+  if (top) top.classList.toggle('hidden', !(target === el('menu') || target === el('levels') ||
+                                            target === el('daily') || target === el('endless')));
 }
 
 function showMenu(){
-  CFG.cheat = false;
-  G.levelId = null;
-  G.lv = null;
-  G.levelRes = null;
-  G.paused = false;
-  el('quitModal').classList.add('hide');
-  el('btnQuit').classList.add('hidden');
-  cancelCharge();
-  G.state = 'menu';
-  G.tide = 0.06;
-  G.tv = 0;
-  el('hud').classList.add('hide');
+  enterHome();
   el('bestLine').textContent = '最佳 ' + Math.floor(save.best);
   el('streakLine').textContent = '连续 ' + save.streak + ' 天';
   el('coinLine').textContent = '✦ ' + (save.coins || 0);
@@ -1665,15 +2050,17 @@ function showMenu(){
   syncSettings();
 }
 
-function startGame(cheat, levelId){
+function startGame(cheat, levelId, mode){
   CFG.cheat = !!cheat;           /* 每次开局都重新判定，普通开局自动关闭无敌 */
-  G.levelId = levelId || null;
+  G.mode = mode || (levelId ? 'level' : 'normal');
+  G.levelId = (G.mode === 'level') ? (levelId || null) : null;
+  if (G.mode === 'daily') seedRng(dailySeed()); else G_RNG = Math.random;
   G.paused = false;
   el('quitModal').classList.add('hide');
   applySlot();
   reset();
   G.state = 'play';
-  lastHud = { s:-1, t:-1, h:-1, lv:'' };
+  lastHud = { s:-1, t:-1, h:-1, lv:'', tl:'' };
   el('hud').classList.remove('hide');
   el('btnQuit').classList.remove('hidden');
   el('hud').classList.toggle('cheat', !!CFG.cheat);
@@ -1688,7 +2075,15 @@ function startLevel(id, force){
   var lv = levelById(id);
   if (!lv) return;
   if (!force && !levelUnlocked(id)){ toast('先通关上一关'); return; }
-  startGame(false, id);
+  startGame(false, id, 'level');
+}
+
+/* 每日挑战 / 无尽潮汐 */
+function startDaily(){
+  startGame(false, null, 'daily');
+}
+function startEndless(){
+  startGame(false, null, 'endless');
 }
 
 function rankOf(s){
@@ -1730,16 +2125,38 @@ function endGame(kind){
   sfx.end();
 
   var lv = G.lv;
+  var mode = G.mode || 'normal';
   var score = Math.round(G.score);
   var peace = clamp(Math.round(score/12 + G.hearts*7), 0, 100);
   var rank = rankOf(score);
-  var isBest = score > save.best;
+  var survived = Math.floor(G.t);
+  var isBest = false;
+  var bestShown = Math.floor(save.best || 0);
 
-  if (isBest) save.best = score;
+  if (mode === 'normal' || mode === 'level'){
+    isBest = score > save.best;
+    if (isBest) save.best = score;
+    bestShown = Math.floor(save.best);
+  } else if (mode === 'daily'){
+    var dd = syncDaily();
+    isBest = score > dd.best;
+    if (score > dd.best) dd.best = score;
+    dd.plays = (dd.plays || 0) + 1;
+    bestShown = dd.best;
+  } else if (mode === 'endless'){
+    var oldBest = save.endlessBest || 0;
+    var oldTime = save.endlessTime || 0;
+    isBest = (score > oldBest) || (score === oldBest && survived > oldTime);
+    if (isBest){
+      save.endlessBest = Math.max(oldBest, score);
+      save.endlessTime = Math.max(oldTime, survived);
+    }
+    bestShown = Math.floor(save.endlessBest || 0);
+  }
   save.plays = (save.plays || 0) + 1;
 
   var wonCoins = 0;
-  if (lv){
+  if (mode === 'level' && lv){
     /* 关卡模式：只结算关卡奖励，首通发放一次 */
     var success = (G.endKind === 'dock') && score >= lv.stars && G.bottlesRun >= lv.bottles;
     var first = success && !levelCleared(lv.id);
@@ -1765,8 +2182,12 @@ function endGame(kind){
       coins: wonCoins,
       nextId: success ? nextLevelId(lv.id) : 0
     };
+  } else if (mode === 'endless'){
+    /* 无尽潮汐：无归航，只记录成绩，不给金币 */
+    wonCoins = 0;
+    G.coinsRun = 0;
   } else {
-    /* 普通模式：沉没不结算金币 */
+    /* 普通 / 每日挑战：沉没不结算金币 */
     wonCoins = (G.endKind === 'dock') ? G.coinsRun : 0;
     if (G.endKind === 'sink') G.coinsRun = 0;
     save.coins = (save.coins || 0) + wonCoins;
@@ -1782,19 +2203,41 @@ function endGame(kind){
   if (G.endKind === 'sink') unlock('sink');
   bumpStreak();
 
-  G.last = { score:score, peace:peace, rank:rank, combo:G.bestCombo, best:Math.floor(save.best) };
+  G.last = { score:score, peace:peace, rank:rank, combo:G.bestCombo, best:bestShown,
+             mode:mode, time:survived };
 
   if (lv){
     fillLevelOver(lv, G.levelRes);
   } else {
+    var tag = el('ovTag');
+    var pLab = el('ovPeaceLabel');
+    var bLab = el('ovBestLabel');
+    var home = el('btnHome');
     el('ovRank').textContent = rank;
     el('ovScore').textContent = String(score);
     el('ovPeace').textContent = peace + '%';
     el('ovCombo').textContent = String(G.bestCombo);
-    el('ovBest').textContent = String(Math.floor(save.best));
+    el('ovBest').textContent = String(bestShown);
     el('ovBestBadge').classList.toggle('hide', !isBest);
+    if (tag) tag.textContent = '本局归航';
+    if (pLab) pLab.textContent = '平静度';
+    if (bLab) bLab.textContent = '最佳';
+    if (home) home.textContent = '回到岸边';
+    if (mode === 'daily'){
+      if (tag) tag.textContent = '每 日 挑 战';
+      if (bLab) bLab.textContent = '今日最佳';
+      if (home) home.textContent = '返回每日挑战';
+    } else if (mode === 'endless'){
+      if (tag) tag.textContent = '无 尽 潮 汐';
+      if (pLab) pLab.textContent = '存活';
+      el('ovPeace').textContent = survived + ' 秒';
+      if (home) home.textContent = '返回无尽潮汐';
+    }
 
-    if (G.endKind === 'sink'){
+    if (mode === 'endless'){
+      el('coinGain').textContent = '无尽挑战 · 不结算金币';
+      el('coinGain').style.color = '#86aebf';
+    } else if (G.endKind === 'sink'){
       el('coinGain').textContent = '沉没 · 本局未获得金币';
       el('coinGain').style.color = '#d99a92';
     } else {
@@ -1893,9 +2336,9 @@ function collect(i){
     G.score += 30;
     G.coinsRun += 10;
     unlock('bottle');
+    collectBottleLetter();
     sfx.bottle();
     burst(o.x, o.y, '255,230,160', 22, 180);
-    showBottleQuote();
     updateHud();
     return;
   }
@@ -2072,12 +2515,18 @@ function update(dt){
 
   if (G.state !== 'play') return;
 
-  G.time -= dt;
-  if (G.time <= 0){
-    G.time = 0;
-    updateHud();
-    endGame();
-    return;
+  /* 模式彩蛋：魔王关接住第三只瓶子 / 无尽潮汐漂到 88 秒 */
+  if (G.mode === 'level' && G.lv && G.lv.boss && G.bottlesRun >= 3 && !save.ach.eggLevel) findEgg('eggLevel');
+  if (G.mode === 'endless' && G.t >= 88 && !save.ach.eggEndless) findEgg('eggEndless');
+
+  if (G.mode !== 'endless'){
+    G.time -= dt;
+    if (G.time <= 0){
+      G.time = 0;
+      updateHud();
+      endGame();
+      return;
+    }
   }
 
   var b = breathInfo();
@@ -2100,23 +2549,27 @@ function update(dt){
 
   /* 生成 */
   var dcfg = G.dcfg || DIFFS.normal;
+  var endless = (G.mode === 'endless');
 
   G.spawnOrbT -= dt;
   if (G.spawnOrbT <= 0){
     spawnOrb();
     var diff = Math.min(1, G.t/45);
-    G.spawnOrbT = lerp(1.0, 0.55, diff) * rand(0.85, 1.15) * dcfg.orb
-                  * (CFG.cheat ? 0.34 : 1);
+    var slowOrb = endless ? Math.max(0.5, 1 - Math.max(0, G.t - 45)/300) : 1;
+    G.spawnOrbT = lerp(1.0, 0.55, diff) * grand(0.85, 1.15) * dcfg.orb
+                  * (CFG.cheat ? 0.34 : 1) * slowOrb;
   }
   G.spawnReefT -= dt;
   if (G.spawnReefT <= 0){
     spawnReef();
-    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * rand(0.85, 1.2) * dcfg.reef;
+    var slowReef = endless ? Math.max(0.5, 1 - Math.max(0, G.t - 50)/300) : 1;
+    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * grand(0.85, 1.2) * dcfg.reef * slowReef;
   }
   G.spawnGullT -= dt;
   if (G.spawnGullT <= 0){
     spawnGull();
-    G.spawnGullT = lerp(4.8, 2.9, Math.min(1, G.t/50)) * rand(0.85, 1.25) * dcfg.gull;
+    var slowGull = endless ? Math.max(0.5, 1 - Math.max(0, G.t - 50)/300) : 1;
+    G.spawnGullT = lerp(4.8, 2.9, Math.min(1, G.t/50)) * grand(0.85, 1.25) * dcfg.gull * slowGull;
   }
   if (G.bottlePlan){
     /* 魔王关固定出瓶时间 */
@@ -2128,7 +2581,7 @@ function update(dt){
     G.spawnBottleT -= dt;
     if (G.spawnBottleT <= 0){
       spawnBottle();
-      G.spawnBottleT = rand(18, 32);
+      G.spawnBottleT = grand(18, 32);
     }
   }
 
@@ -2175,7 +2628,7 @@ function update(dt){
   if (G.wakeT <= 0){
     G.wakeT = 0.08;
     G.parts.push({
-      x: bx - 15 + rand(-5, 5), y: by + 5,
+      x: bx - 15*BOAT_SCALE + rand(-5, 5), y: by + 5,
       vx: rand(-12, -3), vy: rand(2, 8),
       r: rand(0.7, 1.7), life: rand(0.35, 0.7), max: 1,
       color: '170,230,246'
@@ -2682,10 +3135,22 @@ function drawOrbs(){
   }
 }
 
+function fourStar(cx, cy, r, inner){
+  ctx.beginPath();
+  for (var i=0;i<8;i++){
+    var a = -Math.PI/2 + i*Math.PI/4;
+    var rr = (i % 2 === 0) ? r : r * inner;
+    var px = cx + Math.cos(a)*rr, py = cy + Math.sin(a)*rr;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+}
+
 function drawBoat(){
   var bx = boatX(), by = boatY();
   var sk = skinOf();
   var x = bx, y = by, rot = 0, alpha = 1;
+  var BS = BOAT_SCALE;
 
   if (G.state === 'ending'){
     var p = clamp(G.endT / END_DUR, 0, 1);
@@ -2703,28 +3168,34 @@ function drawBoat(){
   var blink = 1;
   if (G.invuln > 0) blink = 0.62 + 0.38*Math.abs(Math.sin(G.t*18));
 
+  var sail2 = sk.sail2 || sk.sail;
+  var hull2 = sk.hull2 || sk.hull;
+  var trim = sk.trim || '#ffffff';
+  var accent = sk.accent || sk.sail;
+
   /* 彩蛋：金色光环 */
   if (CFG.cheat){
-    var cg = ctx.createRadialGradient(x, y - 16, 2, x, y - 16, 76);
+    var cg = ctx.createRadialGradient(x, y - 16*BS, 2, x, y - 16*BS, 76*BS);
     cg.addColorStop(0, 'rgba(255,230,170,.42)');
     cg.addColorStop(0.45, 'rgba(255,205,110,.14)');
     cg.addColorStop(1, 'rgba(255,200,90,0)');
     ctx.fillStyle = cg;
-    ctx.beginPath(); ctx.arc(x, y - 16, 76, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y - 16*BS, 76*BS, 0, TAU); ctx.fill();
   }
 
   /* 水面光晕 */
-  var gl = ctx.createRadialGradient(x, y + 6, 2, x, y + 6, 72);
+  var gl = ctx.createRadialGradient(x, y + 6*BS, 2, x, y + 6*BS, 72*BS);
   gl.addColorStop(0, 'rgba(' + sk.halo + ',.44)');
   gl.addColorStop(0.5, 'rgba(' + sk.halo + ',.12)');
   gl.addColorStop(1, 'rgba(' + sk.halo + ',0)');
   ctx.fillStyle = gl;
-  ctx.beginPath(); ctx.ellipse(x, y + 6, 72, 26, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + 6*BS, 72*BS, 26*BS, 0, 0, TAU); ctx.fill();
 
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
   ctx.globalAlpha = blink * alpha;
+  ctx.scale(BS, BS);
 
   /* 船影 */
   ctx.save();
@@ -2733,58 +3204,341 @@ function drawBoat(){
   ctx.beginPath(); ctx.ellipse(0, 9, 18, 5, 0, 0, TAU); ctx.fill();
   ctx.restore();
 
-  /* 帆 */
+  function sailPath(){
+    ctx.beginPath();
+    ctx.moveTo(0, -4);
+    ctx.lineTo(0, -30);
+    ctx.lineTo(14, -7);
+    ctx.closePath();
+  }
+
+  /* 桅杆与三角旗 */
+  ctx.strokeStyle = trim;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(0, -36); ctx.lineTo(0, 1); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(0, -4);
-  ctx.lineTo(0, -30);
-  ctx.lineTo(14, -7);
+  ctx.moveTo(0, -36);
+  ctx.lineTo(8, -33.4);
+  ctx.lineTo(0, -30.4);
   ctx.closePath();
-  ctx.fillStyle = sk.sail;
+  ctx.fillStyle = accent;
+  ctx.shadowColor = sk.glow;
+  ctx.shadowBlur = 10;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  /* 帆：渐变 + 高光 */
+  var sg = ctx.createLinearGradient(0, -30, 13, -6);
+  sg.addColorStop(0, sk.sail);
+  sg.addColorStop(1, sail2);
+  sailPath();
+  ctx.fillStyle = sg;
   ctx.shadowColor = sk.glow;
   ctx.shadowBlur = 14;
   ctx.fill();
   ctx.shadowBlur = 0;
 
-  /* 海盗船：白骷髅标记 */
-  if (sk.pirate){
-    ctx.fillStyle = '#f4f1e8';
-    ctx.beginPath(); ctx.arc(3.8, -20, 2.2, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#2a1c22';
-    ctx.beginPath(); ctx.arc(2.9, -20.7, 0.6, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.arc(4.7, -20.7, 0.6, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#f4f1e8';
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.moveTo(1.7, -15.2); ctx.lineTo(3.8, -13.4);
-    ctx.moveTo(3.8, -15.2); ctx.lineTo(1.7, -13.4);
-    ctx.stroke();
-  }
+  /* 帆面细节 + 徽记（裁剪在帆内） */
+  ctx.save();
+  sailPath();
+  ctx.clip();
 
-  /* 船体 */
+  ctx.fillStyle = 'rgba(255,255,255,.16)';
+  ctx.beginPath();
+  ctx.moveTo(0.5, -26);
+  ctx.lineTo(1.8, -26);
+  ctx.lineTo(8, -10);
+  ctx.lineTo(6.7, -10);
+  ctx.closePath();
+  ctx.fill();
+
+  var emblem = sk.emblem || 'dot';
+  if (emblem === 'stripe'){
+    ctx.save();
+    ctx.globalAlpha *= 0.42;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-4, -22); ctx.lineTo(10, -8);
+    ctx.moveTo(2, -30); ctx.lineTo(18, -14);
+    ctx.stroke();
+    ctx.restore();
+  } else if (emblem === 'wave'){
+    ctx.save();
+    ctx.globalAlpha *= 0.85;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.15;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 5;
+    for (var wi=0; wi<2; wi++){
+      var wy = -19 + wi*5;
+      ctx.beginPath();
+      ctx.moveTo(-1, wy);
+      ctx.bezierCurveTo(2.5, wy-1.8, 4.2, wy+2.0, 6.6, wy-0.2);
+      ctx.bezierCurveTo(8.6, wy-1.8, 10.6, wy+1.4, 14, wy-0.4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (emblem === 'diamond'){
+    ctx.save();
+    ctx.fillStyle = accent;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.moveTo(5, -18.4); ctx.lineTo(8, -15.2);
+    ctx.lineTo(5, -12); ctx.lineTo(2, -15.2);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+    ctx.restore();
+  } else if (emblem === 'ring'){
+    ctx.save();
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(5, -15, 2.7, 0, TAU); ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(5, -15, 1.0, 0, TAU); ctx.fill();
+    ctx.restore();
+  } else if (emblem === 'skull'){
+    ctx.save();
+    ctx.strokeStyle = '#f4f1e8';
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    ctx.moveTo(2.3, -13.4); ctx.lineTo(7.3, -11.2);
+    ctx.moveTo(7.3, -13.4); ctx.lineTo(2.3, -11.2);
+    ctx.stroke();
+    ctx.fillStyle = '#f4f1e8';
+    ctx.beginPath(); ctx.arc(4.8, -16, 2.6, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#2a1c22';
+    ctx.beginPath(); ctx.arc(3.8, -16.7, 0.7, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(5.8, -16.7, 0.7, 0, TAU); ctx.fill();
+    ctx.restore();
+  } else if (emblem === 'star'){
+    ctx.save();
+    ctx.fillStyle = accent;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 7;
+    fourStar(5, -15.5, 3.6, 0.42);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = trim;
+    fourStar(5, -15.5, 1.4, 0.42);
+    ctx.fill();
+    ctx.restore();
+  } else if (emblem === 'sparkle'){
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    fourStar(5.2, -18.2, 2.6, 0.38); ctx.fill();
+    ctx.fillStyle = accent;
+    fourStar(7.6, -13.2, 1.6, 0.38); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    fourStar(2.8, -11.4, 1.4, 0.38); ctx.fill();
+    ctx.restore();
+  } else if (emblem === 'compass'){
+    ctx.save();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.arc(5, -15.2, 3.1, 0, TAU); ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 5;
+    fourStar(5, -15.2, 2.5, 0.28);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = trim;
+    ctx.beginPath(); ctx.arc(5, -15.2, 0.7, 0, TAU); ctx.fill();
+    ctx.restore();
+  } else {
+    /* 默认：小圆徽 */
+    ctx.save();
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(5, -15, 2.8, 0, TAU); ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(5, -15, 1.2, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  /* 帆的描边 */
+  ctx.save();
+  sailPath();
+  ctx.globalAlpha *= 0.55;
+  ctx.strokeStyle = trim;
+  ctx.lineWidth = 0.9;
+  ctx.stroke();
+  ctx.restore();
+
+  /* 船体：渐变 + 船舷 + 舷窗 */
+  var hg = ctx.createLinearGradient(0, -3, 0, 8);
+  hg.addColorStop(0, sk.hull);
+  hg.addColorStop(1, hull2);
   ctx.beginPath();
   ctx.moveTo(-17, -3);
   ctx.lineTo(17, -3);
   ctx.lineTo(9, 8);
   ctx.lineTo(-9, 8);
   ctx.closePath();
-  ctx.fillStyle = sk.hull;
+  ctx.fillStyle = hg;
   ctx.fill();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-17, -3);
+  ctx.lineTo(17, -3);
+  ctx.lineTo(9, 8);
+  ctx.lineTo(-9, 8);
+  ctx.closePath();
+  ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,.16)';
+  ctx.fillRect(-17, -3, 34, 2.1);
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.fillRect(-10, 5.2, 20, 3);
+  ctx.restore();
 
   ctx.beginPath();
   ctx.moveTo(-17, -3);
   ctx.lineTo(17, -3);
-  ctx.strokeStyle = 'rgba(255,255,255,.85)';
+  ctx.strokeStyle = trim;
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  /* 桅灯 */
-  var lg = ctx.createRadialGradient(0, -12, 0, 0, -12, 18);
-  lg.addColorStop(0, 'rgba(255,240,190,.95)');
-  lg.addColorStop(1, 'rgba(255,215,120,0)');
+  ctx.beginPath();
+  ctx.moveTo(-9, 8);
+  ctx.lineTo(9, 8);
+  ctx.strokeStyle = 'rgba(0,0,0,.25)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.save();
+  for (var pi=0; pi<3; pi++){
+    var px = -7 + pi*7;
+    ctx.beginPath();
+    ctx.arc(px, 2.4, 1.35, 0, TAU);
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.35)';
+    ctx.lineWidth = 0.55;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* 星尘 / 极光：船身周围的闪粒 */
+  if (sk.sparkle){
+    var pts = [[-5,-27],[12,-21],[9,-4],[-8,-13]];
+    for (var si=0; si<pts.length; si++){
+      var tw = 0.5 + 0.5*Math.sin(G.t*2.6 + si*1.9);
+      ctx.save();
+      ctx.globalAlpha *= 0.25 + 0.5*tw;
+      ctx.fillStyle = (si % 2) ? '#ffffff' : accent;
+      ctx.shadowColor = sk.glow;
+      ctx.shadowBlur = 8;
+      fourStar(pts[si][0], pts[si][1], 1.2 + tw*1.2, 0.36);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* 桅灯：挂在桅杆顶端，避免盖住帆面图案 */
+  var lg = ctx.createRadialGradient(0, -36.5, 0, 0, -36.5, 20);
+  lg.addColorStop(0, 'rgba(' + sk.halo + ',.95)');
+  lg.addColorStop(0.4, 'rgba(' + sk.halo + ',.28)');
+  lg.addColorStop(1, 'rgba(' + sk.halo + ',0)');
   ctx.fillStyle = lg;
-  ctx.beginPath(); ctx.arc(0, -12, 18, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -36.5, 20, 0, TAU); ctx.fill();
+  ctx.fillStyle = trim;
+  ctx.beginPath(); ctx.arc(0, -36.5, 1.25, 0, TAU); ctx.fill();
+
+  /* 四个模式彩蛋解锁的海灵船饰（永久，跟随所有皮肤） */
+  drawEggCharms();
 
   ctx.restore();
+}
+
+function drawEggCharms(){
+  if (!save.ach) return;
+
+  /* 月潮 · 月牙 */
+  if (save.ach.eggMoon){
+    ctx.save();
+    ctx.fillStyle = '#edfaff';
+    ctx.shadowColor = 'rgba(150,220,255,.95)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.arc(-10.5, -31.2, 3.2, 0, TAU);
+    ctx.arc(-9.0, -31.5, 2.85, 0, TAU);
+    ctx.fill('evenodd');
+    ctx.restore();
+  }
+
+  /* 破晓 · 晨日 */
+  if (save.ach.eggDaily){
+    ctx.save();
+    ctx.strokeStyle = '#ffe2a0';
+    ctx.fillStyle = '#ffd36e';
+    ctx.lineWidth = 0.75;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(255,205,120,.95)';
+    ctx.shadowBlur = 7;
+    ctx.beginPath();
+    ctx.arc(-12, -20.2, 2.3, 0, TAU);
+    ctx.fill();
+    for (var sr=0; sr<8; sr++){
+      var sa = sr*Math.PI/4 + 0.2;
+      ctx.beginPath();
+      ctx.moveTo(-12 + Math.cos(sa)*3.1, -20.2 + Math.sin(sa)*3.1);
+      ctx.lineTo(-12 + Math.cos(sa)*4.5, -20.2 + Math.sin(sa)*4.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* 逆流 · 金锚 */
+  if (save.ach.eggLevel){
+    ctx.save();
+    ctx.strokeStyle = '#ffd479';
+    ctx.lineWidth = 1.05;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(255,205,110,.95)';
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.arc(19.6, -5.2, 1.35, 0, TAU);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(19.6, -3.8);
+    ctx.lineTo(19.6, 5.0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(16.1, 2.2);
+    ctx.quadraticCurveTo(19.6, 7.6, 23.1, 2.2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(16.1, 2.2);
+    ctx.lineTo(15.2, 0.5);
+    ctx.moveTo(23.1, 2.2);
+    ctx.lineTo(24.0, 0.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 深潮 · 鲸尾 */
+  if (save.ach.eggEndless){
+    ctx.save();
+    ctx.fillStyle = 'rgba(155,241,255,.95)';
+    ctx.shadowColor = 'rgba(110,220,255,.95)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(-19.2, 4.0);
+    ctx.bezierCurveTo(-19.8, -0.4, -22.6, -3.4, -25.2, -5.2);
+    ctx.bezierCurveTo(-22.0, -4.3, -20.0, -2.4, -18.8, -0.6);
+    ctx.bezierCurveTo(-18.0, -2.8, -16.4, -4.5, -13.8, -5.4);
+    ctx.bezierCurveTo(-15.0, -2.2, -17.0, 0.8, -19.2, 4.0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 function drawParticles(){
@@ -2861,7 +3615,7 @@ function drawCombo(){
   ctx.shadowColor = 'rgba(120,225,255,.9)';
   ctx.shadowBlur = 16;
   ctx.font = '600 17px system-ui,-apple-system,sans-serif';
-  ctx.fillText('×' + G.combo, boatX(), boatY() - 52);
+  ctx.fillText('×' + G.combo, boatX(), boatY() - 30*BOAT_SCALE - 22);
   ctx.restore();
 }
 
@@ -3114,10 +3868,43 @@ function press(e){
   if (G.state !== 'play' || G.paused) return;
   if (e && e.cancelable) e.preventDefault();
   G.hold = true;
+  if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
+    G.tap = { x:e.clientX, y:e.clientY, t:performance.now(), id:e.pointerId };
+  } else {
+    G.tap = null;
+  }
   audio();
 }
-function release(){
+function release(e){
   G.hold = false;
+  if (!e || e.type !== 'pointerup'){ G.tap = null; return; }
+  if (G.state !== 'play' || G.paused){ G.tap = null; return; }
+  if (!G.tap) return;
+  var t = G.tap;
+  G.tap = null;
+  if (t.id !== undefined && e.pointerId !== undefined && t.id !== e.pointerId) return;
+  if (typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
+  var now = performance.now();
+  if (now - t.t > 300) return;
+  var dx = e.clientX - t.x, dy = e.clientY - t.y;
+  if (dx*dx + dy*dy > 16*16) return;
+
+  /* 月潮彩蛋：普通模式的夜里，轻点月亮 3 次 */
+  if (G.mode === 'normal' && !save.ach.eggMoon && (SLOTS[SLOT] || SLOTS.night).moon > 0.01){
+    var m = G.moon;
+    var rr = Math.max(34, m.r * 1.8);
+    var mx = e.clientX - m.x, my = e.clientY - m.y;
+    if (mx*mx + my*my <= rr*rr){
+      if (now - G.moonTapAt > 2400) G.moonTaps = 0;
+      G.moonTaps++;
+      G.moonTapAt = now;
+      tone(780 + G.moonTaps*90, 1040 + G.moonTaps*90, 0.08, 'sine', 0.028);
+      if (G.moonTaps >= 3){
+        G.moonTaps = 0;
+        findEgg('eggMoon');
+      }
+    }
+  }
 }
 
 window.addEventListener('pointerdown', press, { passive:false });
@@ -3127,7 +3914,7 @@ window.addEventListener('blur', release);
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 document.addEventListener('touchmove', function(e){
   var t = e.target;
-  if (t && t.closest && t.closest('.nlist, .lvwrap')) return; /* 公告 / 关卡列表可滚动 */
+  if (t && t.closest && t.closest('.nlist, .lvwrap, .lettergrid')) return; /* 公告 / 关卡 / 瓶中信列表可滚动 */
   if (e.cancelable) e.preventDefault();
 }, { passive:false });
 
@@ -3143,13 +3930,14 @@ window.addEventListener('keydown', function(e){
     if (e.code === 'Escape'){ e.preventDefault(); pauseClose(); }
     return;
   }
+  if (e.code === 'Escape' && !el('letterModal').classList.contains('hide')){ e.preventDefault(); closeLetter(); return; }
   if (e.code === 'Escape' && G.state === 'play'){ e.preventDefault(); pauseOpen(); return; }
   if (e.code === 'Escape' && INTRO.open){ e.preventDefault(); introClose(); return; }
   if (e.code === 'Space' || e.code === ' '){
     e.preventDefault();
     if (INTRO.open){ introClose(); return; }
     if (G.state === 'play'){ press(); }
-    else if (G.state === 'menu' && el('levels').classList.contains('hide')){ startGame(); }
+    else if (G.state === 'menu' && !el('menu').classList.contains('hide')){ startGame(); }
   }
 });
 window.addEventListener('keyup', function(e){
@@ -3183,9 +3971,10 @@ function pauseOpen(){
   G.paused = true;
   var sub = el('quitSub');
   if (sub){
-    sub.textContent = G.levelId
-      ? '退出后本次挑战不保留，也不会获得奖励。'
-      : '退出后本局不结算金币，也不会登上排行榜。';
+    if (G.mode === 'daily') sub.textContent = '退出后本次每日挑战不保留，也不会记入今日最佳。';
+    else if (G.mode === 'endless') sub.textContent = '退出后本次无尽挑战不保留，也不会记录成绩。';
+    else if (G.levelId) sub.textContent = '退出后本次挑战不保留，也不会获得奖励。';
+    else sub.textContent = '退出后本局不结算金币，也不会登上排行榜。';
   }
   el('quitModal').classList.remove('hide');
 }
@@ -3195,7 +3984,9 @@ function pauseClose(){
 }
 function quitLeave(){
   pauseClose();
-  if (G.levelId) openLevels();
+  if (G.mode === 'daily') openDaily();
+  else if (G.mode === 'endless') openEndless();
+  else if (G.levelId) openLevels();
   else showMenu();
 }
 el('btnQuit').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
@@ -3210,12 +4001,48 @@ el('quitYes').addEventListener('click', quitLeave);
 el('btnStart').addEventListener('click', function(){
   if (G.state === 'menu') startGame();   /* 长按已经触发时，忽略松手后的 click */
 });
-el('btnAgain').addEventListener('click', function(){ startGame(); });
+el('btnAgain').addEventListener('click', function(){
+  if (G.mode === 'daily') startDaily();
+  else if (G.mode === 'endless') startEndless();
+  else startGame();
+});
 
-/* 模式切换 / 关卡选择 */
-el('menuModeLevel').addEventListener('click', openLevels);
-el('lvModeNormal').addEventListener('click', showMenu);
+/* 模式切换（普通 / 关卡 / 每日挑战 / 无尽潮汐） */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.modebar [data-mode]') : null;
+  if (!b) return;
+  var mode = b.getAttribute('data-mode');
+  if (mode === 'normal') showMenu();
+  else if (mode === 'levels') openLevels();
+  else if (mode === 'daily') openDaily();
+  else if (mode === 'endless') openEndless();
+});
 el('btnLevelClose').addEventListener('click', showMenu);
+el('btnDailyStart').addEventListener('click', startDaily);
+el('btnDailyBoard').addEventListener('click', function(){ openDailyBoard(); });
+el('btnDailyClose').addEventListener('click', showMenu);
+el('btnEndlessStart').addEventListener('click', startEndless);
+el('btnEndlessClose').addEventListener('click', showMenu);
+
+/* 每日彩蛋：在每日挑战入口，连点今日日期三下 */
+(function(){
+  var dateEl = el('dailyDate');
+  if (!dateEl) return;
+  var taps = 0, last = 0;
+  dateEl.addEventListener('pointerdown', function(e){
+    if (e && e.cancelable) e.preventDefault();
+    if (save.ach.eggDaily) return;
+    var now = performance.now();
+    if (now - last > 2600) taps = 0;
+    last = now;
+    taps++;
+    tone(900, 1200, 0.06, 'sine', 0.025);
+    if (taps >= 3){
+      taps = 0;
+      findEgg('eggDaily');
+    }
+  });
+})();
 el('lvList').addEventListener('click', function(e){
   var c = e.target && e.target.closest ? e.target.closest('[data-lv]') : null;
   if (!c || c.disabled) return;
@@ -3250,7 +4077,11 @@ el('loNext').addEventListener('click', function(){
   window.addEventListener('pointercancel', cancelCharge);
   window.addEventListener('blur', cancelCharge);
 })();
-el('btnHome').addEventListener('click', function(){ showMenu(); });
+el('btnHome').addEventListener('click', function(){
+  if (G.mode === 'daily') openDaily();
+  else if (G.mode === 'endless') openEndless();
+  else showMenu();
+});
 el('btnShare').addEventListener('click', showCard);
 el('cardClose').addEventListener('click', function(){
   el('cardModal').classList.add('hide');
@@ -3282,11 +4113,13 @@ var NET = {
   range: 'all',
   board: [],
   today: [],
+  daily: [],
   myName: '',
   submitted: false,
   es: null
 };
 try { NET.myName = localStorage.getItem('tide.name') || ''; } catch(e){}
+var BOARD_BACK = 'menu';
 
 function syncOnlineUI(){
   var b = el('btnBoard');
@@ -3298,8 +4131,13 @@ function syncOnlineUI(){
       b.classList.add('hidden');
     }
   }
+  var db = el('btnDailyBoard');
+  if (db) db.classList.toggle('hidden', !NET.on);
   var box = el('submitBox');
-  if (box) box.classList.toggle('hide', !NET.on || NET.submitted || CFG.cheat);
+  if (box){
+    var noSubmit = (G.mode === 'endless' || G.mode === 'level');
+    box.classList.toggle('hide', !NET.on || NET.submitted || CFG.cheat || noSubmit);
+  }
 }
 
 async function netInit(){
@@ -3330,6 +4168,7 @@ function netConnect(){
       if (typeof d.total === 'number') NET.total = d.total;
       if (d.board) NET.board = d.board;
       if (d.today) NET.today = d.today;
+      if (d.daily) NET.daily = d.daily;
       syncOnlineUI();
       var scr = el('board');
       if (scr && !scr.classList.contains('hide')) renderBoard();
@@ -3340,7 +4179,8 @@ function netConnect(){
 function renderBoard(){
   var list = el('boardList');
   if (!list) return;
-  var data = NET.range === 'today' ? NET.today : NET.board;
+  var data = NET.range === 'today' ? NET.today :
+             (NET.range === 'daily' ? NET.daily : NET.board);
   list.innerHTML = '';
 
   if (!data || !data.length){
@@ -3377,7 +4217,9 @@ async function fetchBoard(){
     var r = await fetch('/api/board?range=' + NET.range, { cache: 'no-store' });
     var j = await r.json();
     if (j && j.ok){
-      if (NET.range === 'today') NET.today = j.board; else NET.board = j.board;
+      if (NET.range === 'today') NET.today = j.board;
+      else if (NET.range === 'daily') NET.daily = j.board;
+      else NET.board = j.board;
       if (typeof j.total === 'number') NET.total = j.total;
       if (typeof j.online === 'number') NET.online = j.online;
     }
@@ -3386,12 +4228,19 @@ async function fetchBoard(){
 }
 
 function openBoard(range){
-  NET.range = range || 'all';
+  if (range !== 'today' && range !== 'daily') range = 'all';
+  NET.range = range;
   el('tabAll').classList.toggle('on', NET.range === 'all');
   el('tabToday').classList.toggle('on', NET.range === 'today');
+  el('tabDaily').classList.toggle('on', NET.range === 'daily');
   renderBoard();
   showScreen(el('board'));
   fetchBoard();
+}
+function openDailyBoard(){
+  if (!NET.on){ toast('需要联机排行榜服务'); return; }
+  BOARD_BACK = 'daily';
+  openBoard('daily');
 }
 
 async function netSubmit(){
@@ -3419,14 +4268,17 @@ async function netSubmit(){
         peace: last.peace || 0,
         title: last.rank || '',
         combo: last.combo || 0,
-        golden: G.golden || 0
+        golden: G.golden || 0,
+        mode: G.mode === 'daily' ? 'daily' : 'normal'
       })
     });
     var j = await r.json();
     if (j && j.ok){
       NET.submitted = true;
       if (btn){ btn.textContent = '第 ' + j.rank + ' 名'; btn.disabled = true; }
-      if (j.board) NET.board = j.board;
+      if (j.board){
+        if (j.mode === 'daily') NET.daily = j.board; else NET.board = j.board;
+      }
       toast('已上榜 · 第 ' + j.rank + ' 名');
       renderBoard();
       syncOnlineUI();
@@ -3440,13 +4292,18 @@ async function netSubmit(){
   }
 }
 
-el('btnBoard').addEventListener('click', function(){ openBoard('all'); });
+el('btnBoard').addEventListener('click', function(){
+  BOARD_BACK = 'menu';
+  openBoard('all');
+});
 el('btnBoardClose').addEventListener('click', function(){
   if (G.state === 'over') showScreen(el('over'));
+  else if (BOARD_BACK === 'daily') openDaily();
   else showScreen(el('menu'));
 });
 el('tabAll').addEventListener('click', function(){ openBoard('all'); });
 el('tabToday').addEventListener('click', function(){ openBoard('today'); });
+el('tabDaily').addEventListener('click', function(){ openBoard('daily'); });
 el('btnSubmit').addEventListener('click', netSubmit);
 el('nameInput').addEventListener('keydown', function(e){
   if (e.key === 'Enter'){ e.preventDefault(); netSubmit(); }
@@ -3457,12 +4314,17 @@ el('nameInput').addEventListener('keydown', function(e){
 ============================================================ */
 var SETTINGS_FROM = 'menu';
 function openSettings(){
-  SETTINGS_FROM = (!el('levels').classList.contains('hide')) ? 'levels' : 'menu';
+  if (!el('levels').classList.contains('hide')) SETTINGS_FROM = 'levels';
+  else if (!el('daily').classList.contains('hide')) SETTINGS_FROM = 'daily';
+  else if (!el('endless').classList.contains('hide')) SETTINGS_FROM = 'endless';
+  else SETTINGS_FROM = 'menu';
   syncSettings();
   showScreen(el('settings'));
 }
 function closeSettings(){
   if (SETTINGS_FROM === 'levels') openLevels();
+  else if (SETTINGS_FROM === 'daily') openDaily();
+  else if (SETTINGS_FROM === 'endless') openEndless();
   else showMenu();
   syncSettings();
 }
@@ -3507,7 +4369,24 @@ el('btnSkinsClose').addEventListener('click', function(){ showMenu(); });
 
 el('btnAch').addEventListener('click', openAch);
 el('btnAchClose').addEventListener('click', function(){ showMenu(); });
-el('achRow').addEventListener('click', function(){ openAch(); });
+el('achRow').addEventListener('click', function(e){
+  var t = e.target;
+  var pill = t && t.closest ? t.closest('.achbtn') : null;
+  if (pill && pill.id === 'letterPill') openLetters();
+  else openAch();
+});
+el('btnLettersClose').addEventListener('click', function(){ showMenu(); });
+el('letterList').addEventListener('click', function(e){
+  var c = e.target && e.target.closest ? e.target.closest('[data-letter]') : null;
+  if (!c) return;
+  var id = parseInt(c.getAttribute('data-letter'), 10);
+  if (id) openLetter(id);
+});
+el('letterModalX').addEventListener('click', closeLetter);
+el('letterModalClose').addEventListener('click', closeLetter);
+el('letterModal').addEventListener('click', function(e){
+  if (e.target === el('letterModal')) closeLetter();
+});
 /* 在成就展厅按顺序点亮徽章 → 解锁隐藏皮肤 */
 el('achGrid').addEventListener('click', function(e){
   var c = e.target && e.target.closest ? e.target.closest('[data-ach]') : null;
@@ -3523,6 +4402,7 @@ el('skinList').addEventListener('click', function(e){
 
   if (!ownSkin(id)){
     if (s.boss){ toast('通关魔王关后解锁'); return; }
+    if (s.letter){ toast('集齐 12 封瓶中信后解锁'); return; }
     /* 彩蛋皮肤不出现在商店里，这里只是兜底 */
     if (s.price < 0){ toast('这款只能靠运气解锁'); return; }
     if ((save.coins || 0) < s.price){
@@ -3628,14 +4508,34 @@ if (String(location.search).indexOf('demo') >= 0){
   document.head.appendChild(ds);
 
   /* ?lv=N 调试用：直接开始第 N 关（跳过解锁） */
+  var modeM = String(location.search).match(/[?&]mode=(daily|endless)/);
   var lvm = String(location.search).match(/[?&]lv=(\d+)/);
-  if (lvm) startLevel(parseInt(lvm[1], 10), true);
+  if (modeM && modeM[1] === 'daily') startDaily();
+  else if (modeM && modeM[1] === 'endless') startEndless();
+  else if (lvm) startLevel(parseInt(lvm[1], 10), true);
   else startGame();
 
   /* ?cheat=1 调试用：本局直接开启潮汐之心 */
   if (/[?&]cheat=1/.test(location.search)){
     CFG.cheat = true;
     el('hud').classList.add('cheat');
+  }
+
+  /* ?letters=N 调试用：直接读 N 封瓶中信 */
+  var ltm = String(location.search).match(/[?&]letters=(\d+)/);
+  if (ltm){
+    var ltn = Math.min(LETTERS.length, parseInt(ltm[1], 10));
+    for (var lti=0; lti<ltn; lti++) collectBottleLetter();
+  }
+
+  /* ?egg=moon|level|daily|endless / ?eggs=all 调试用：直接解锁彩蛋与海灵饰 */
+  if (/[?&]eggs=all/.test(location.search)){
+    ['eggMoon','eggLevel','eggDaily','eggEndless'].forEach(function(eid){ findEgg(eid); });
+  }
+  var eggm = String(location.search).match(/[?&]egg=(moon|level|daily|endless)/);
+  if (eggm){
+    var eggMap = { moon:'eggMoon', level:'eggLevel', daily:'eggDaily', endless:'eggEndless' };
+    findEgg(eggMap[eggm[1]]);
   }
 
   /* ?coins=N 调试用：直接给定金币，方便测试商店 */
