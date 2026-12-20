@@ -252,6 +252,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .lvchaphead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .lvchaphead b{font-size:12px;font-weight:400;letter-spacing:.16em;color:#cdefff}
 .lvchaphead span{font-size:10px;letter-spacing:.1em;color:#5f8496}
+.lvchaptip{width:100%;font-size:10px;line-height:1.7;letter-spacing:.02em;color:#5f8496;
+  margin:-2px 0 8px;padding:0 2px;text-align:left}
 .lvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lvcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
   padding:11px 4px 9px;border-radius:13px;border:1px solid rgba(255,255,255,.10);
@@ -502,7 +504,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
         <button data-v="120">120 秒</button>
       </div>
     </div>
-    <div class="desc">难度与时长只在普通模式生效。关卡模式普通关 60 秒、魔王关 85 秒，命数按关卡结算；每日挑战固定 60 秒 / 3 命；无尽潮汐不限时、越久越难。</div>
+    <div class="desc">难度与时长只在普通模式生效。关卡模式普通关 60 秒，魔王关 85 / 90 / 100 秒，命数按关卡结算；每日挑战固定 60 秒 / 3 命；无尽潮汐不限时、越久越难。</div>
 
     <div class="setrow">
       <label>省电模式</label>
@@ -549,9 +551,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
     <button data-mode="daily">每日挑战</button>
     <button data-mode="endless">无尽潮汐</button>
   </div>
-  <div class="meta"><span id="lvCoins" style="color:#ffd98a">✦ 0</span><span id="lvProgress">已通关 0 / 10</span></div>
+  <div class="meta"><span id="lvCoins" style="color:#ffd98a">✦ 0</span><span id="lvProgress">已通关 0 / 30</span></div>
   <div class="lvwrap" id="lvList"></div>
-  <div class="desc" style="text-align:center;max-width:330px">命数由关卡决定 · 不计入排行榜 · 奖励仅首通一次<br>普通关 60 秒 · 魔王关 85 秒 · 不结算星屑金币</div>
+  <div class="desc" style="text-align:center;max-width:330px">命数由关卡决定 · 不计入排行榜 · 奖励仅首通一次<br>普通关 60 秒 · 魔王关 85/90/100 秒 · 不结算星屑金币</div>
   <button class="btn ghost" id="btnLevelClose">返 回</button>
 </div>
 
@@ -668,7 +670,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
       </div>
       <div class="nitem">
         <i class="nicon gold">⚑</i>
-        <div><b>关卡模式</b><span>菜单里可切换到关卡模式：三大关各 3 小关，按命数与星屑目标通关领金币；全部通关后解锁魔王关，首通可得限定海盗船。</span></div>
+        <div><b>关卡模式</b><span>每三个大关后是一个魔王关，共九大关、三个魔王关；首通三个魔王关解锁海盗船、深海巨妖、风暴主宰三款主题船帆。</span></div>
       </div>
       <div class="nitem">
         <i class="nicon gold">∞</i>
@@ -774,7 +776,7 @@ var ACHS = [
   { id:'star',    icon:'✹', name:'星尘',     tip:'解锁隐藏皮肤',       color:'#cbb8ff' },
   { id:'bottle',  icon:'✉', name:'拾瓶人',   tip:'拾到一个漂流瓶',     color:'#ffe6a8' },
   { id:'eggMoon',    icon:'☽', name:'月潮', tip:'夜里的月亮，会记住轻点',   color:'#cfe7ff' },
-  { id:'eggLevel',   icon:'♆', name:'逆流', tip:'魔王关的第三只瓶子，也接住它', color:'#ffd98a' },
+  { id:'eggLevel',   icon:'♆', name:'逆流', tip:'第一魔王关的第三只瓶子，也接住它', color:'#ffd98a' },
   { id:'eggDaily',   icon:'✺', name:'破晓', tip:'日期不会说话，但会回三声',   color:'#ffcf8a' },
   { id:'eggEndless', icon:'◉', name:'深潮', tip:'八十八秒之后，海会回答',     color:'#9fe8ff' }
 ];
@@ -911,10 +913,18 @@ var SKINS = {
              sail:'#c2f5e6', sail2:'#4f9f8c', hull:'#79c9b4', hull2:'#3f7f6f',
              trim:'#e6fff8', accent:'#7fffd8', emblem:'ring',
              glow:'rgba(120,220,190,.92)', halo:'120,220,190' },
-  pirate:  { name:'海盗船', price:-1, boss:true, pirate:true,
+  pirate:  { name:'海盗船', price:-1, boss:true, bossNo:1, pirate:true,
              sail:'#4a2230', sail2:'#22131b', hull:'#b07a45', hull2:'#6e4426',
              trim:'#e8c47a', accent:'#ff9d8a', emblem:'skull',
              glow:'rgba(255,120,90,.95)', halo:'255,130,95' },
+  kraken:  { name:'深海巨妖', price:-1, boss:true, bossNo:2,
+             sail:'#8bffe4', sail2:'#211743', hull:'#3d4b7a', hull2:'#1b2140',
+             trim:'#e8fff8', accent:'#ff8bd9', emblem:'tentacle', sparkle:true,
+             glow:'rgba(135,255,235,.92)', halo:'135,255,235' },
+  storm:   { name:'风暴主宰', price:-1, boss:true, bossNo:3,
+             sail:'#e4ecff', sail2:'#27314e', hull:'#5d6680', hull2:'#28303f',
+             trim:'#fff0c2', accent:'#ffd35e', emblem:'bolt', sparkle:true,
+             glow:'rgba(255,215,120,.95)', halo:'255,215,120' },
   chart:   { name:'海图', price:-1, letter:true,
              sail:'#f3e6c4', sail2:'#cdae7c', hull:'#9b6a3c', hull2:'#5e3e22',
              trim:'#f0e0b8', accent:'#2f7fa3', emblem:'compass',
@@ -1046,7 +1056,7 @@ function renderSkins(){
       b.appendChild(p);
     } else if (s.boss){
       var lim = document.createElement('em');
-      lim.textContent = owned ? '限定' : '魔王关';
+      lim.textContent = owned ? '限定' : (s.bossNo ? ('魔王' + s.bossNo) : '魔王关');
       if (!owned) lim.style.color = '#ff9d8a';
       b.appendChild(lim);
     } else if (s.letter){
@@ -1067,8 +1077,23 @@ function openSkins(){
 }
 
 /* ============================================================
-   关卡模式：三大关 + 魔王关
+   关卡模式：九大关 + 三个魔王关
+   每三个大关后是一个魔王关；魔王关首通后才解锁下一组大关。
 ============================================================ */
+/* 每章主题：reef / gull 是基础暗礁、海鸥的“间隔倍率”（越大越少）；
+   新障碍由新增的 hazards 控制 */
+var THEMES = {
+  base:   { name:'',        reef:1,   gull:1 },
+  tunnel: { name:'海底隧道', reef:2.2, gull:1.8, tunnel:true, tunnelGap:190, tunnelWidth:205 },
+  wreck:  { name:'沉船墓地', reef:1.8, gull:2.0, shot:true },
+  jelly:  { name:'水母灯海', reef:2.2, gull:2.2, jelly:true },
+  ice:    { name:'冰封海峡', reef:2.0, gull:2.0, icicle:true, damp:1.9 },
+  vortex: { name:'漩涡海域', reef:1.8, gull:1.8, vortex:true },
+  storm:  { name:'雷暴之眼', reef:2.0, gull:2.0, strike:true },
+  boss2:  { name:'深海巨妖', reef:2.2, gull:2.2, tunnel:true, shot:true, tunnelGap:175, tunnelWidth:220 },
+  boss3:  { name:'风暴主宰', reef:2.4, gull:2.4, icicle:true, vortex:true, strike:true, damp:2.3 }
+};
+
 var LEVELS = [
   { id:1,  ch:1, short:'1-1',    hearts:3, stars:0,    bottles:0, coins:10  },
   { id:2,  ch:1, short:'1-2',    hearts:3, stars:100,  bottles:0, coins:20  },
@@ -1079,15 +1104,69 @@ var LEVELS = [
   { id:7,  ch:3, short:'3-1',    hearts:1, stars:700,  bottles:0, coins:70  },
   { id:8,  ch:3, short:'3-2',    hearts:1, stars:800,  bottles:0, coins:80  },
   { id:9,  ch:3, short:'3-3',    hearts:1, stars:900,  bottles:0, coins:90  },
-  { id:10, ch:4, short:'魔王关', boss:true, hearts:1, stars:1500, bottles:2, coins:100, time:85,
-    skin:'pirate', bottlePlan:[8, 24, 40] }
+  { id:10, ch:4, short:'魔王关', boss:true, bossName:'海盗船', hearts:1, stars:1500, bottles:2, coins:100, time:85,
+    skin:'pirate', bottlePlan:[8, 24, 40] },
+
+  /* 新增：第四～六关（第四关 3 命、第五关 2 命、第六关 1 命；星数要求比初版 -500） */
+  { id:11, ch:5, short:'4-1', hearts:3, stars:500, bottles:0, coins:100 },
+  { id:12, ch:5, short:'4-2', hearts:3, stars:600, bottles:0, coins:110 },
+  { id:13, ch:5, short:'4-3', hearts:3, stars:700, bottles:0, coins:120 },
+  { id:14, ch:6, short:'5-1', hearts:2, stars:600, bottles:0, coins:110 },
+  { id:15, ch:6, short:'5-2', hearts:2, stars:700, bottles:0, coins:120 },
+  { id:16, ch:6, short:'5-3', hearts:2, stars:800, bottles:0, coins:130 },
+  { id:17, ch:7, short:'6-1', hearts:1, stars:700, bottles:0, coins:120 },
+  { id:18, ch:7, short:'6-2', hearts:1, stars:800, bottles:0, coins:130 },
+  { id:19, ch:7, short:'6-3', hearts:1, stars:900, bottles:0, coins:140 },
+  { id:20, ch:8, short:'魔王关', boss:true, bossName:'深海巨妖', hearts:1, stars:1300, bottles:2, coins:200, time:90,
+    skin:'kraken', bottlePlan:[10, 38, 66] },
+
+  /* 新增：第七～九关（第七关 3 命、第八关 2 命、第九关 1 命；星数要求比初版 -500） */
+  { id:21, ch:9,  short:'7-1', hearts:3, stars:900, bottles:0, coins:140 },
+  { id:22, ch:9,  short:'7-2', hearts:3, stars:1000, bottles:0, coins:150 },
+  { id:23, ch:9,  short:'7-3', hearts:3, stars:1100, bottles:0, coins:160 },
+  { id:24, ch:10, short:'8-1', hearts:2, stars:1100, bottles:0, coins:160 },
+  { id:25, ch:10, short:'8-2', hearts:2, stars:1200, bottles:0, coins:170 },
+  { id:26, ch:10, short:'8-3', hearts:2, stars:1300, bottles:0, coins:180 },
+  { id:27, ch:11, short:'9-1', hearts:1, stars:1300, bottles:0, coins:180 },
+  { id:28, ch:11, short:'9-2', hearts:1, stars:1400, bottles:0, coins:190 },
+  { id:29, ch:11, short:'9-3', hearts:1, stars:1500, bottles:0, coins:200 },
+  { id:30, ch:12, short:'魔王关', boss:true, bossName:'风暴主宰', hearts:1, stars:2000, bottles:3, coins:300, time:100,
+    skin:'storm', bottlePlan:[8, 30, 52, 74] }
 ];
+
 var CHAPTERS = [
-  { id:1, name:'第一关', levels:[1,2,3] },
-  { id:2, name:'第二关', levels:[4,5,6] },
-  { id:3, name:'第三关', levels:[7,8,9] },
-  { id:4, name:'魔王关',  levels:[10] }
+  { id:1,  name:'第一关',              theme:'base',   levels:[1,2,3],
+    hint:'基础航线：暗礁、浮冰与海鸥。' },
+  { id:2,  name:'第二关',              theme:'base',   levels:[4,5,6],
+    hint:'暗礁与海鸥更密，留意船的高度。' },
+  { id:3,  name:'第三关',              theme:'base',   levels:[7,8,9],
+    hint:'一命航行，礁石、浮冰和海鸥都更凶。' },
+  { id:4,  name:'魔王关 · 海盗船',     theme:'base',   levels:[10],
+    hint:'三只漂流瓶接住两只，85 秒内拿下 1500 星。' },
+  { id:5,  name:'第四关 · 海底隧道',   theme:'tunnel', levels:[11,12,13],
+    hint:'海底隧道：上下岩壁留出通道，把船停在起伏的缝隙里。' },
+  { id:6,  name:'第五关 · 沉船墓地',   theme:'wreck',  levels:[14,15,16],
+    hint:'沉船墓地：沉船炮火会飞向你的高度，及时升降躲开。' },
+  { id:7,  name:'第六关 · 水母灯海',   theme:'jelly',  levels:[17,18,19],
+    hint:'水母灯海：水母随浪漂移、上下起伏，别碰伞盖和触须。' },
+  { id:8,  name:'魔王关 · 深海巨妖',   theme:'boss2',  levels:[20],
+    hint:'深海巨妖：海底隧道 + 沉船炮火；接住两只漂流瓶。' },
+  { id:9,  name:'第七关 · 冰封海峡',   theme:'ice',    levels:[21,22,23],
+    hint:'冰封海峡：潮水更滑；冰圈亮起后立刻离开原位。' },
+  { id:10, name:'第八关 · 漩涡海域',   theme:'vortex', levels:[24,25,26],
+    hint:'漩涡海域：外圈会拉扯潮水，中心会撞伤小船。' },
+  { id:11, name:'第九关 · 雷暴之眼',   theme:'storm',  levels:[27,28,29],
+    hint:'雷暴之眼：雷圈亮起后立刻离开原来的高度。' },
+  { id:12, name:'魔王关 · 风暴主宰',   theme:'boss3',  levels:[30],
+    hint:'风暴主宰：冰锥、漩涡与雷电一起袭来；接住三只漂流瓶。' }
 ];
+/* 兼容旧存档：已经通关某个魔王关的玩家，直接补发对应主题船帆 */
+for (var _mb=0; _mb<LEVELS.length; _mb++){
+  var _mlv = LEVELS[_mb];
+  if (_mlv.boss && _mlv.skin && save.levels && save.levels[_mlv.id] && !ownSkin(_mlv.skin)){
+    unlockSkinId(_mlv.skin);
+  }
+}
 function levelById(id){
   for (var i=0;i<LEVELS.length;i++) if (LEVELS[i].id === id) return LEVELS[i];
   return null;
@@ -1114,7 +1193,8 @@ function levelCondition(lv){
   return s;
 }
 function levelReward(lv){
-  return '+' + lv.coins + ' ✦' + (lv.skin ? ' + 海盗船' : '');
+  var skin = (lv.skin && SKINS[lv.skin]) ? SKINS[lv.skin].name : '';
+  return '+' + lv.coins + ' ✦' + (skin ? ' + ' + skin : '');
 }
 function levelTime(lv){
   return (lv && lv.time) ? lv.time : 60;
@@ -1405,6 +1485,12 @@ function renderLevels(){
     ct.textContent = done + ' / ' + ch.levels.length;
     head.appendChild(nm); head.appendChild(ct);
     sec.appendChild(head);
+    if (ch.hint){
+      var hintEl = document.createElement('div');
+      hintEl.className = 'lvchaptip';
+      hintEl.textContent = ch.hint;
+      sec.appendChild(hintEl);
+    }
 
     var grid = document.createElement('div');
     grid.className = 'lvgrid';
@@ -1450,6 +1536,20 @@ function enterHome(){
   G.levelRes = null;
   G.paused = false;
   G.mode = 'normal';
+  G.theme = 'base';
+  G.themeCfg = THEMES.base;
+  /* 回到岸边时清掉上一局残留的障碍，避免菜单背景里还挂着隧道墙或炮弹 */
+  G.orbs = [];
+  G.reefs = [];
+  G.gulls = [];
+  G.tunnels = [];
+  G.shots = [];
+  G.jellies = [];
+  G.icicles = [];
+  G.vortexes = [];
+  G.strikes = [];
+  G.parts = [];
+  G.texts = [];
   el('quitModal').classList.add('hide');
   el('btnQuit').classList.add('hidden');
   cancelCharge();
@@ -1616,7 +1716,16 @@ var G = {
   dcfg: null,
   levelRes: null,
   bottlePlan: null,
-  bottleIdx: 0
+  bottleIdx: 0,
+  theme: 'base',
+  themeCfg: null,
+  tunnels: [],
+  shots: [],
+  jellies: [],
+  icicles: [],
+  vortexes: [],
+  strikes: [],
+  hazT: { tunnel:0, shot:0, jelly:0, icicle:0, vortex:0, strike:0 }
 };
 
 /* ============================================================
@@ -1819,6 +1928,251 @@ function spawnBottle(){
 }
 
 /* ============================================================
+   新大关主题障碍：海底隧道 / 沉船炮火 / 水母 / 冰锥 / 漩涡 / 雷电
+============================================================ */
+function spawnTunnel(){
+  var T = G.themeCfg || THEMES.base;
+  if (!T.tunnel || G.tunnels.length >= 2) return;
+  var gapH = T.tunnelGap || 190;
+  var minC = surfaceY(1) + gapH/2 + 8;
+  var maxC = baseY() - gapH/2 - 8;
+  if (maxC < minC) maxC = minC;
+  G.tunnels.push({
+    x: W + 24,
+    w: (T.tunnelWidth || 205) * rand(0.90, 1.12),
+    gapBase: rand(minC, maxC),
+    gapAmp: rand(14, 32),
+    gapH: gapH,
+    spd: W * rand(0.105, 0.135),
+    ph: rand(0, TAU),
+    seed: Math.random() * 1000,
+    hit: false
+  });
+  tone(92, 58, 0.22, 'sine', 0.035);
+}
+function tunnelGapCenter(t){
+  var minC = surfaceY(1) + t.gapH/2 + 8;
+  var maxC = baseY() - t.gapH/2 - 8;
+  var c = t.gapBase + Math.sin(G.t * 0.78 + t.ph) * t.gapAmp;
+  return clamp(c, minC, Math.max(minC, maxC));
+}
+function spawnShot(){
+  if (G.shots.length >= 12) return;
+  var top = surfaceY(1) + 50;
+  var bot = baseY() - 26;
+  var sy = clamp(boatY() + rand(-92, 92), top, bot);
+  G.shots.push({
+    x: W + 28,
+    y: sy,
+    spd: W * rand(0.45, 0.62),
+    r: rand(8, 10),
+    ph: rand(0, TAU)
+  });
+  for (var i=0; i<5; i++){
+    G.parts.push({
+      x: W + 16 + rand(-4, 4),
+      y: sy + rand(-7, 7),
+      vx: rand(-40, -10),
+      vy: rand(-16, 16),
+      r: rand(1.4, 3.2),
+      life: rand(0.3, 0.6),
+      max: 1,
+      color: '255,190,120'
+    });
+  }
+  tone(145, 55, 0.22, 'sawtooth', 0.045);
+}
+function spawnJelly(){
+  if (G.jellies.length >= 4) return;
+  var top = surfaceY(1) + 45;
+  var bot = baseY() - 28;
+  G.jellies.push({
+    x: W + 56,
+    y: rand(top, bot),
+    ph: rand(0, TAU),
+    amp: rand(12, 30),
+    spd: W * rand(0.095, 0.145),
+    size: rand(18, 27)
+  });
+}
+function spawnIcicle(){
+  if (G.icicles.length >= 3) return;
+  var targetY = clamp(boatY(), surfaceY(1) + 16, baseY() - 12);
+  G.icicles.push({
+    x: boatX(),
+    y: targetY,
+    t: 0,
+    warn: rand(0.85, 1.05),
+    fall: 0.28,
+    r: 34,
+    done: false,
+    seed: Math.random() * 1000
+  });
+  tone(980, 1300, 0.08, 'triangle', 0.022);
+}
+function spawnVortex(){
+  if (G.vortexes.length >= 2) return;
+  G.vortexes.push({
+    x: W + 110,
+    y: rand(surfaceY(1) + 70, baseY() - 60),
+    r: rand(80, 108),
+    spd: W * rand(0.09, 0.13),
+    ph: rand(0, TAU),
+    seed: Math.random() * 1000,
+    hit: false
+  });
+  tone(180, 90, 0.45, 'sine', 0.025);
+}
+function spawnStrike(){
+  if (G.strikes.length >= 3) return;
+  G.strikes.push({
+    x: boatX(),
+    y: clamp(boatY(), surfaceY(1) + 10, baseY() - 8),
+    t: 0,
+    warn: rand(0.62, 0.82),
+    r: 35,
+    after: 0.18,
+    struck: false,
+    seed: Math.random() * 1000
+  });
+  tone(620, 900, 0.07, 'square', 0.018);
+}
+
+function updateThemeHazards(dt, bx, by){
+  var T = G.themeCfg || THEMES.base;
+  var H = G.hazT;
+  var boss = !!(G.lv && G.lv.boss);
+  var i, h;
+
+  if (T.tunnel){
+    H.tunnel -= dt;
+    if (H.tunnel <= 0){ spawnTunnel(); H.tunnel = boss ? rand(7.2, 10.2) : rand(8.5, 12.0); }
+  }
+  if (T.shot){
+    H.shot -= dt;
+    if (H.shot <= 0){ spawnShot(); H.shot = boss ? rand(2.4, 3.4) : rand(1.9, 2.9); }
+  }
+  if (T.jelly){
+    H.jelly -= dt;
+    if (H.jelly <= 0){ spawnJelly(); H.jelly = boss ? rand(2.4, 3.2) : rand(1.9, 2.9); }
+  }
+  if (T.icicle){
+    H.icicle -= dt;
+    if (H.icicle <= 0){ spawnIcicle(); H.icicle = boss ? rand(2.4, 3.4) : rand(2.0, 3.0); }
+  }
+  if (T.vortex){
+    H.vortex -= dt;
+    if (H.vortex <= 0){ spawnVortex(); H.vortex = boss ? rand(4.6, 6.4) : rand(5.8, 8.6); }
+  }
+  if (T.strike){
+    H.strike -= dt;
+    if (H.strike <= 0){ spawnStrike(); H.strike = boss ? rand(2.0, 2.9) : rand(1.9, 2.8); }
+  }
+
+  /* 海底隧道：上下两片岩壁，中间留一条会起伏的通道 */
+  for (i = G.tunnels.length - 1; i >= 0; i--){
+    var tn = G.tunnels[i];
+    tn.x -= tn.spd * dt;
+    if (tn.x + tn.w < -40){ G.tunnels.splice(i, 1); continue; }
+    if (tn.hit) continue;
+    if (bx <= tn.x - 14 || bx >= tn.x + tn.w + 14) continue;
+    var gc = tunnelGapCenter(tn);
+    var gt = gc - tn.gapH/2;
+    var gb = gc + tn.gapH/2;
+    if (by < gt + 34 || by > gb - 14){
+      if (!CFG.cheat && G.invuln <= 0){
+        tn.hit = true;
+        damage(bx, by);
+        if (G.state !== 'play') return true;
+      }
+    }
+  }
+
+  /* 沉船炮火：从右侧飞来的铁炮弹 */
+  for (i = G.shots.length - 1; i >= 0; i--){
+    h = G.shots[i];
+    h.x -= h.spd * dt;
+    if (h.x < -36){ G.shots.splice(i, 1); continue; }
+    var sdx = h.x - bx, sdy = h.y - by, srr = 22 + h.r;
+    if (!CFG.cheat && G.invuln <= 0 && sdx*sdx + sdy*sdy < srr*srr){
+      G.shots.splice(i, 1);
+      damage(h.x, h.y);
+      if (G.state !== 'play') return true;
+    }
+  }
+
+  /* 水母灯海：上下漂浮的水母 */
+  for (i = G.jellies.length - 1; i >= 0; i--){
+    h = G.jellies[i];
+    h.x -= h.spd * dt;
+    h.ph += dt * 1.35;
+    h.cy = h.y + Math.sin(h.ph) * h.amp;
+    if (h.x < -80){ G.jellies.splice(i, 1); continue; }
+    var jdx = h.x - bx, jdy = h.cy - by, jrr = h.size * 0.9 + 16;
+    if (!CFG.cheat && G.invuln <= 0 && jdx*jdx + jdy*jdy < jrr*jrr){
+      G.jellies.splice(i, 1);
+      damage(h.x, h.cy);
+      if (G.state !== 'play') return true;
+    }
+  }
+
+  /* 冰封海峡：先在目标位置结出冰圈，再落下冰锥 */
+  for (i = G.icicles.length - 1; i >= 0; i--){
+    h = G.icicles[i];
+    h.t += dt;
+    var total = h.warn + h.fall;
+    if (!h.done && h.t >= total){
+      h.done = true;
+      if (!CFG.cheat && G.invuln <= 0){
+        var idx = h.x - bx, idy = h.y - by;
+        if (idx*idx + idy*idy < h.r*h.r){
+          damage(h.x, h.y);
+          if (G.state !== 'play') return true;
+        }
+      }
+    }
+    if (h.t > total + 0.16) G.icicles.splice(i, 1);
+  }
+
+  /* 漩涡海域：外圈拉扯潮水，核心会撞伤小船 */
+  for (i = G.vortexes.length - 1; i >= 0; i--){
+    h = G.vortexes[i];
+    h.x -= h.spd * dt;
+    if (h.x < -170){ G.vortexes.splice(i, 1); continue; }
+    var vdx = h.x - bx, vdy = h.y - by, vd2 = vdx*vdx + vdy*vdy;
+    if (vd2 < h.r * h.r){
+      var vf = 1 - Math.sqrt(vd2) / h.r;
+      var vdir = vdy < 0 ? 1 : -1;
+      G.tv += vdir * vf * 2.4 * dt;
+      if (!h.hit && !CFG.cheat && G.invuln <= 0 && vd2 < (h.r * 0.30) * (h.r * 0.30)){
+        h.hit = true;
+        damage(bx, by);
+        if (G.state !== 'play') return true;
+      }
+    }
+  }
+
+  /* 雷暴之眼：预警圈出现后落雷，必须离开原来的高度 */
+  for (i = G.strikes.length - 1; i >= 0; i--){
+    h = G.strikes[i];
+    h.t += dt;
+    if (!h.struck && h.t >= h.warn){
+      h.struck = true;
+      if (!CFG.cheat && G.invuln <= 0){
+        var ldx = h.x - bx, ldy = h.y - by;
+        if (ldx*ldx + ldy*ldy < h.r * h.r){
+          damage(h.x, h.y);
+          if (G.state !== 'play') return true;
+        }
+      }
+    }
+    if (h.t > h.warn + h.after) G.strikes.splice(i, 1);
+  }
+
+  return false;
+}
+
+/* ============================================================
    粒子 / 飘字
 ============================================================ */
 function burst(x, y, color, n, power){
@@ -1860,6 +2214,9 @@ function reset(){
   var mode = G.mode || 'normal';
   var lv = (mode === 'level' && G.levelId) ? levelById(G.levelId) : null;
   G.lv = lv;
+  var grp = lv ? chapterOf(lv.ch) : null;
+  G.theme = (grp && grp.theme) ? grp.theme : 'base';
+  G.themeCfg = THEMES[G.theme] || THEMES.base;
   G.dcfg = (mode === 'normal') ? (DIFFS[CFG.diff] || DIFFS.normal) : DIFFS.normal;
   G.t = 0;
   G.time = (mode === 'normal') ? CFG.duration
@@ -1885,6 +2242,21 @@ function reset(){
   G.orbs = [];
   G.reefs = [];
   G.gulls = [];
+  G.tunnels = [];
+  G.shots = [];
+  G.jellies = [];
+  G.icicles = [];
+  G.vortexes = [];
+  G.strikes = [];
+  var th = G.themeCfg || THEMES.base;
+  G.hazT = {
+    tunnel: th.tunnel ? 3.0 : 0,
+    shot:   th.shot   ? 1.6 : 0,
+    jelly:  th.jelly  ? 2.0 : 0,
+    icicle: th.icicle ? 1.8 : 0,
+    vortex: th.vortex ? 2.8 : 0,
+    strike: th.strike ? 2.0 : 0
+  };
   G.parts = [];
   G.texts = [];
   G.spawnOrbT = 0.5;
@@ -2002,7 +2374,7 @@ function updateHud(){
     var lh = el('lvHud');
     if (lh){
       if (lvNow){
-        lh.innerHTML = '<b>' + (lvNow.boss ? '魔王关' : lvNow.short) + '</b><span>' + sub + '</span>';
+        lh.innerHTML = '<b>' + (lvNow.boss ? ('魔王关' + (lvNow.bossName ? ' · ' + lvNow.bossName : '')) : lvNow.short) + '</b><span>' + sub + '</span>';
         lh.classList.remove('hidden');
       } else if (G.mode === 'daily'){
         lh.innerHTML = '<b>每日挑战</b><span>' + sub + '</span>';
@@ -2257,7 +2629,7 @@ function endGame(kind){
 /* 关卡结算画面 */
 function fillLevelOver(lv, r){
   var nm = el('loName');
-  if (nm) nm.textContent = lv.boss ? '魔王关' : lv.short;
+  if (nm) nm.textContent = lv.boss ? ('魔王关' + (lv.bossName ? ' · ' + lv.bossName : '')) : lv.short;
   var sb = el('loSub');
   if (sb) sb.textContent = levelCondition(lv) + ' · ' + levelTime(lv) + ' 秒';
   var vd = el('loVerdict');
@@ -2288,7 +2660,8 @@ function fillLevelOver(lv, r){
   if (rw){
     if (r.success){
       if (r.first){
-        rw.textContent = '首通奖励 +' + lv.coins + ' ✦' + (lv.skin ? ' · 海盗船皮肤已换上' : '');
+        rw.textContent = '首通奖励 +' + lv.coins + ' ✦' +
+          (lv.skin && SKINS[lv.skin] ? ' · ' + SKINS[lv.skin].name + '皮肤已换上' : '');
         rw.style.color = '#ffd98a';
       } else {
         rw.textContent = '已通关 · 奖励已领取（可重玩）';
@@ -2515,8 +2888,8 @@ function update(dt){
 
   if (G.state !== 'play') return;
 
-  /* 模式彩蛋：魔王关接住第三只瓶子 / 无尽潮汐漂到 88 秒 */
-  if (G.mode === 'level' && G.lv && G.lv.boss && G.bottlesRun >= 3 && !save.ach.eggLevel) findEgg('eggLevel');
+  /* 模式彩蛋：第一魔王关（海盗船）接住第三只瓶子 / 无尽潮汐漂到 88 秒 */
+  if (G.mode === 'level' && G.lv && G.lv.id === 10 && G.bottlesRun >= 3 && !save.ach.eggLevel) findEgg('eggLevel');
   if (G.mode === 'endless' && G.t >= 88 && !save.ach.eggEndless) findEgg('eggEndless');
 
   if (G.mode !== 'endless'){
@@ -2533,8 +2906,9 @@ function update(dt){
 
   /* 潮水 —— 唯一的操作维度 */
   var acc = G.hold ? (b.inhale ? 2.6 : 1.55) : -1.75;
+  var damp = (G.themeCfg && G.themeCfg.damp) || 2.8;
   G.tv += acc*dt;
-  G.tv *= Math.exp(-2.8*dt);
+  G.tv *= Math.exp(-damp*dt);
   G.tide += G.tv*dt;
   if (G.tide <= 0){ G.tide = 0; if (G.tv < 0) G.tv *= -0.2; }
   if (G.tide >= 1){ G.tide = 1; if (G.tv > 0) G.tv *= -0.2; }
@@ -2550,6 +2924,7 @@ function update(dt){
   /* 生成 */
   var dcfg = G.dcfg || DIFFS.normal;
   var endless = (G.mode === 'endless');
+  var tcfg = G.themeCfg || THEMES.base;
 
   G.spawnOrbT -= dt;
   if (G.spawnOrbT <= 0){
@@ -2563,16 +2938,18 @@ function update(dt){
   if (G.spawnReefT <= 0){
     spawnReef();
     var slowReef = endless ? Math.max(0.5, 1 - Math.max(0, G.t - 50)/300) : 1;
-    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * grand(0.85, 1.2) * dcfg.reef * slowReef;
+    G.spawnReefT = lerp(2.7, 1.5, Math.min(1, G.t/50)) * grand(0.85, 1.2) * dcfg.reef *
+                   (tcfg.reef || 1) * slowReef;
   }
   G.spawnGullT -= dt;
   if (G.spawnGullT <= 0){
     spawnGull();
     var slowGull = endless ? Math.max(0.5, 1 - Math.max(0, G.t - 50)/300) : 1;
-    G.spawnGullT = lerp(4.8, 2.9, Math.min(1, G.t/50)) * grand(0.85, 1.25) * dcfg.gull * slowGull;
+    G.spawnGullT = lerp(4.8, 2.9, Math.min(1, G.t/50)) * grand(0.85, 1.25) * dcfg.gull *
+                   (tcfg.gull || 1) * slowGull;
   }
   if (G.bottlePlan){
-    /* 魔王关固定出瓶时间 */
+    /* 魔王关固定出瓶时间（不同魔王关的 bottlePlan 不同） */
     if (G.bottleIdx < G.bottlePlan.length && G.t >= G.bottlePlan[G.bottleIdx]){
       spawnBottle();
       G.bottleIdx++;
@@ -2622,6 +2999,9 @@ function update(dt){
       if (G.state !== 'play') return;
     }
   }
+
+  /* 新大关的主题障碍（海底隧道 / 沉船炮火 / 水母 / 冰锥 / 漩涡 / 雷电） */
+  if (updateThemeHazards(dt, bx, by)) return;
 
   /* 尾迹 */
   G.wakeT -= dt;
@@ -2975,6 +3355,429 @@ function drawReefs(){
   }
 }
 
+function drawTunnels(){
+  for (var i=0;i<G.tunnels.length;i++){
+    var t = G.tunnels[i];
+    if (t.x > W + 30 || t.x + t.w < -30) continue;
+    var gc = tunnelGapCenter(t);
+    var gt = gc - t.gapH/2, gb = gc + t.gapH/2;
+    var n = 7;
+    ctx.save();
+
+    /* 顶部岩壁 */
+    var tg = ctx.createLinearGradient(0, 0, 0, Math.max(1, gt));
+    tg.addColorStop(0, '#050303');
+    tg.addColorStop(0.55, '#1a100b');
+    tg.addColorStop(1, '#3a281b');
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.moveTo(t.x, -20);
+    ctx.lineTo(t.x + t.w, -20);
+    ctx.lineTo(t.x + t.w, gt);
+    for (var k=n;k>=0;k--){
+      var xx = t.x + t.w * k / n;
+      var yy = gt - 2 - Math.abs(Math.sin(t.seed + k*1.61 + G.t*0.25)) * 7;
+      ctx.lineTo(xx, yy);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    /* 底部岩壁 */
+    var bg = ctx.createLinearGradient(0, gb, 0, H);
+    bg.addColorStop(0, '#3d2a1c');
+    bg.addColorStop(0.35, '#1b100a');
+    bg.addColorStop(1, '#050302');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.moveTo(t.x, gb);
+    for (var k2=0;k2<=n;k2++){
+      var xx2 = t.x + t.w * k2 / n;
+      var yy2 = gb + 2 + Math.abs(Math.sin(t.seed + k2*1.43 + G.t*0.22)) * 7;
+      ctx.lineTo(xx2, yy2);
+    }
+    ctx.lineTo(t.x + t.w, H + 20);
+    ctx.lineTo(t.x, H + 20);
+    ctx.closePath();
+    ctx.fill();
+
+    /* 通道边缘的微光 */
+    ctx.strokeStyle = 'rgba(135,232,255,.55)';
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(90,210,245,.65)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(t.x, gt);
+    for (var k3=n;k3>=0;k3--){
+      var xx3 = t.x + t.w * k3 / n;
+      var yy3 = gt - 2 - Math.abs(Math.sin(t.seed + k3*1.61 + G.t*0.25)) * 7;
+      ctx.lineTo(xx3, yy3);
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    for (var k4=0;k4<=n;k4++){
+      var xx4 = t.x + t.w * k4 / n;
+      var yy4 = gb + 2 + Math.abs(Math.sin(t.seed + k4*1.43 + G.t*0.22)) * 7;
+      if (k4 === 0) ctx.moveTo(xx4, yy4); else ctx.lineTo(xx4, yy4);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    /* 岩层暗纹 */
+    ctx.save();
+    ctx.globalAlpha = 0.20;
+    ctx.strokeStyle = 'rgba(215,170,120,.55)';
+    ctx.lineWidth = 1;
+    for (var sIdx=0;sIdx<3;sIdx++){
+      var sy = Math.max(0, gt * (0.25 + sIdx*0.24));
+      ctx.beginPath();
+      ctx.moveTo(t.x + 6, sy);
+      ctx.lineTo(t.x + t.w - 6, sy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* 洞口气泡 */
+    ctx.fillStyle = 'rgba(160,235,250,.28)';
+    for (var bb=0;bb<4;bb++){
+      var bxp = t.x + t.w * (bb + 0.5) / 4;
+      var byp = gt + 12 + Math.sin(G.t*1.1 + bb*1.9 + t.seed) * 8;
+      ctx.beginPath();
+      ctx.arc(bxp, byp, 1.3, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function drawVortexes(){
+  for (var i=0;i<G.vortexes.length;i++){
+    var v = G.vortexes[i];
+    if (v.x + v.r < -20 || v.x - v.r > W + 20) continue;
+    ctx.save();
+    ctx.translate(v.x, v.y);
+
+    var rg = ctx.createRadialGradient(0, 0, 2, 0, 0, v.r * 1.12);
+    rg.addColorStop(0, 'rgba(2,10,16,.62)');
+    rg.addColorStop(0.42, 'rgba(6,36,50,.36)');
+    rg.addColorStop(1, 'rgba(20,100,120,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(0, 0, v.r * 1.12, 0, TAU);
+    ctx.fill();
+
+    for (var k=0;k<3;k++){
+      ctx.save();
+      ctx.rotate(G.t * (0.8 + k*0.35) + v.ph + k*1.2);
+      ctx.strokeStyle = 'rgba(150,235,255,' + (0.25 - k*0.05).toFixed(2) + ')';
+      ctx.lineWidth = 2 - k*0.35;
+      ctx.beginPath();
+      for (var a=0;a<Math.PI*3;a+=0.15){
+        var rr = v.r * (0.15 + a/(Math.PI*3)*0.62) * (0.92 + 0.08*Math.sin(a*2 + v.ph));
+        var ax = Math.cos(a) * rr;
+        var ay = Math.sin(a) * rr;
+        if (a === 0) ctx.moveTo(ax, ay); else ctx.lineTo(ax, ay);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, v.r * 0.34);
+    cg.addColorStop(0, 'rgba(0,0,0,.82)');
+    cg.addColorStop(0.65, 'rgba(5,50,70,.58)');
+    cg.addColorStop(1, 'rgba(20,120,150,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(0, 0, v.r * 0.34, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(180,245,255,.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, v.r * 0.36, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawJellies(){
+  for (var i=0;i<G.jellies.length;i++){
+    var j = G.jellies[i];
+    var cy = (j.cy != null) ? j.cy : j.y;
+    if (j.x < -80 || j.x > W + 90) continue;
+    var s = j.size;
+    var pulse = 1 + Math.sin(G.t * 2.2 + j.ph) * 0.06;
+    ctx.save();
+
+    var g = ctx.createRadialGradient(j.x, cy, 2, j.x, cy, s * 2.4);
+    g.addColorStop(0, 'rgba(255,190,245,.32)');
+    g.addColorStop(0.5, 'rgba(140,220,255,.10)');
+    g.addColorStop(1, 'rgba(140,220,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(j.x, cy, s * 2.4, 0, TAU);
+    ctx.fill();
+
+    /* 触须 */
+    ctx.strokeStyle = 'rgba(230,185,255,.55)';
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+    for (var k=-2;k<=2;k++){
+      var tx = j.x + k * s * 0.28;
+      ctx.beginPath();
+      ctx.moveTo(tx, cy + s * 0.25);
+      for (var seg=1;seg<=4;seg++){
+        var yy = cy + s * 0.25 + seg * s * 0.38;
+        var xx = tx + Math.sin(G.t*2.8 + j.ph + k*1.1 + seg*0.9) * s * 0.16;
+        ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+
+    /* 伞盖 */
+    var bg = ctx.createLinearGradient(0, cy - s, 0, cy + s * 0.4);
+    bg.addColorStop(0, 'rgba(255,230,252,.80)');
+    bg.addColorStop(0.55, 'rgba(196,165,255,.50)');
+    bg.addColorStop(1, 'rgba(130,225,255,.18)');
+    ctx.fillStyle = bg;
+    ctx.shadowColor = 'rgba(255,190,250,.7)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(j.x - s, cy + s * 0.15);
+    ctx.quadraticCurveTo(j.x - s, cy - s*0.95*pulse, j.x, cy - s*0.95*pulse);
+    ctx.quadraticCurveTo(j.x + s, cy - s*0.95*pulse, j.x + s, cy + s * 0.15);
+    ctx.quadraticCurveTo(j.x + s*0.55, cy - s*0.15, j.x + s*0.35, cy + s * 0.3);
+    ctx.quadraticCurveTo(j.x + s*0.12, cy + s*0.05, j.x, cy + s * 0.36);
+    ctx.quadraticCurveTo(j.x - s*0.12, cy + s*0.05, j.x - s*0.35, cy + s * 0.3);
+    ctx.quadraticCurveTo(j.x - s*0.55, cy - s*0.15, j.x - s, cy + s * 0.15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = 'rgba(255,245,255,.5)';
+    ctx.beginPath();
+    ctx.arc(j.x - s*0.2, cy - s*0.35, s * 0.22, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawShots(){
+  for (var i=0;i<G.shots.length;i++){
+    var s = G.shots[i];
+    if (s.x < -40 || s.x > W + 40) continue;
+    ctx.save();
+
+    var tg = ctx.createLinearGradient(s.x, s.y, s.x + 40, s.y);
+    tg.addColorStop(0, 'rgba(255,180,110,.58)');
+    tg.addColorStop(0.5, 'rgba(220,100,60,.22)');
+    tg.addColorStop(1, 'rgba(220,100,60,0)');
+    ctx.strokeStyle = tg;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(s.x + 40, s.y);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(170,150,140,.13)';
+    ctx.beginPath();
+    ctx.arc(s.x + 16, s.y - 4, s.r * 1.4, 0, TAU);
+    ctx.fill();
+
+    var g = ctx.createRadialGradient(s.x - 2.2, s.y - 2.4, 0.5, s.x, s.y, s.r * 1.5);
+    g.addColorStop(0, '#87939c');
+    g.addColorStop(0.35, '#3c4650');
+    g.addColorStop(1, '#0a0f15');
+    ctx.shadowColor = 'rgba(255,140,80,.35)';
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, TAU);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.beginPath();
+    ctx.arc(s.x - s.r*0.3, s.y - s.r*0.35, s.r * 0.22, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawIcicles(){
+  for (var i=0;i<G.icicles.length;i++){
+    var ic = G.icicles[i];
+    var total = ic.warn + ic.fall;
+    var cx = ic.x, ty = ic.y;
+    ctx.save();
+    if (ic.t < ic.warn){
+      var pul = 0.6 + 0.4 * Math.sin(G.t*11 + ic.seed);
+      var ig = ctx.createRadialGradient(cx, ty, 0, cx, ty, ic.r * 0.92);
+      ig.addColorStop(0, 'rgba(185,248,255,.24)');
+      ig.addColorStop(0.62, 'rgba(125,225,255,.09)');
+      ig.addColorStop(1, 'rgba(125,225,255,0)');
+      ctx.fillStyle = ig;
+      ctx.beginPath();
+      ctx.arc(cx, ty, ic.r * 0.92, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(190,246,255,' + (0.55 + 0.35*pul).toFixed(2) + ')';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.arc(cx, ty, ic.r * 0.9, 0, TAU);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(160,230,255,.34)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 7]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(220,252,255,' + (0.4 + 0.4*pul).toFixed(2) + ')';
+      ctx.shadowColor = 'rgba(150,235,255,.9)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, 0);
+      ctx.lineTo(cx, 16);
+      ctx.lineTo(cx + 7, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    } else if (ic.t < total){
+      var p = (ic.t - ic.warn) / ic.fall;
+      var y = lerp(-30, ty, p);
+      ctx.strokeStyle = 'rgba(180,245,255,.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, y);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(225,252,255,.95)';
+      ctx.shadowColor = 'rgba(140,235,255,.9)';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(cx, y);
+      ctx.lineTo(cx - 6, y - 34);
+      ctx.lineTo(cx - 2, y - 20);
+      ctx.lineTo(cx - 8, y - 14);
+      ctx.lineTo(cx + 2, y - 8);
+      ctx.lineTo(cx + 6, y - 30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(220,255,255,.8)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, ty, ic.r * 0.8, 0, TAU);
+      ctx.stroke();
+    } else {
+      var e = clamp((ic.t - total) / 0.16, 0, 1);
+      ctx.globalAlpha = (1 - e) * 0.75;
+      ctx.strokeStyle = 'rgba(190,245,255,.8)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, ty, ic.r * (0.8 + e*0.35), 0, TAU);
+      ctx.stroke();
+      for (var k=0;k<6;k++){
+        var ang = k * TAU / 6 + ic.seed;
+        var rr = ic.r * (0.6 + e*0.5);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang)*rr*0.6, ty + Math.sin(ang)*rr*0.6);
+        ctx.lineTo(cx + Math.cos(ang)*rr, ty + Math.sin(ang)*rr);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+}
+
+function drawStrikes(){
+  for (var i=0;i<G.strikes.length;i++){
+    var s = G.strikes[i];
+    var cx = s.x, cy = s.y;
+    ctx.save();
+    if (s.t < s.warn){
+      var pul = 0.5 + 0.5 * Math.sin(G.t*18 + s.seed);
+      var sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, s.r * 1.0);
+      sg.addColorStop(0, 'rgba(255,230,160,.20)');
+      sg.addColorStop(0.65, 'rgba(255,205,110,.06)');
+      sg.addColorStop(1, 'rgba(255,205,110,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s.r * (0.75 + 0.14*pul), 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,226,155,' + (0.5 + 0.45*pul).toFixed(2) + ')';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s.r * (0.65 + 0.14*pul), 0, TAU);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,230,160,.34)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 7]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(255,238,180,' + (0.35 + 0.35*pul).toFixed(2) + ')';
+      ctx.shadowColor = 'rgba(255,220,120,.8)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, 0);
+      ctx.lineTo(cx, 14);
+      ctx.lineTo(cx + 6, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    } else {
+      var e = clamp((s.t - s.warn) / s.after, 0, 1);
+      var alpha = 1 - e * 0.75;
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = 'rgba(255,245,200,.92)';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(255,220,120,.95)';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      var steps = 8;
+      for (var k=1;k<=steps;k++){
+        var yy = cy * k / steps;
+        var xx = cx + (k === steps ? 0 : Math.sin(s.seed + k*2.37 + G.t*30) * 16 * (1 - k/steps*0.4));
+        ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(160,225,255,.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + 2, 0);
+      for (var k2=1;k2<=5;k2++){
+        var yy2 = cy * k2 / 6;
+        var xx2 = cx + 6 + Math.sin(s.seed*1.7 + k2*2.1 + G.t*24) * 10 * (1 - k2/8);
+        ctx.lineTo(xx2, yy2);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,235,170,' + (0.8*alpha).toFixed(2) + ')';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s.r * (0.6 + e*0.4), 0, TAU);
+      ctx.stroke();
+      for (var p=0;p<5;p++){
+        var pa = p * TAU / 5 + s.seed;
+        var pr = s.r * (0.35 + e*0.35);
+        ctx.strokeStyle = 'rgba(255,240,190,' + (0.55*alpha).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(pa)*pr*0.5, cy + Math.sin(pa)*pr*0.5);
+        ctx.lineTo(cx + Math.cos(pa)*pr, cy + Math.sin(pa)*pr);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+}
+
 function drawBottle(o){
   var pulse = 0.75 + 0.25*Math.sin(o.ph);
   var x = o.x, y = o.y;
@@ -3315,6 +4118,49 @@ function drawBoat(){
     ctx.beginPath(); ctx.arc(3.8, -16.7, 0.7, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.arc(5.8, -16.7, 0.7, 0, TAU); ctx.fill();
     ctx.restore();
+  } else if (emblem === 'tentacle'){
+    ctx.save();
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.ellipse(4.7, -18.4, 2.15, 1.9, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(7,15,30,.8)';
+    ctx.beginPath();
+    ctx.arc(4.0, -18.5, 0.42, 0, TAU);
+    ctx.arc(5.4, -18.5, 0.42, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.0;
+    ctx.lineCap = 'round';
+    for (var ti=-1; ti<=1; ti++){
+      var tx = 4.7 + ti * 1.35;
+      ctx.beginPath();
+      ctx.moveTo(tx, -16.8);
+      ctx.bezierCurveTo(tx - 1.35, -14.2, tx + 1.7, -12.0, tx + ti*1.35, -9.2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (emblem === 'bolt'){
+    ctx.save();
+    ctx.fillStyle = accent;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 7;
+    ctx.beginPath();
+    ctx.moveTo(5.0, -20.9);
+    ctx.lineTo(2.8, -15.4);
+    ctx.lineTo(4.9, -15.2);
+    ctx.lineTo(3.4, -9.0);
+    ctx.lineTo(7.9, -16.4);
+    ctx.lineTo(6.0, -16.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 0.42;
+    ctx.stroke();
+    ctx.restore();
   } else if (emblem === 'star'){
     ctx.save();
     ctx.fillStyle = accent;
@@ -3634,11 +4480,17 @@ function draw(){
   drawDust();
   drawWater();
   drawReefs();
+  drawVortexes();
   drawOrbs();
   drawWhale();
   drawShore();
   drawGulls();
+  drawTunnels();
   drawBoat();
+  drawJellies();
+  drawShots();
+  drawIcicles();
+  drawStrikes();
   drawParticles();
   drawTexts();
   drawCombo();
@@ -4401,7 +5253,7 @@ el('skinList').addEventListener('click', function(e){
   if (!s) return;
 
   if (!ownSkin(id)){
-    if (s.boss){ toast('通关魔王关后解锁'); return; }
+    if (s.boss){ toast(s.bossNo ? ('通关第' + s.bossNo + '个魔王关后解锁') : '通关魔王关后解锁'); return; }
     if (s.letter){ toast('集齐 12 封瓶中信后解锁'); return; }
     /* 彩蛋皮肤不出现在商店里，这里只是兜底 */
     if (s.price < 0){ toast('这款只能靠运气解锁'); return; }
