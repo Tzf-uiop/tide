@@ -405,6 +405,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
   padding:10px 12px;border-radius:8px;white-space:pre-wrap;font-family:monospace}
 </style>
 <link rel="stylesheet" href="./auth.css">
+<link rel="stylesheet" href="./dev.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -5438,6 +5439,123 @@ if (String(location.search).indexOf('demo') >= 0){
   setInterval(function(){ G.hold = !G.hold; }, 1100);
 }
 
+  /* ============================================================
+     隐藏开发者命令窗口的游戏侧命令
+  ============================================================ */
+  window.THTH_DEV_GAME = {
+    ready: function(){ return true; },
+    canOpen: function(){ return G.state === 'menu'; },
+    help: function(){
+      return [
+        ['boss', '解锁三款魔王关皮肤，并开放全部关卡'],
+        ['skins', '解锁全部皮肤（含魔王关 / 海图 / 星尘）'],
+        ['levels', '解锁全部关卡'],
+        ['coins <n>', '设置金币，例如 coins 99999'],
+        ['ach', '解锁全部成就'],
+        ['letters', '集齐 12 封瓶中信'],
+        ['promo', '一键全解锁，并换上「风暴主宰」'],
+        ['unlock <项>', '同 boss / skins / levels / all']
+      ];
+    },
+    exec: function(line, api){
+      var parts = String(line || '').trim().split(/\s+/);
+      var cmd = (parts.shift() || '').toLowerCase();
+      var arg = parts.join(' ');
+      if (cmd === 'unlock'){
+        var subParts = arg.split(/\s+/).filter(Boolean);
+        cmd = (subParts.shift() || '').toLowerCase();
+        arg = subParts.join(' ');
+      }
+      if (!save){ api.err('存档还没有初始化'); return; }
+
+      function unlockAllSkins(){
+        for (var id in SKINS){
+          if (Object.prototype.hasOwnProperty.call(SKINS, id)) unlockSkinId(id);
+        }
+      }
+      function unlockAllLevels(){
+        if (!save.levels) save.levels = {};
+        for (var i = 0; i < LEVELS.length; i++) save.levels[LEVELS[i].id] = 1;
+      }
+      function unlockAllAch(){
+        if (!save.ach) save.ach = {};
+        for (var i = 0; i < ACHS.length; i++) save.ach[ACHS[i].id] = 1;
+      }
+      function unlockAllLetters(){
+        if (!save.letters) save.letters = {};
+        for (var i = 0; i < LETTERS.length; i++) save.letters[LETTERS[i].id] = 1;
+        save.letterReward = true;
+      }
+      function refresh(){
+        buildAchRow();
+        showMenu();
+      }
+
+      if (cmd === 'boss' || cmd === 'bosses'){
+        ['pirate', 'kraken', 'storm'].forEach(function(id){ if (SKINS[id]) unlockSkinId(id); });
+        unlockAllLevels();
+        persist();
+        refresh();
+        api.ok('已解锁：海盗船 / 深海巨妖 / 风暴主宰，并开放全部关卡');
+        return;
+      }
+      if (cmd === 'skins' || cmd === 'skin'){
+        unlockAllSkins();
+        persist();
+        refresh();
+        api.ok('已解锁全部皮肤，关闭窗口后可在皮肤商店查看');
+        return;
+      }
+      if (cmd === 'levels' || cmd === 'level'){
+        unlockAllLevels();
+        persist();
+        refresh();
+        api.ok('已解锁全部 30 个关卡');
+        return;
+      }
+      if (cmd === 'coins' || cmd === 'coin'){
+        var n = parseInt(arg, 10);
+        if (!isFinite(n) || n < 0){ api.err('用法：coins 99999'); return; }
+        save.coins = Math.min(999999999, Math.floor(n));
+        persist();
+        refresh();
+        api.ok('金币已设为 ' + save.coins);
+        return;
+      }
+      if (cmd === 'ach' || cmd === 'achievements'){
+        unlockAllAch();
+        persist();
+        refresh();
+        api.ok('已解锁全部成就');
+        return;
+      }
+      if (cmd === 'letters'){
+        unlockAllLetters();
+        persist();
+        refresh();
+        api.ok('已集齐 12 封瓶中信');
+        return;
+      }
+      if (cmd === 'promo' || cmd === 'all'){
+        unlockAllSkins();
+        unlockAllLevels();
+        unlockAllAch();
+        unlockAllLetters();
+        save.egg = true;
+        save.eggSkin = true;
+        save.letterReward = true;
+        EGG.unlocked = true;
+        save.coins = Math.max(save.coins || 0, 99999);
+        if (SKINS.storm){ CFG.skin = 'storm'; saveCfg(); }
+        persist();
+        refresh();
+        api.ok('已解锁全部宣传内容，并换上「风暴主宰」');
+        return;
+      }
+      api.err('未知命令。输入 help 查看可用命令');
+    }
+  };
+
 requestAnimationFrame(frame);
 
 })().catch(function(err){
@@ -5448,5 +5566,6 @@ requestAnimationFrame(frame);
   try { console.error(err); } catch (e) {}
 });
 </script>
+<script src="./dev.js"></script>
 </body>
 </html>

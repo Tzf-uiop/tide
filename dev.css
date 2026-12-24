@@ -1,0 +1,263 @@
+/* 隐藏开发者命令窗口 */
+.brand,
+#menu h1 {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html.thth-dev-lock,
+html.thth-dev-lock body {
+  overflow: hidden !important;
+}
+
+.thth-dev-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 5, 2, 0.78);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: #c9f5d4;
+  touch-action: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.thth-dev-overlay[hidden],
+.thth-dev-overlay [hidden] {
+  display: none !important;
+}
+
+.thth-dev-window {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  height: min(540px, 86vh);
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid #2c6a45;
+  border-radius: 13px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(24, 72, 43, 0.42), transparent 54%),
+    #03100a;
+  box-shadow: 0 0 0 1px rgba(112, 255, 160, 0.08), 0 30px 90px rgba(0, 0, 0, 0.78);
+  animation: ththDevIn 0.18s ease-out;
+}
+
+@keyframes ththDevIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.thth-dev-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid #173923;
+  background: linear-gradient(180deg, #0b2416, #06160d);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.thth-dev-lights {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.thth-dev-lights i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a5c3c;
+}
+
+.thth-dev-lights i:first-child { background: #c86a5d; }
+.thth-dev-lights i:nth-child(2) { background: #c6a34e; }
+.thth-dev-lights i:last-child { background: #4e9a69; }
+
+.thth-dev-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #83f0a4;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.thth-dev-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #6e9c7c;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.thth-dev-close:hover {
+  color: #d9ffe4;
+  border-color: #2c6a45;
+  background: rgba(80, 200, 120, 0.08);
+}
+
+.thth-dev-output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 10px;
+  color: #b8e8c5;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #25603c transparent;
+}
+
+.thth-dev-output::-webkit-scrollbar {
+  width: 7px;
+}
+
+.thth-dev-output::-webkit-scrollbar-thumb {
+  border-radius: 7px;
+  background: #25603c;
+}
+
+.thth-dev-line {
+  min-height: 1.4em;
+}
+
+.thth-dev-line.is-echo {
+  color: #6fa585;
+}
+
+.thth-dev-line.is-cmd {
+  color: #d6ffe1;
+}
+
+.thth-dev-line.is-dim {
+  color: #618c70;
+}
+
+.thth-dev-line.is-info {
+  color: #8bd8d7;
+}
+
+.thth-dev-line.is-ok {
+  color: #8fffaa;
+}
+
+.thth-dev-line.is-err {
+  color: #ff9494;
+}
+
+.thth-dev-form {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid #173923;
+  background: rgba(5, 21, 12, 0.72);
+}
+
+.thth-dev-prompt {
+  flex: none;
+  color: #61f28b;
+  font-size: 17px;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(97, 242, 139, 0.55);
+}
+
+.thth-dev-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #d6ffe1;
+  font: inherit;
+  font-size: 13.5px;
+  caret-color: #8fffaa;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.thth-dev-input::placeholder {
+  color: #426d51;
+}
+
+.thth-dev-run {
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #2b6844;
+  border-radius: 7px;
+  background: rgba(60, 170, 100, 0.08);
+  color: #83f0a4;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.thth-dev-run:hover {
+  background: rgba(60, 170, 100, 0.16);
+}
+
+@media (max-width: 600px) {
+  .thth-dev-overlay {
+    padding: 8px;
+  }
+
+  .thth-dev-window {
+    width: 100%;
+    height: min(78vh, 560px);
+    border-radius: 11px;
+  }
+
+  .thth-dev-output {
+    padding: 12px 12px 8px;
+    font-size: 12px;
+  }
+
+  .thth-dev-form {
+    padding: 8px 10px 10px;
+  }
+
+  .thth-dev-input {
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .thth-dev-run {
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thth-dev-window {
+    animation: none;
+  }
+}
