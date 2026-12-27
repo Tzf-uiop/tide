@@ -154,6 +154,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 .skin.locked{opacity:.6}
 .skin.egg{border-color:rgba(200,180,255,.45);background:rgba(150,120,255,.08)}
 .skin.egg span{color:#d9cbff}
+.skin.intrusion{border-color:rgba(140,242,205,.4);background:rgba(57,255,136,.055)}
+.skin.intrusion span{color:#b9ffdd}
 .skin.boss{border-color:rgba(255,150,120,.32);background:rgba(255,110,90,.06)}
 .skin.boss span{color:#ffd3c6}
 #hud.cheat .num{color:#ffe9b0;text-shadow:0 0 22px rgba(255,200,110,.7)}
@@ -299,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* 漂流瓶里的句子 */
-#bottleMsg{position:fixed;left:50%;top:56%;transform:translate(-50%,10px);max-width:80vw;
+#bottleMsg{position:fixed;left:50%;top:84px;top:calc(84px + env(safe-area-inset-top));transform:translate(-50%,10px);max-width:80vw;
   padding:13px 20px;border-radius:16px;background:rgba(8,30,42,.86);
   border:1px solid rgba(255,220,150,.35);color:#ffe9bd;font-size:13px;line-height:1.75;
   letter-spacing:.06em;text-align:center;opacity:0;transition:.45s;pointer-events:none;
@@ -721,6 +723,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bor
 
 <script>window.THTH_AUTH_CONFIG = { game: 'tide', saveKey: 'tide.save.v2', theme: 'dark' };</script>
 <script src="./auth.js"></script>
+<script src="./hack-bridge.js"></script>
 
 <script>
 (async function(){
@@ -873,11 +876,12 @@ var SLOT = (function(){
 })();
 function slotName(){ return (SLOTS[SLOT] || SLOTS.night).name; }
 
-var save = { best:0, streak:0, lastDay:'', plays:0, ach:{}, muted:false };
+var save = { best:0, streak:0, lastDay:'', plays:0, ach:{}, muted:false, totalStars:null };
 try {
   var raw = localStorage.getItem(SAVE_KEY);
   if (raw) save = Object.assign(save, JSON.parse(raw));
 } catch(e){}
+if (typeof save.totalStars !== 'number' || !isFinite(save.totalStars)) save.totalStars = Math.max(0, Number(save.best) || 0);
 
 function persist(){
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){}
@@ -940,7 +944,11 @@ var SKINS = {
   star:    { name:'星尘', price:-1, egg:true,
              sail:'#ffffff', sail2:'#cfc2ff', hull:'#d6c8ff', hull2:'#8f7cc9',
              trim:'#fff9e8', accent:'#ffd98a', emblem:'sparkle', sparkle:true,
-             glow:'rgba(210,190,255,.96)', halo:'210,190,255' }
+             glow:'rgba(210,190,255,.96)', halo:'210,190,255' },
+  hacker:  { name:'骇客', price:-1, intrusion:true, codeEffect:true,
+             sail:'#38f79b', sail2:'#0a5c3d', hull:'#0f4b3a', hull2:'#041810',
+             trim:'#e6fff6', accent:'#0b3324', emblem:'code',
+             glow:'rgba(60,255,150,.96)', halo:'60,255,150', codeColor:'#8bffc0' }
 };
 
 function ownSkin(id){
@@ -1034,12 +1042,14 @@ function renderSkins(){
     var id = ids[i], s = SKINS[id];
     var owned = ownSkin(id);
 
-    /* 彩蛋皮肤：没解锁就完全不出现 */
+    /* 彩蛋 / 入侵奖励皮肤：没解锁就完全不出现 */
     if (s.egg && !owned) continue;
+    if (s.intrusion && !owned) continue;
 
     var b = document.createElement('button');
     b.className = 'skin' + (CFG.skin === id ? ' on' : '') +
-                  (owned ? '' : ' locked') + (s.egg ? ' egg' : '') + (s.boss ? ' boss' : '');
+                  (owned ? '' : ' locked') + (s.egg ? ' egg' : '') +
+                  (s.intrusion ? ' intrusion' : '') + (s.boss ? ' boss' : '');
     b.setAttribute('data-skin', id);
 
     var dot = document.createElement('i');
@@ -1062,6 +1072,11 @@ function renderSkins(){
       var p = document.createElement('em');
       p.textContent = '✦' + s.price;
       b.appendChild(p);
+    } else if (s.intrusion){
+      var ilim = document.createElement('em');
+      ilim.textContent = owned ? '入侵' : '限定';
+      if (!owned) ilim.style.color = '#8cf2cd';
+      b.appendChild(ilim);
     } else if (s.boss){
       var lim = document.createElement('em');
       lim.textContent = owned ? '限定' : (s.bossNo ? ('魔王' + s.bossNo) : '魔王关');
@@ -2572,8 +2587,11 @@ function endGame(kind){
     if (G.endKind === 'sink') G.coinsRun = 0;
     save.coins = (save.coins || 0) + wonCoins;
   }
+  var oldHackStars = Math.max(0, Number(save.totalStars) || 0);
+  save.totalStars = oldHackStars + Math.max(0, score);
   save.bottles = (save.bottles || 0) + G.bottlesRun;
   persist();
+  reportHackStars(oldHackStars, save.totalStars);
 
   unlock('first');
   if (G.hits === 0 && score > 0) unlock('clean');
@@ -4204,6 +4222,24 @@ function drawBoat(){
     ctx.fillStyle = trim;
     ctx.beginPath(); ctx.arc(5, -15.2, 0.7, 0, TAU); ctx.fill();
     ctx.restore();
+  } else if (emblem === 'code'){
+    ctx.save();
+    ctx.fillStyle = accent;
+    ctx.font = '3.2px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 4;
+    var codeRows = ['101', '010', '101'];
+    for (var cr=0; cr<codeRows.length; cr++){
+      for (var cc=0; cc<codeRows[cr].length; cc++){
+        if (codeRows[cr].charAt(cc) === '1'){
+          ctx.globalAlpha = 0.72 + 0.2*Math.sin(G.t*3 + cr + cc*0.7);
+          ctx.fillText(cr % 2 ? '0' : '1', 1.8 + cc*3.1, -22 + cr*3.8);
+        }
+      }
+    }
+    ctx.restore();
   } else {
     /* 默认：小圆徽 */
     ctx.save();
@@ -4293,6 +4329,25 @@ function drawBoat(){
       ctx.fill();
       ctx.restore();
     }
+  }
+
+  /* 骇客皮肤：船身周围下落的代码雨 */
+  if (sk.codeEffect){
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = sk.codeColor || accent;
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 7;
+    ctx.font = '4.2px ui-monospace, Consolas, monospace';
+    for (var ci=0; ci<7; ci++){
+      var fx = -27 + ci*9;
+      var fall = (G.t * (0.22 + ci*0.027) + ci*0.19) % 1;
+      var fy = 9 - fall*48;
+      ctx.globalAlpha = 0.25 + 0.65*(1 - fall);
+      ctx.fillText(ci % 2 ? '01' : '10', fx, fy);
+    }
+    ctx.restore();
   }
 
   /* 桅灯：挂在桅杆顶端，避免盖住帆面图案 */
@@ -5263,6 +5318,7 @@ el('skinList').addEventListener('click', function(e){
   if (!ownSkin(id)){
     if (s.boss){ toast(s.bossNo ? ('通关第' + s.bossNo + '个魔王关后解锁') : '通关魔王关后解锁'); return; }
     if (s.letter){ toast('集齐 12 封瓶中信后解锁'); return; }
+    if (s.intrusion){ toast('完成介绍页入侵后解锁'); return; }
     /* 彩蛋皮肤不出现在商店里，这里只是兜底 */
     if (s.price < 0){ toast('这款只能靠运气解锁'); return; }
     if ((save.coins || 0) < s.price){
@@ -5555,6 +5611,61 @@ if (String(location.search).indexOf('demo') >= 0){
       api.err('未知命令。输入 help 查看可用命令');
     }
   };
+
+  /* ============================================================
+     隐藏页面接管 → 游戏内奖励
+  ============================================================ */
+  (function applyHaichaoReward(){
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get('haichao') !== 'HX-261227') return;
+      var claimKey = 'thtide.haichao.reward.v2';
+      var claimed = false;
+      try { claimed = localStorage.getItem(claimKey) === '1'; } catch(e){}
+      try {
+        params.delete('haichao');
+        var qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch(e){}
+      if (claimed) return;
+      if (SKINS.hacker) {
+        unlockSkinId('hacker');
+        CFG.skin = 'hacker';
+        saveCfg();
+      }
+      save.coins = Math.max(Number(save.coins) || 0, 8888);
+      persist();
+      try { localStorage.setItem(claimKey, '1'); } catch(e){}
+      if (G.state === 'menu') { buildAchRow(); showMenu(); }
+      toast('骇潮礼包已到账：骇客船 + 8888 金币');
+    } catch(e){}
+  })();
+
+
+function reportHackStars(oldTotal, newTotal) {
+  try {
+    if (window.THTH_HACK_BRIDGE && window.THTH_HACK_BRIDGE.writeTideStars) {
+      window.THTH_HACK_BRIDGE.writeTideStars(newTotal);
+    }
+  } catch(e){}
+  var oldBlocks = Math.floor(oldTotal / 1000);
+  var newBlocks = Math.floor(newTotal / 1000);
+  var parts = [];
+  if (newBlocks > oldBlocks) parts.push('破译点 +' + ((newBlocks - oldBlocks) * 3));
+  if (oldTotal < 1000 && newTotal >= 1000) parts.push('星屑样本 T1');
+  if (oldTotal < 3000 && newTotal >= 3000) parts.push('潮汐密钥 T2');
+  if (parts.length) window.setTimeout(function(){ toast('骇潮协议：' + parts.join(' · ')); }, 420);
+}
+
+function syncHackStars() {
+  try {
+    if (window.THTH_HACK_BRIDGE && window.THTH_HACK_BRIDGE.writeTideStars) {
+      window.THTH_HACK_BRIDGE.writeTideStars(Math.max(0, Number(save.totalStars) || 0));
+    }
+  } catch(e){}
+}
+
+syncHackStars();
 
 requestAnimationFrame(frame);
 
